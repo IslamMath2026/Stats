@@ -4,12 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Matrices Midterm Interactive Practice (Parts 1–4)</title>
-    <!-- MathJax for crisp matrix rendering -->
     <script>
         window.MathJax = {
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
                 displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            chtml: {
+                scale: 1,
+                minScale: 0.5,
+                matchFontHeight: true
             },
             svg: { fontCache: 'global' }
         };
@@ -43,7 +47,7 @@
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.6;
-            padding: 20px;
+            padding: 16px;
         }
 
         .container {
@@ -53,27 +57,27 @@
 
         header {
             background: var(--card);
-            padding: 28px 32px;
+            padding: 24px 28px;
             border-radius: 14px;
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
             border: 1px solid var(--border);
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
         }
 
         header h1 {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             color: var(--text);
             margin-bottom: 4px;
         }
 
         header p {
             color: var(--muted);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
         }
 
         .badge {
@@ -82,31 +86,30 @@
             padding: 6px 14px;
             border-radius: 999px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             border: 1px solid #bfdbfe;
         }
 
         .student-bar {
             background: var(--card);
-            padding: 18px 24px;
+            padding: 16px 20px;
             border-radius: 12px;
             border: 1px solid var(--border);
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             display: flex;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 14px;
             align-items: center;
         }
 
         .student-bar input {
             flex: 1;
-            min-width: 220px;
+            min-width: 200px;
             padding: 10px 14px;
             border: 1px solid var(--border);
             border-radius: 8px;
             font-size: 0.95rem;
             outline: none;
-            transition: border-color 0.2s;
         }
 
         .student-bar input:focus {
@@ -114,21 +117,23 @@
         }
 
         .section-header {
-            margin: 32px 0 16px;
+            margin: 28px 0 14px;
             padding-bottom: 8px;
             border-bottom: 2px solid var(--border);
             display: flex;
             justify-content: space-between;
             align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .section-header h2 {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             color: var(--primary);
         }
 
         .section-header span {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--muted);
             font-weight: 500;
         }
@@ -137,10 +142,10 @@
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 22px 26px;
-            margin-bottom: 18px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-            transition: border-color 0.2s;
+            overflow-x: auto;
         }
 
         .question-card.answered-correct {
@@ -155,26 +160,33 @@
 
         .q-title {
             font-weight: 600;
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             margin-bottom: 14px;
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
-            align-items: baseline;
+            align-items: center;
         }
 
         .q-num {
             background: #f1f5f9;
             color: var(--text);
-            padding: 2px 9px;
+            padding: 3px 9px;
             border-radius: 6px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 700;
             flex-shrink: 0;
         }
 
+        .q-body {
+            flex: 1;
+            min-width: 220px;
+            overflow-x: auto;
+        }
+
         .options-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
             gap: 10px;
         }
 
@@ -182,12 +194,14 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 12px 14px;
+            padding: 11px 13px;
             border: 1.5px solid var(--border);
             border-radius: 9px;
             cursor: pointer;
             transition: all 0.15s ease;
             background: #ffffff;
+            min-width: 0;
+            overflow-x: auto;
         }
 
         .option-label:hover {
@@ -200,6 +214,14 @@
             width: 17px;
             height: 17px;
             cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .option-content {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
         }
 
         .option-label.correct-opt {
@@ -219,8 +241,9 @@
             margin-top: 12px;
             padding: 10px 14px;
             border-radius: 8px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             display: none;
+            overflow-x: auto;
         }
 
         .feedback.show {
@@ -238,16 +261,16 @@
         }
 
         .controls {
-            margin-top: 32px;
+            margin-top: 28px;
             display: flex;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
             justify-content: center;
         }
 
         button {
-            padding: 14px 28px;
-            font-size: 1rem;
+            padding: 13px 24px;
+            font-size: 0.98rem;
             font-weight: 600;
             border-radius: 10px;
             border: none;
@@ -263,7 +286,6 @@
 
         .btn-primary:hover {
             background: var(--primary-hover);
-            transform: translateY(-1px);
         }
 
         .btn-secondary {
@@ -277,8 +299,8 @@
 
         #score-banner {
             display: none;
-            margin-top: 28px;
-            padding: 26px;
+            margin-top: 24px;
+            padding: 24px;
             border-radius: 14px;
             background: linear-gradient(135deg, #1e3a8a, #2563eb);
             color: white;
@@ -287,23 +309,17 @@
         }
 
         #score-banner h3 {
-            font-size: 1.6rem;
-            margin-bottom: 8px;
+            font-size: 1.5rem;
+            margin-bottom: 6px;
         }
 
         #score-banner p {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             opacity: 0.95;
         }
 
-        .note-box {
-            background: #fefce8;
-            border: 1px solid #fef08a;
-            color: #854d0e;
-            padding: 12px 16px;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            margin-bottom: 16px;
+        mjx-container {
+            margin: 2px 0 !important;
         }
     </style>
 </head>
@@ -320,7 +336,7 @@
 
     <div class="student-bar">
         <input type="text" id="studentName" placeholder="Enter your full name (optional)...">
-        <span style="color: var(--muted); font-size: 0.9rem;">Select an answer for each question, then click <strong>Submit &amp; Check Answers</strong> at the bottom.</span>
+        <span style="color: var(--muted); font-size: 0.88rem;">Select an answer for each question, then tap <strong>Submit &amp; Check Answers</strong>.</span>
     </div>
 
     <div class="section-header">
@@ -645,13 +661,13 @@ function renderQuestions(list, containerId, points) {
         <div class="question-card" id="card-${q.id}">
             <div class="q-title">
                 <span class="q-num">Q${q.num} &bull; ${points} ${points === 1 ? 'mark' : 'marks'}</span>
-                <div>${q.text}</div>
+                <div class="q-body">${q.text}</div>
             </div>
             <div class="options-grid">
                 ${q.options.map(opt => `
                     <label class="option-label" id="lbl-${q.id}-${opt.key}">
                         <input type="radio" name="${q.id}" value="${opt.key}">
-                        <span><strong>(${opt.key})</strong> &nbsp; ${opt.label}</span>
+                        <span class="option-content"><strong>(${opt.key})</strong> <span>${opt.label}</span></span>
                     </label>
                 `).join('')}
             </div>
@@ -675,7 +691,6 @@ function gradeQuiz() {
             const card = document.getElementById(`card-${q.id}`);
             const fb = document.getElementById(`fb-${q.id}`);
 
-            // Clear previous highlights
             card.classList.remove("answered-correct", "answered-wrong");
             q.options.forEach(opt => {
                 const lbl = document.getElementById(`lbl-${q.id}-${opt.key}`);
@@ -708,7 +723,7 @@ function gradeQuiz() {
     evaluateSet(questionsA, 1);
     evaluateSet(questionsB, 2);
 
-    if (window.MathJax) {
+    if (window.MathJax && window.MathJax.typesetPromise) {
         MathJax.typesetPromise();
     }
 
