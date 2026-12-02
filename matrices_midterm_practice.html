@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrices Midterm Interactive Practice (Parts 1–4)</title>
+    <!-- MathJax for crisp matrix rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+            --correct-bg: #dcfce7;
+            --correct-border: #22c55e;
+            --correct-text: #14532d;
+            --wrong-bg: #fee2e2;
+            --wrong-border: #ef4444;
+            --wrong-text: #7f1d1d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: var(--card);
+            padding: 28px 32px;
+            border-radius: 14px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        header p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid #bfdbfe;
+        }
+
+        .student-bar {
+            background: var(--card);
+            padding: 18px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .student-bar input {
+            flex: 1;
+            min-width: 220px;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .student-bar input:focus {
+            border-color: var(--primary);
+        }
+
+        .section-header {
+            margin: 32px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .section-header h2 {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .section-header span {
+            font-size: 0.9rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .question-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px 26px;
+            margin-bottom: 18px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+            transition: border-color 0.2s;
+        }
+
+        .question-card.answered-correct {
+            border-color: var(--correct-border);
+            background-color: #fafffc;
+        }
+
+        .question-card.answered-wrong {
+            border-color: var(--wrong-border);
+            background-color: #fffafa;
+        }
+
+        .q-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+        }
+
+        .q-num {
+            background: #f1f5f9;
+            color: var(--text);
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            background: #ffffff;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .option-label input[type="radio"] {
+            accent-color: var(--primary);
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+        }
+
+        .option-label.correct-opt {
+            background-color: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: var(--correct-text);
+            font-weight: 600;
+        }
+
+        .option-label.wrong-opt {
+            background-color: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: var(--wrong-text);
+        }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.ok {
+            background: var(--correct-bg);
+            color: var(--correct-text);
+        }
+
+        .feedback.err {
+            background: var(--wrong-bg);
+            color: var(--wrong-text);
+        }
+
+        .controls {
+            margin-top: 32px;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        #score-banner {
+            display: none;
+            margin-top: 28px;
+            padding: 26px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.35);
+        }
+
+        #score-banner h3 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+
+        #score-banner p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .note-box {
+            background: #fefce8;
+            border: 1px solid #fef08a;
+            color: #854d0e;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div>
+            <h1>Matrices Midterm Practice</h1>
+            <p>Linear Algebra &bull; Parts 1 to 4 Interactive Worksheet</p>
+        </div>
+        <div class="badge">Total: 28 Marks (22 Questions)</div>
+    </header>
+
+    <div class="student-bar">
+        <input type="text" id="studentName" placeholder="Enter your full name (optional)...">
+        <span style="color: var(--muted); font-size: 0.9rem;">Select an answer for each question, then click <strong>Submit &amp; Check Answers</strong> at the bottom.</span>
+    </div>
+
+    <div class="section-header">
+        <h2>Section A</h2>
+        <span>1 mark each (16 Questions)</span>
+    </div>
+    <div id="section-a-container"></div>
+
+    <div class="section-header">
+        <h2>Section B</h2>
+        <span>2 marks each &bull; No working needed (6 Questions)</span>
+    </div>
+    <div id="section-b-container"></div>
+
+    <div class="controls">
+        <button class="btn-primary" onclick="gradeQuiz()">Submit &amp; Check Answers</button>
+        <button class="btn-secondary" onclick="resetQuiz()">Reset Worksheet</button>
+    </div>
+
+    <div id="score-banner">
+        <h3 id="score-title">Your Score</h3>
+        <p id="score-details"></p>
+    </div>
+</div>
+
+<script>
+const questionsA = [
+    {
+        id: "A1",
+        num: "1",
+        text: "The order of $\begin{bmatrix} 1 & 2 & 3 & 4 \\ 5 & 6 & 7 & 8 \end{bmatrix}$ is:",
+        options: [
+            { key: "a", label: "$4 \times 2$" },
+            { key: "b", label: "$2 \times 4$" },
+            { key: "c", label: "$8 \times 1$" },
+            { key: "d", label: "$1 \times 8$" }
+        ],
+        answer: "b",
+        explanation: "There are 2 rows and 4 columns, so the order is $2 \times 4$."
+    },
+    {
+        id: "A2",
+        num: "2",
+        text: "The most specific name of $\begin{bmatrix} 5 & 0 & 0 \\ 0 & 5 & 0 \\ 0 & 0 & 5 \end{bmatrix}$ is:",
+        options: [
+            { key: "a", label: "Diagonal" },
+            { key: "b", label: "Scalar" },
+            { key: "c", label: "Identity" },
+            { key: "d", label: "Zero" }
+        ],
+        answer: "b",
+        explanation: "A diagonal matrix whose main diagonal entries are all equal (and $\neq 1, 0$) is most specifically called a Scalar matrix."
+    },
+    {
+        id: "A3",
+        num: "3",
+        text: "If $\begin{bmatrix} x+2 & 3 \\ 1 & y \end{bmatrix} = \begin{bmatrix} 5 & 3 \\ 1 & 4 \end{bmatrix}$, then $x + y =$",
+        options: [
+            { key: "a", label: "$5$" },
+            { key: "b", label: "$6$" },
+            { key: "c", label: "$7$" },
+            { key: "d", label: "$8$" }
+        ],
+        answer: "c",
+        explanation: "$x + 2 = 5 \Rightarrow x = 3$, and $y = 4$. Therefore, $x + y = 3 + 4 = 7$."
+    },
+    {
+        id: "A4",
+        num: "4",
+        text: "$A$ is $3 \times 2$ and $B$ is $2 \times 4$. The order of $AB$ is:",
+        options: [
+            { key: "a", label: "$3 \times 4$" },
+            { key: "b", label: "$2 \times 2$" },
+            { key: "c", label: "$4 \times 3$" },
+            { key: "d", label: "$AB$ does not exist" }
+        ],
+        answer: "a",
+        explanation: "Multiplying a $(3 \times 2)$ matrix by a $(2 \times 4)$ matrix yields a $(3 \times 4)$ matrix."
+    },
+    {
+        id: "A5",
+        num: "5",
+        text: "If $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$, then $2A - I =$",
+        options: [
+            { key: "a", label: "$\begin{bmatrix} 1 & 4 \\ 6 & 7 \end{bmatrix}$" },
+            { key: "b", label: "$\begin{bmatrix} 2 & 4 \\ 6 & 8 \end{bmatrix}$" },
+            { key: "c", label: "$\begin{bmatrix} 1 & 2 \\ 3 & 3 \end{bmatrix}$" },
+            { key: "d", label: "$\begin{bmatrix} 3 & 4 \\ 6 & 9 \end{bmatrix}$" }
+        ],
+        answer: "a",
+        explanation: "$2A - I = \begin{bmatrix} 2 & 4 \\ 6 & 8 \end{bmatrix} - \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 4 \\ 6 & 7 \end{bmatrix}$."
+    },
+    {
+        id: "A6",
+        num: "6",
+        text: "$\begin{bmatrix} 3 & x \\ 7 & 4 \end{bmatrix}$ is symmetric when $x =$",
+        options: [
+            { key: "a", label: "$3$" },
+            { key: "b", label: "$4$" },
+            { key: "c", label: "$7$" },
+            { key: "d", label: "$-7$" }
+        ],
+        answer: "c",
+        explanation: "For a symmetric matrix ($A = A^T$), off-diagonal symmetric entries must match: $x = 7$."
+    },
+    {
+        id: "A7",
+        num: "7",
+        text: "Every diagonal entry of a skew-symmetric matrix is:",
+        options: [
+            { key: "a", label: "$1$" },
+            { key: "b", label: "$0$" },
+            { key: "c", label: "equal to the others" },
+            { key: "d", label: "positive" }
+        ],
+        answer: "b",
+        explanation: "Since $a_{ii} = -a_{ii}$, $2a_{ii} = 0 \Rightarrow a_{ii} = 0$."
+    },
+    {
+        id: "A8",
+        num: "8",
+        text: "$\begin{vmatrix} 3 & 2 \\ 1 & 4 \end{vmatrix} =$",
+        options: [
+            { key: "a", label: "$14$" },
+            { key: "b", label: "$12$" },
+            { key: "c", label: "$10$" },
+            { key: "d", label: "$5$" }
+        ],
+        answer: "c",
+        explanation: "$(3)(4) - (2)(1) = 12 - 2 = 10$."
+    },
+    {
+        id: "A9",
+        num: "9",
+        text: "The inverse of $\begin{bmatrix} 3 & 1 \\ 5 & 2 \end{bmatrix}$ is:",
+        options: [
+            { key: "a", label: "$\begin{bmatrix} 2 & -1 \\ -5 & 3 \end{bmatrix}$" },
+            { key: "b", label: "$\begin{bmatrix} 2 & 1 \\ 5 & 3 \end{bmatrix}$" },
+            { key: "c", label: "$\begin{bmatrix} -2 & 1 \\ 5 & -3 \end{bmatrix}$" },
+            { key: "d", label: "$\begin{bmatrix} 3 & -1 \\ -5 & 2 \end{bmatrix}$" }
+        ],
+        answer: "a",
+        explanation: "Determinant $|A| = 3(2) - 1(5) = 1$. Swapping main diagonal and negating off-diagonal gives $\begin{bmatrix} 2 & -1 \\ -5 & 3 \end{bmatrix}$."
+    },
+    {
+        id: "A10",
+        num: "10",
+        text: "Which matrix has no inverse?",
+        options: [
+            { key: "a", label: "$\begin{bmatrix} 2 & 4 \\ 1 & 2 \end{bmatrix}$" },
+            { key: "b", label: "$\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$" },
+            { key: "c", label: "$\begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}$" },
+            { key: "d", label: "$\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$" }
+        ],
+        answer: "a",
+        explanation: "For $\begin{bmatrix} 2 & 4 \\ 1 & 2 \end{bmatrix}$, the determinant is $(2)(2) - (4)(1) = 0$, so it is singular (non-invertible)."
+    },
+    {
+        id: "A11",
+        num: "11",
+        text: "$A$ is $3 \times 3$ and $|A| = 3$. Then $|2A| =$",
+        options: [
+            { key: "a", label: "$6$" },
+            { key: "b", label: "$12$" },
+            { key: "c", label: "$18$" },
+            { key: "d", label: "$24$" }
+        ],
+        answer: "d",
+        explanation: "$|kA| = k^n |A| = 2^3 \cdot 3 = 8 \cdot 3 = 24$."
+    },
+    {
+        id: "A12",
+        num: "12",
+        text: "The rank of $\begin{bmatrix} 1 & 2 \\ 3 & 6 \end{bmatrix}$ is:",
+        options: [
+            { key: "a", label: "$0$" },
+            { key: "b", label: "$1$" },
+            { key: "c", label: "$2$" },
+            { key: "d", label: "$3$" }
+        ],
+        answer: "b",
+        explanation: "Row 2 is $3 \times \text{Row 1}$, leaving 1 linearly independent non-zero row, so $\text{rank} = 1$."
+    },
+    {
+        id: "A13",
+        num: "13",
+        text: "The largest possible rank of a $3 \times 4$ matrix is:",
+        options: [
+            { key: "a", label: "$2$" },
+            { key: "b", label: "$3$" },
+            { key: "c", label: "$4$" },
+            { key: "d", label: "$12$" }
+        ],
+        answer: "b",
+        explanation: "$\text{rank}(A) \le \min(3, 4) = 3$."
+    },
+    {
+        id: "A14",
+        num: "14",
+        text: "For $D = \text{diag}(2, -3, 5)$, $|D| =$",
+        options: [
+            { key: "a", label: "$4$" },
+            { key: "b", label: "$-30$" },
+            { key: "c", label: "$30$" },
+            { key: "d", label: "$0$" }
+        ],
+        answer: "b",
+        explanation: "The determinant of a diagonal matrix is the product of its diagonal entries: $2 \times (-3) \times 5 = -30$."
+    },
+    {
+        id: "A15",
+        num: "15",
+        text: "If $\text{rank}(A) = 2$ and $\text{rank}([A|B]) = 3$, the system $AX = B$ has:",
+        options: [
+            { key: "a", label: "a unique solution" },
+            { key: "b", label: "infinitely many solutions" },
+            { key: "c", label: "no solution" },
+            { key: "d", label: "only the trivial solution" }
+        ],
+        answer: "c",
+        explanation: "Since $\text{rank}(A) \neq \text{rank}([A|B])$, the system is inconsistent and has no solution."
+    },
+    {
+        id: "A16",
+        num: "16",
+        text: "$(AB)^T =$",
+        options: [
+            { key: "a", label: "$A^T B^T$" },
+            { key: "b", label: "$B^T A^T$" },
+            { key: "c", label: "$AB$" },
+            { key: "d", label: "$BA$" }
+        ],
+        answer: "b",
+        explanation: "The transpose of a product reverses the order of multiplication: $(AB)^T = B^T A^T$."
+    }
+];
+
+const questionsB = [
+    {
+        id: "B1",
+        num: "1",
+        text: "For $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 0 & 1 \\ 2 & -1 \end{bmatrix}$, the product $AB$ is:",
+        options: [
+            { key: "a", label: "$\begin{bmatrix} 3 & 4 \\ -1 & 0 \end{bmatrix}$" },
+            { key: "b", label: "$\begin{bmatrix} 0 & 2 \\ 6 & -4 \end{bmatrix}$" },
+            { key: "c", label: "$\begin{bmatrix} 4 & -1 \\ 8 & -1 \end{bmatrix}$" },
+            { key: "d", label: "$\begin{bmatrix} 4 & 1 \\ 8 & 1 \end{bmatrix}$" }
+        ],
+        answer: "c",
+        explanation: "$AB = \begin{bmatrix} 1(0)+2(2) & 1(1)+2(-1) \\ 3(0)+4(2) & 3(1)+4(-1) \end{bmatrix} = \begin{bmatrix} 4 & -1 \\ 8 & -1 \end{bmatrix}$."
+    },
+    {
+        id: "B2",
+        num: "2",
+        text: "For $A = \begin{bmatrix} 2 & -1 \\ 0 & 3 \\ 5 & 4 \end{bmatrix}$, the transpose $A^T$ is:",
+        options: [
+            { key: "a", label: "$\begin{bmatrix} -2 & 0 & -5 \\ 1 & -3 & -4 \end{bmatrix}$" },
+            { key: "b", label: "$\begin{bmatrix} 2 & 0 & 5 \\ -1 & 3 & 4 \end{bmatrix}$" },
+            { key: "c", label: "$\begin{bmatrix} 5 & 0 & 2 \\ 4 & 3 & -1 \end{bmatrix}$" },
+            { key: "d", label: "$\begin{bmatrix} 2 & -1 \\ 0 & 3 \\ 5 & 4 \end{bmatrix}$" }
+        ],
+        answer: "b",
+        explanation: "Converting rows into columns gives $\begin{bmatrix} 2 & 0 & 5 \\ -1 & 3 & 4 \end{bmatrix}$."
+    },
+    {
+        id: "B3",
+        num: "3",
+        text: "$\begin{vmatrix} 1 & 2 & 0 \\ 3 & 1 & 4 \\ 2 & 0 & 1 \end{vmatrix} =$",
+        options: [
+            { key: "a", label: "$-9$" },
+            { key: "b", label: "$-11$" },
+            { key: "c", label: "$11$" },
+            { key: "d", label: "$1$" }
+        ],
+        answer: "c",
+        explanation: "Expanding along row 1: $1(1 - 0) - 2(3 - 8) + 0 = 1 - 2(-5) = 1 + 10 = 11$."
+    },
+    {
+        id: "B4",
+        num: "4",
+        text: "The inverse of $\begin{bmatrix} 2 & 5 \\ 1 & 3 \end{bmatrix}$ is:",
+        options: [
+            { key: "a", label: "$\begin{bmatrix} 3 & 5 \\ 1 & 2 \end{bmatrix}$" },
+            { key: "b", label: "$\begin{bmatrix} -3 & 5 \\ 1 & -2 \end{bmatrix}$" },
+            { key: "c", label: "$\begin{bmatrix} 3 & -1 \\ -5 & 2 \end{bmatrix}$" },
+            { key: "d", label: "$\begin{bmatrix} 3 & -5 \\ -1 & 2 \end{bmatrix}$" }
+        ],
+        answer: "d",
+        explanation: "$|A| = 2(3) - 5(1) = 1$. Swapping main diagonal and negating off-diagonal gives $\begin{bmatrix} 3 & -5 \\ -1 & 2 \end{bmatrix}$."
+    },
+    {
+        id: "B5",
+        num: "5",
+        text: "The rank of $\begin{bmatrix} 1 & 0 & 2 \\ 2 & 1 & 3 \\ 3 & 1 & 5 \end{bmatrix}$ is:",
+        options: [
+            { key: "a", label: "$1$" },
+            { key: "b", label: "$2$" },
+            { key: "c", label: "$3$" },
+            { key: "d", label: "$0$" }
+        ],
+        answer: "b",
+        explanation: "Notice $\text{Row 1} + \text{Row 2} = [1+2, 0+1, 2+3] = [3, 1, 5] = \text{Row 3}$, so Row 3 reduces to zeros, leaving 2 independent rows."
+    },
+    {
+        id: "B6",
+        num: "6",
+        text: "Which pair $(x, y)$ solves $\begin{cases} 2x + 5y = 9 \\ x + 3y = 5 \end{cases}$?",
+        options: [
+            { key: "a", label: "$(1, 2)$" },
+            { key: "b", label: "$(7, -1)$" },
+            { key: "c", label: "$(2, 1)$" },
+            { key: "d", label: "$(5, 0)$" }
+        ],
+        answer: "c",
+        explanation: "Substituting $(2, 1)$: $2(2) + 5(1) = 9$ and $2 + 3(1) = 5$."
+    }
+];
+
+function renderQuestions(list, containerId, points) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = list.map(q => `
+        <div class="question-card" id="card-${q.id}">
+            <div class="q-title">
+                <span class="q-num">Q${q.num} &bull; ${points} ${points === 1 ? 'mark' : 'marks'}</span>
+                <div>${q.text}</div>
+            </div>
+            <div class="options-grid">
+                ${q.options.map(opt => `
+                    <label class="option-label" id="lbl-${q.id}-${opt.key}">
+                        <input type="radio" name="${q.id}" value="${opt.key}">
+                        <span><strong>(${opt.key})</strong> &nbsp; ${opt.label}</span>
+                    </label>
+                `).join('')}
+            </div>
+            <div class="feedback" id="fb-${q.id}"></div>
+        </div>
+    `).join('');
+}
+
+renderQuestions(questionsA, "section-a-container", 1);
+renderQuestions(questionsB, "section-b-container", 2);
+
+function gradeQuiz() {
+    let totalScore = 0;
+    let maxScore = 0;
+    let unanswered = 0;
+
+    const evaluateSet = (list, points) => {
+        list.forEach(q => {
+            maxScore += points;
+            const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+            const card = document.getElementById(`card-${q.id}`);
+            const fb = document.getElementById(`fb-${q.id}`);
+
+            // Clear previous highlights
+            card.classList.remove("answered-correct", "answered-wrong");
+            q.options.forEach(opt => {
+                const lbl = document.getElementById(`lbl-${q.id}-${opt.key}`);
+                lbl.classList.remove("correct-opt", "wrong-opt");
+            });
+
+            const correctLbl = document.getElementById(`lbl-${q.id}-${q.answer}`);
+            correctLbl.classList.add("correct-opt");
+
+            if (!selected) {
+                unanswered++;
+                card.classList.add("answered-wrong");
+                fb.className = "feedback show err";
+                fb.innerHTML = `<strong>Unanswered.</strong> Correct answer: <strong>(${q.answer})</strong> &mdash; ${q.explanation}`;
+            } else if (selected.value === q.answer) {
+                totalScore += points;
+                card.classList.add("answered-correct");
+                fb.className = "feedback show ok";
+                fb.innerHTML = `<strong>Correct! (+${points})</strong> &mdash; ${q.explanation}`;
+            } else {
+                card.classList.add("answered-wrong");
+                const wrongLbl = document.getElementById(`lbl-${q.id}-${selected.value}`);
+                wrongLbl.classList.add("wrong-opt");
+                fb.className = "feedback show err";
+                fb.innerHTML = `<strong>Incorrect.</strong> Correct answer: <strong>(${q.answer})</strong> &mdash; ${q.explanation}`;
+            }
+        });
+    };
+
+    evaluateSet(questionsA, 1);
+    evaluateSet(questionsB, 2);
+
+    if (window.MathJax) {
+        MathJax.typesetPromise();
+    }
+
+    const name = document.getElementById("studentName").value.trim();
+    const banner = document.getElementById("score-banner");
+    const title = document.getElementById("score-title");
+    const details = document.getElementById("score-details");
+
+    const pct = Math.round((totalScore / maxScore) * 100);
+    title.textContent = name ? `${name}'s Score: ${totalScore} / ${maxScore} (${pct}%)` : `Your Score: ${totalScore} / ${maxScore} (${pct}%)`;
+    details.textContent = unanswered > 0
+        ? `You left ${unanswered} question(s) unanswered. Review the explanations above and try again!`
+        : `Great job completing the worksheet! Review any highlighted explanations above.`;
+
+    banner.style.display = "block";
+    banner.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('.question-card').forEach(c => c.classList.remove("answered-correct", "answered-wrong"));
+    document.querySelectorAll('.option-label').forEach(l => l.classList.remove("correct-opt", "wrong-opt"));
+    document.querySelectorAll('.feedback').forEach(f => {
+        f.className = "feedback";
+        f.innerHTML = "";
+    });
+    document.getElementById("score-banner").style.display = "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
