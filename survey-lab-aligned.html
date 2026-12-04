@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر تحليل نتائج استبيان الأدوات التفاعلية ومولدات الأسئلة</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0f766e;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 16px;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 22px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.16);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.4rem; }
+    .hero p { margin: 0; opacity: 0.95; font-size: 0.96rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .upload-box {
+      border: 2px dashed #93c5fd;
+      background: #eff6ff;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+    select, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    button {
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      border: none;
+    }
+    button.secondary {
+      background: var(--accent);
+    }
+    button.ghost {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .kpi .val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .kpi .lbl {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .bar-row {
+      margin-bottom: 12px;
+    }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+    .bar-track {
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: right;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    .note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .feedback-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .fb-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .fb-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: var(--accent);
+    }
+    .fb-box ul {
+      margin: 0;
+      padding-right: 18px;
+    }
+    .fb-box li {
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>مختبر تحليل نتائج استبيان الأدوات التفاعلية ومولدات الأسئلة</h1>
+      <p>متوافق مباشرة مع أعمدة ملف CSV الصادر من استبيان مادة الإحصاء (الأجهزة، معدل الاستخدام، عبارات مقياس ليكرت 3–9، الأدوات الأكثر فائدة 10، والأسئلة المفتوحة 11–12).</p>
+    </section>
+
+    <section class="card">
+      <h2>1. مصدر البيانات والتصفية حسب أعمدة الاستبيان</h2>
+      <div class="badge" id="statusBadge">البيانات الحالية: 19 رداً فعلياً من ملف CSV المدمج</div>
+      <div class="upload-box">
+        <label for="csvInput">ارفعي ملف CSV المحدّث من Google Forms (بنفس الأعمدة الأصلية):</label>
+        <input type="file" id="csvInput" accept=".csv,text/csv" />
+        <div class="note">يعمل المختبر محلياً على متصفحكِ دون إنترنت، ويتعرف تلقائياً على الأعمدة العربية/الإنجليزية الأصلية للاستبيان.</div>
+      </div>
+
+      <div class="controls-grid">
+        <div>
+          <label for="deviceFilter">تصفية حسب الجهاز (السؤال 1):</label>
+          <select id="deviceFilter">
+            <option value="ALL">جميع الأجهزة</option>
+            <option value="Smartphone">الهاتف الذكي (Smartphone)</option>
+            <option value="Tablet">الجهاز اللوحي (Tablet)</option>
+            <option value="Laptop">الحاسوب المحمول أو المكتبي (Laptop / Desktop)</option>
+          </select>
+        </div>
+        <div>
+          <label for="freqFilter">تصفية حسب معدل الاستخدام (السؤال 2):</label>
+          <select id="freqFilter">
+            <option value="ALL">جميع معدلات الاستخدام</option>
+            <option value="2–4">من 2 إلى 4 مرات (2–4 times)</option>
+            <option value="5 or more">5 مرات أو أكثر (5 or more times)</option>
+            <option value="Once">مرة واحدة فقط (Once)</option>
+            <option value="Haven't">لم أستخدمها بعد (Haven't used them yet)</option>
+          </select>
+        </div>
+        <div>
+          <label for="toolFilter">تصفية حسب الأداة المختارة (السؤال 10):</label>
+          <select id="toolFilter">
+            <option value="ALL">جميع الأدوات</option>
+            <option value="Gemini Interactive World">عالم الإحصاء الافتراضي التفاعلي</option>
+            <option value="Midterm Practice">مولد تدريب الاختبار النصفي</option>
+            <option value="Homework">مولد الواجبات والتدريبات</option>
+            <option value="Stats Lab">مختبر تشكيل البيانات (Stats Lab)</option>
+            <option value="Stats Pro">المولد المتقدم للإحصاء (Stats Pro)</option>
+            <option value="Bell Curve Quest">مغامرة المنحنى الجرسي (Bell Curve Quest)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="resetBtn" class="ghost" type="button">إعادة ضبط الفلاتر</button>
+        <button id="reloadBuiltInBtn" class="secondary" type="button">استعادة بيانات الـ 19 رداً</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. المؤشرات الإحصائية الرئيسية</h2>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="val" id="kpiN">19</div>
+          <div class="lbl">عدد الردود المفلترة (n)</div>
+        </div>
+        <div class="kpi">
+          <div class="val" id="kpiGrandMean">4.20</div>
+          <div class="lbl">المتوسط العام لمقياس ليكرت (من 5)</div>
+        </div>
+        <div class="kpi">
+          <div class="val" id="kpiSd">1.00</div>
+          <div class="lbl">الانحراف المعياري العام (SD)</div>
+        </div>
+        <div class="kpi">
+          <div class="val" id="kpiMobile">73.7%</div>
+          <div class="lbl">استخدام الهاتف الذكي (إجمالي)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. متوسطات عبارات مقياس ليكرت (الأسئلة 3 إلى 9)</h2>
+      <div id="likertBars"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. أكثر الأدوات فائدة (السؤال 10 — إمكانية اختيار أكثر من أداة)</h2>
+      <div id="toolBars"></div>
+    </section>
+
+    <section class="card">
+      <h2>5. الملاحظات المفتوحة للطلبة (السؤالان 11 و12)</h2>
+      <div class="feedback-list">
+        <div class="fb-box">
+          <h3>أكثر ميزة أعجبت الطلبة (سؤال 11)</h3>
+          <ul id="likedList"></ul>
+        </div>
+        <div class="fb-box">
+          <h3>اقتراحات التحسين والتعليقات (سؤال 12)</h3>
+          <ul id="suggList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>6. جدول الردود التفصيلي</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الطابع الزمني</th>
+              <th>الجهاز (س1)</th>
+              <th>معدل الاستخدام (س2)</th>
+              <th>متوسط ليكرت (س3–س9)</th>
+              <th>الأدوات المختارة (س10)</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const INITIAL_DATA = {"total_n": 19, "columns": ["طابع زمني", "1. الجهاز الأكثر استخداماً للدخول إلى الروابط والأدوات / Most used device to access the tools:", "2. كم مرة تقريباً استخدمتَ الأدوات التفاعلية ومولدات الأسئلة خلال الفصل؟ / How often did you use the tools?", "يرجى تحديد مدى موافقتك على العبارات التالية / Please indicate your agreement with the following statements: [3. كانت الروابط والألعاب ومولدات الأسئلة سهلة الفتح والاستخدام على جهازي دون مشاكل تقنية. (Easy to access and use)]", "يرجى تحديد مدى موافقتك على العبارات التالية / Please indicate your agreement with the following statements: [4. ساعدتني المختبرات والألعاب البصرية على فهم المفاهيم الإحصائية بشكل أوضح من الشرح النظري وحده. (Improved visual & conceptual understanding)]", "يرجى تحديد مدى موافقتك على العبارات التالية / Please indicate your agreement with the following statements: [5. ساعدتني مولدات الأسئلة على التدرب المستمر وتنوع المسائل بشكل أفضل من أوراق العمل الثابتة. (Better repeated practice via question generators)]", "يرجى تحديد مدى موافقتك على العبارات التالية / Please indicate your agreement with the following statements: [6. وفّرت لي هذه الأدوات تغذية راجعة سريعة ساعدتني على اكتشاف أخطائي وتصحيح فهمي مباشرة. (Immediate feedback helped correct mistakes)]", "يرجى تحديد مدى موافقتك على العبارات التالية / Please indicate your agreement with the following statements: [7. قلّلت هذه الأدوات التفاعلية من شعوري بصعوبة أو قلق مادة الإحصاء. (Reduced statistics anxiety)]", "يرجى تحديد مدى موافقتك على العبارات التالية / Please indicate your agreement with the following statements: [8. زادت هذه الأدوات من استعدادي وثقتي عند حل الواجبات والتقدم للاختبارات. (Improved readiness for homework & exams)]", "يرجى تحديد مدى موافقتك على العبارات التالية / Please indicate your agreement with the following statements: [9. أنصح بالاستمرار في استخدام هذه الأدوات التفاعلية وتوسيعها في تدريس الإحصاء مستقبلاً. (Recommend continuing these tools)]", "11. ما أكثر ميزة أعجبتك في هذه الأدوات؟ (اختياري) / What did you like most about these tools?", "10. أي الأدوات التالية كانت الأكثر فائدة بالنسبة لك؟ (يمكن اختيار أكثر من إجابة) / Which tools were most useful to you?", "12. هل لديك أي اقتراح لتحسين هذه الأدوات أو إضافة أفكار جديدة لها؟ (اختياري) / Any suggestions for improvement?"], "item_labels": ["سهولة الفتح والاستخدام", "وضوح الفهم البصري والمفاهيمي", "تنوع التدريب عبر مولدات الأسئلة", "التغذية الراجعة السريعة", "تقليل قلق مادة الإحصاء", "زيادة الاستعداد والثقة للاختبارات", "التوصية بالاستمرار والتوسع"], "records": [{"id": 1, "timestamp": "2026/12/03 8:25:28 م غرينتش+3", "device": "الهاتف الذكي (Smartphone)", "frequency": "مرة واحدة فقط (Once)", "scores": [4, 4, 3, 4, 4, 3, 4], "mean": 3.71, "tools": "مولد تدريب الاختبار النصفي (Midterm Practice)", "liked": "", "suggestion": ""}, {"id": 2, "timestamp": "2026/12/03 8:26:29 م غرينتش+3", "device": "الجهاز اللوحي (Tablet)", "frequency": "من 2 إلى 4 مرات (2–4 times)", "scores": [5, 5, 5, 5, 5, 5, 5], "mean": 5.0, "tools": "مولد تدريب الاختبار النصفي (Midterm Practice);مولد الواجبات والتدريبات (Homework)", "liked": "", "suggestion": ""}, {"id": 3, "timestamp": "2026/12/03 8:26:46 م غرينتش+3", "device": "الهاتف الذكي (Smartphone)", "frequency": "من 2 إلى 4 مرات (2–4 times)", "scores": [4, 4, 4, 4, 4, 4, 4], "mean": 4.0, "tools": "عالم الإحصاء الافتراضي التفاعلي (Gemini Interactive World)", "liked": "", "suggestion": "شكرا"}, {"id": 4, "timestamp": "2026/12/03 8:28:10 م غرينتش+3", "device": "الهاتف الذكي (Smartphone)", "frequency": "من 2 إلى 4 مرات (2–4 times)", "scores": [5, 4, 3, 4, 3, 5, 5], "mean": 4.14, "tools": "مختبر تشكيل البيانات (Stats Lab);مغامرة المنحنى الجرسي (Bell Curve Quest);عالم الإحصاء الافتراضي التفاعلي (Gemini Interactive World);مولد تدريب الاختبار النصفي (Midterm Practice);مولد الواجبات والتدريبات (Homework);المولد المتقدم للإحصاء (Stats Pro)", "liked": "", "suggestion": ""}, {"id": 5, "timestamp": "2026/12/03 8:28:58 م غرينتش+3", "device": "الجهاز اللوحي (Tablet)", "frequency": "لم أستخدمها بعد (Haven't used them yet)", "scores": [4, 3, 3, 3, 3, 4, 4], "mean": 3.43, "tools": "المولد المتقدم للإحصاء (Stats Pro)", "liked": "", "suggestion": "لا"}, {"id": 6, "timestamp": "2026/12/03 8:29:21 م غرينتش+3", "device": "الجهاز اللوحي (Tablet)", "frequency": "لم أستخدمها بعد (Haven't used them yet)", "scores": [4, 4, 4, 4, 4, 4, 4], "mean": 4.0, "tools": "مختبر تشكيل البيانات (Stats Lab)", "liked": "", "suggestion": ""}, {"id": 7, "timestamp": "2026/12/03 8:29:49 م غرينتش+3", "device": "الهاتف الذكي (Smartphone)", "frequency": "مرة واحدة فقط (Once)", "scores": [5, 5, 5, 5, 5, 5, 5], "mean": 5.0, "tools": "مختبر تشكيل البيانات (Stats Lab)", "liked": "", "suggestion": ""}, {"id": 8, "timestamp": "2026/12/03 8:32:53 م غرينتش+3", "device": "الهاتف الذكي (Smartphone)", "frequency": "لم أستخدمها بعد (Haven't used them yet)", "scores": [5, 5, 5, 5, 5, 5, 5], "mean": 5.0, "tools": "مختبر تشكيل البيانات (Stats Lab);مغامرة المنحنى الجرسي (Bell Curve Quest);عالم الإحصاء الافتراضي التفاعلي (Gemini Interactive World);مولد تدريب الاختبار النصفي (Midterm Practice);مولد الواجبات والتدريبات (Homework);المولد المتقدم للإحصاء (Stats Pro)", "liked": "سهولة الاستخدام، والتفاعل المباشر، وتبسيط المفاهيم الإحصائية، مع توفير تدريبات متنوعة تساعد على الفهم والاستعداد للاختبارات\\.", "suggestion": ""}, {"id": 9, "timestamp": "2026/12/03 8:32:59 م غرينتش+3", "device": "الحاسوب المحمول أو المكتبي (Laptop / Desktop)", "frequency": "من 2 إلى 4 مرات (2–4 times)", "scores": [5, 5, 5, 5, 5, 5, 5], "mean": 5.0, "tools": "مختبر تشكيل البيانات (Stats Lab);مغامرة المنحنى الجرسي (Bell Curve Quest);عالم الإحصاء الافتراضي التفاعلي (Gemini Interactive World);مولد تدريب الاختبار النصفي (Midterm Practice);مولد الواجبات والتدريبات (Homework);المولد المتقدم للإحصاء (Stats Pro)", "liked": "", "suggestion": ""}, {"id": 10, "timestamp": "2026/12/03 8:34:17 م غرينتش+3", "device": "الجهاز اللوحي (Tablet)", "frequency": "من 2 إلى 4 مرات (2–4 times)", "scores": [5, 5, 5, 5, 5, 5, 5], "mean": 5.0, "tools": "عالم الإحصاء الافتراضي التفاعلي (Gemini Interactive World);مولد تدريب الاختبار النصفي (Midterm Practice);مولد الواجبات والتدريبات (Homework);المولد المتقدم للإحصاء (Stats Pro)", "liked": "", "suggestion": ""}, {"id": 11, "timestamp": "2026/12/03 8:53:03 م غرينتش+3", "device": "الهاتف الذكي (Smartphone)", "frequency": "5 مرات أو أكثر (5 or more times)", "scores": [5, 5, 5, 5, 5, 5, 5], "mean": 5.0, "tools": "مختبر تشكيل البيانات (Stats Lab);مغامرة المنحنى الجرسي (Bell Curve Quest);عالم الإحصاء الافتراضي التفاعلي (Gemini Interactive World);مولد تدريب الاختبار النصفي (Midterm Practice);مولد الواجبات والتدريبات (Homework);المولد المتقدم للإحصاء (Stats Pro)", "liked": "", "suggestion": ""}, {"id": 12, "timestamp": "2026/12/03 9:18:40 م غرينتش+3", "device": "الهاتف الذكي (Smartphone);الجهاز اللوحي (Tablet)", "frequency": "من 2 إلى 4 مرات (2–4 times)", "scores": [5, 5, 5, 5, 5, 5, 5], "mean": 5.0, "tools": "عالم الإحصاء الافتراضي التفاعلي (Gemini Interactive World)", "liked": "سهوله وصول المعلومه", "suggestion": "استمري دكتوره"}, {"id": 13, "timestamp": "2026/12/03 9:40:10 م غرينتش+3", "device": "الهاتف الذكي (Smartphone)", "frequency": "من 2 إلى 4 مرات (2–4 times)", "scores": [3, 4, 4, 4, 3, 3, 5], "mean": 3.71, "tools": "مولد تدريب الاختبار النصفي (Midterm Practice);مولد الواجبات والتدريبات (Homework)", "liked": "", "suggestion": ""}, {"id": 14, "timestamp": "2026/12/03 9:44:28 م غرينتش+3", "device": "الهاتف الذكي (Smartphone)", "frequency": "لم أستخدمها بعد (Haven't used them yet)", "scores": [4, 3, 4, 4, 4, 4, 4], "mean": 3.86, "tools": "مولد الواجبات والتدريبات (Homework)", "liked": "", "suggestion": ""}, {"id": 15, "timestamp": "2026/12/03 9:48:25 م غرينتش+3", "device": "الهاتف الذكي (Smartphone)", "frequency": "من 2 إلى 4 مرات (2–4 times)", "scores": [1, 1, 1, 1, 1, 1, 1], "mean": 1.0, "tools": "مغامرة المنحنى الجرسي (Bell Curve Quest);مولد تدريب الاختبار النصفي (Midterm Practice)", "liked": "", "suggestion": "شكرا"}, {"id": 16, "timestamp": "2026/12/03 10:42:25 م غرينتش+3", "device": "الهاتف الذكي (Smartphone)", "frequency": "من 2 إلى 4 مرات (2–4 times)", "scores": [4, 4, 3, 4, 3, 5, 4], "mean": 3.86, "tools": "مولد الواجبات والتدريبات (Homework)", "liked": "", "suggestion": ""}, {"id": 17, "timestamp": "2026/12/03 11:58:26 م غرينتش+3", "device": "الهاتف الذكي (Smartphone)", "frequency": "من 2 إلى 4 مرات (2–4 times)", "scores": [4, 4, 4, 4, 4, 4, 4], "mean": 4.0, "tools": "عالم الإحصاء الافتراضي التفاعلي (Gemini Interactive World)", "liked": "", "suggestion": ""}, {"id": 18, "timestamp": "2026/12/04 12:43:21 ص غرينتش+3", "device": "الهاتف الذكي (Smartphone)", "frequency": "5 مرات أو أكثر (5 or more times)", "scores": [4, 4, 4, 4, 4, 4, 4], "mean": 4.0, "tools": "مختبر تشكيل البيانات (Stats Lab);عالم الإحصاء الافتراضي التفاعلي (Gemini Interactive World)", "liked": "سهله و تعليمية", "suggestion": ""}, {"id": 19, "timestamp": "2026/12/04 1:11:25 ص غرينتش+3", "device": "الهاتف الذكي (Smartphone)", "frequency": "من 2 إلى 4 مرات (2–4 times)", "scores": [5, 5, 5, 5, 5, 5, 5], "mean": 5.0, "tools": "مختبر تشكيل البيانات (Stats Lab);مغامرة المنحنى الجرسي (Bell Curve Quest);عالم الإحصاء الافتراضي التفاعلي (Gemini Interactive World);مولد تدريب الاختبار النصفي (Midterm Practice);مولد الواجبات والتدريبات (Homework);المولد المتقدم للإحصاء (Stats Pro)", "liked": "سهلة ومبتكرة", "suggestion": "شكرا"}]};
+    let currentData = JSON.parse(JSON.stringify(INITIAL_DATA));
+
+    const TOOL_LIST = [
+      { key: "Gemini Interactive World", label: "عالم الإحصاء الافتراضي التفاعلي (Gemini Interactive World)" },
+      { key: "Midterm Practice", label: "مولد تدريب الاختبار النصفي (Midterm Practice)" },
+      { key: "Homework", label: "مولد الواجبات والتدريبات (Homework)" },
+      { key: "Stats Lab", label: "مختبر تشكيل البيانات (Stats Lab)" },
+      { key: "Stats Pro", label: "المولد المتقدم للإحصاء (Stats Pro)" },
+      { key: "Bell Curve Quest", label: "مغامرة المنحنى الجرسي (Bell Curve Quest)" }
+    ];
+
+    function parseScore(val) {
+      if (val === null || val === undefined || val === "") return null;
+      const m = String(val).trim().match(/^[1-5]/);
+      return m ? parseInt(m[0], 10) : null;
+    }
+
+    function parseCSVLine(line) {
+      const result = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        const next = line[i + 1];
+        if (ch === '"' && inQuotes && next === '"') {
+          cur += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          result.push(cur);
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur);
+      return result;
+    }
+
+    function parseFullCSV(text) {
+      const cleanText = text.replace(/^\uFEFF/, "");
+      const lines = cleanText.split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length < 2) return null;
+      const headers = parseCSVLine(lines[0]);
+      const records = [];
+      for (let r = 1; r < lines.length; r++) {
+        const cells = parseCSVLine(lines[r]);
+        if (cells.length < 10) continue;
+        const scores = [3, 4, 5, 6, 7, 8, 9].map(idx => parseScore(cells[idx] || ""));
+        const valid = scores.filter(x => x !== null);
+        const mean = valid.length ? Number((valid.reduce((a, b) => a + b, 0) / valid.length).toFixed(2)) : 0;
+        records.push({
+          id: r,
+          timestamp: cells[0] || "",
+          device: cells[1] || "",
+          frequency: cells[2] || "",
+          scores,
+          mean,
+          liked: (cells[10] || "").trim(),
+          tools: (cells[11] || "").trim(),
+          suggestion: (cells[12] || "").trim()
+        });
+      }
+      return {
+        total_n: records.length,
+        columns: headers,
+        item_labels: INITIAL_DATA.item_labels,
+        records
+      };
+    }
+
+    function getFilteredRecords() {
+      const dev = document.getElementById("deviceFilter").value;
+      const freq = document.getElementById("freqFilter").value;
+      const tool = document.getElementById("toolFilter").value;
+
+      return currentData.records.filter(rec => {
+        const okDev = dev === "ALL" || rec.device.includes(dev);
+        const okFreq = freq === "ALL" || rec.frequency.includes(freq);
+        const okTool = tool === "ALL" || rec.tools.includes(tool);
+        return okDev && okFreq && okTool;
+      });
+    }
+
+    function render() {
+      const recs = getFilteredRecords();
+      const n = recs.length;
+      document.getElementById("kpiN").textContent = String(n);
+
+      const allScores = [];
+      recs.forEach(r => r.scores.forEach(s => { if (s !== null) allScores.push(s); }));
+      let grandMean = 0, sd = 0;
+      if (allScores.length > 0) {
+        grandMean = allScores.reduce((a, b) => a + b, 0) / allScores.length;
+        const variance = allScores.reduce((acc, v) => acc + Math.pow(v - grandMean, 2), 0) / (allScores.length > 1 ? allScores.length - 1 : 1);
+        sd = Math.sqrt(variance);
+      }
+      document.getElementById("kpiGrandMean").textContent = n > 0 ? grandMean.toFixed(2) : "0.00";
+      document.getElementById("kpiSd").textContent = n > 0 ? sd.toFixed(2) : "0.00";
+
+      const mobileCount = recs.filter(r => r.device.includes("Smartphone")).length;
+      const mobilePct = n > 0 ? ((mobileCount / n) * 100).toFixed(1) + "%" : "0.0%";
+      document.getElementById("kpiMobile").textContent = mobilePct;
+
+      // Likert items 3..9
+      const likertContainer = document.getElementById("likertBars");
+      likertContainer.innerHTML = "";
+      currentData.item_labels.forEach((lbl, idx) => {
+        const vals = recs.map(r => r.scores[idx]).filter(x => x !== null);
+        const mean = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
+        const agree = vals.filter(x => x >= 4).length;
+        const agreePct = vals.length ? ((agree / vals.length) * 100).toFixed(1) : "0.0";
+        const widthPct = Math.min(100, Math.max(0, (mean / 5) * 100));
+
+        const row = document.createElement("div");
+        row.className = "bar-row";
+        row.innerHTML = `
+          <div class="bar-meta">
+            <span><strong>${idx + 3}. ${lbl}</strong></span>
+            <span>المتوسط: <strong>${mean.toFixed(2)}</strong> / 5 (موافقة: ${agreePct}%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${widthPct}%"></div></div>
+        `;
+        likertContainer.appendChild(row);
+      });
+
+      // Tools Q10
+      const toolContainer = document.getElementById("toolBars");
+      toolContainer.innerHTML = "";
+      TOOL_LIST.forEach(t => {
+        const cnt = recs.filter(r => r.tools.includes(t.key)).length;
+        const pct = n > 0 ? ((cnt / n) * 100).toFixed(1) : "0.0";
+        const row = document.createElement("div");
+        row.className = "bar-row";
+        row.innerHTML = `
+          <div class="bar-meta">
+            <span>${t.label}</span>
+            <span><strong>${cnt}</strong> / ${n} (${pct}%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        `;
+        toolContainer.appendChild(row);
+      });
+
+      // Open ended Q11 & Q12
+      const likedList = document.getElementById("likedList");
+      const suggList = document.getElementById("suggList");
+      likedList.innerHTML = "";
+      suggList.innerHTML = "";
+      const likedItems = recs.map(r => r.liked).filter(Boolean);
+      const suggItems = recs.map(r => r.suggestion).filter(Boolean);
+
+      if (!likedItems.length) likedList.innerHTML = "<li>لا توجد إجابات نصية ضمن التصفية الحالية.</li>";
+      else likedItems.forEach(txt => { const li = document.createElement("li"); li.textContent = txt.replace(/\\\.$/, "."); likedList.appendChild(li); });
+
+      if (!suggItems.length) suggList.innerHTML = "<li>لا توجد مقترحات نصية ضمن التصفية الحالية.</li>";
+      else suggItems.forEach(txt => { const li = document.createElement("li"); li.textContent = txt; suggList.appendChild(li); });
+
+      // Table
+      const tbody = document.getElementById("recordsBody");
+      tbody.innerHTML = "";
+      recs.forEach(r => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${r.id}</td>
+          <td>${r.timestamp}</td>
+          <td>${r.device}</td>
+          <td>${r.frequency}</td>
+          <td><strong>${r.mean.toFixed(2)}</strong></td>
+          <td>${r.tools || "—"}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById("csvInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const parsed = parseFullCSV(String(reader.result || ""));
+        if (parsed && parsed.records.length > 0) {
+          currentData = parsed;
+          document.getElementById("statusBadge").textContent = `البيانات الحالية: ${parsed.records.length} رداً من الملف المرفوع (${file.name})`;
+          render();
+        } else {
+          alert("تعذر قراءة صفوف من الملف المحدد. تأكدي من اختيار ملف CSV صحيح.");
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    });
+
+    ["deviceFilter", "freqFilter", "toolFilter"].forEach(id => {
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("deviceFilter").value = "ALL";
+      document.getElementById("freqFilter").value = "ALL";
+      document.getElementById("toolFilter").value = "ALL";
+      render();
+    });
+
+    document.getElementById("reloadBuiltInBtn").addEventListener("click", () => {
+      currentData = JSON.parse(JSON.stringify(INITIAL_DATA));
+      document.getElementById("csvInput").value = "";
+      document.getElementById("statusBadge").textContent = "البيانات الحالية: 19 رداً فعلياً من ملف CSV المدمج";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
