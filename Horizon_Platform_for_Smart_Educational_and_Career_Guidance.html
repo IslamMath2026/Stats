@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horizon Platform • منصة أفق للإرشاد التربوي والمهني الذكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       Design Tokens & Visual System
+       ===================================================================== */
+    :root {
+      --navy: #0c2236;
+      --navy-2: #163754;
+      --cyan: #0ea5e9;
+      --cyan-dark: #0284c7;
+      --cyan-soft: #e0f2fe;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
+      --shadow: 0 8px 24px rgba(12, 34, 54, 0.06);
+      --shadow-lg: 0 18px 42px rgba(12, 34, 54, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    /* =====================================================================
+       Sticky Top Navigation Bar
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 34, 54, 0.97);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 6px 20px rgba(12, 34, 54, 0.16);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      line-height: 1.25;
+      display: block;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      display: block;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .nav-btn.active {
+      background: var(--cyan);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+    }
+
+    .brief-btn {
+      background: rgba(5, 150, 105, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .brief-btn:hover {
+      background: rgba(5, 150, 105, 0.35);
+      color: #fff;
+    }
+
+    /* =====================================================================
+       Layout, Sections & Cards
+       ===================================================================== */
+    .wrap {
+      flex: 1 0 auto;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeUp 0.28s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 62%, #0b4f6c 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 30px 24px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 22px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(14, 165, 233, 0.22);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      color: #bae6fd;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.42rem, 3.2vw, 2.1rem);
+      font-weight: 900;
+      line-height: 1.32;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 780px;
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .role-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .role-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .role-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .role-chip {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .role-chip.active {
+      background: #fff;
+      color: var(--navy);
+      border-color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+    }
+
+    .role-note {
+      background: rgba(15, 23, 42, 0.48);
+      border-right: 4px solid var(--cyan);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: #f8fafc;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.04rem;
+      margin-bottom: 8px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .pillar-num {
+      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--cyan-soft);
+      color: var(--cyan-dark);
+      font-weight: 900;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+    }
+
+    /* =====================================================================
+       Buttons, Choices & Results
+       ===================================================================== */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan-dark), var(--navy));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.22);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .btn-emerald:hover {
+      background: #047857;
+    }
+
+    .btn-outline {
+      background: var(--surface-2);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      background: #f0f9ff;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--cyan-soft);
+      color: var(--cyan-dark);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .choice-btn {
+      text-align: right;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--cyan);
+      background: #f0f9ff;
+    }
+
+    .choice-btn.selected {
+      border-color: var(--cyan-dark);
+      background: var(--cyan-soft);
+      color: var(--navy);
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.14);
+    }
+
+    .result-panel {
+      display: none;
+      margin-top: 20px;
+      border-top: 3px solid var(--emerald);
+    }
+
+    .banner-emerald {
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .banner-emerald h3 {
+      color: #065f46;
+      margin-bottom: 4px;
+    }
+
+    .banner-emerald p {
+      color: #047857;
+      font-size: 0.92rem;
+    }
+
+    .match-card {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface-2);
+    }
+
+    .match-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .match-title {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .pct-pill {
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .bar-bg {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* =====================================================================
+       Diagnostic Assessment & Radar Chart
+       ===================================================================== */
+    .q-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .q-title {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      font-size: 0.94rem;
+    }
+
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .scale-opt {
+      padding: 9px 4px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .scale-opt.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .scale-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .radar-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 0;
+    }
+
+    .dim-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       Pathways Directory, Modals & Toast
+       ===================================================================== */
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.25);
+      max-height: 88vh;
+      overflow-y: auto;
+      border-top: 4px solid var(--cyan-dark);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-x {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: none;
+      z-index: 80;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 20px 16px 34px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="showSection('home')" role="button" tabindex="0" aria-label="العودة إلى الرئيسية">
+        <div class="brand-mark">H</div>
+        <div>
+          <span class="brand-title">Horizon Platform • منصة أفق</span>
+          <span class="brand-sub">الرؤية الأكاديمية لمستقبل الإرشاد التربوي والمهني</span>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="أقسام المنصة">
+        <button type="button" class="nav-btn active" data-sec="home" onclick="showSection('home')">الرئيسية</button>
+        <button type="button" class="nav-btn" data-sec="sim" onclick="showSection('sim')">مختبر المحاكاة</button>
+        <button type="button" class="nav-btn" data-sec="assess" onclick="showSection('assess')">مركز المقاييس</button>
+        <button type="button" class="nav-btn" data-sec="paths" onclick="showSection('paths')">دليل المسارات</button>
+      </nav>
+
+      <button type="button" class="brief-btn" onclick="openModal('brief')">موجز الجلسة والمشاركة</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- SECTION 1: الرئيسية -->
+    <section id="sec-home" class="section active">
+      <div class="hero">
+        <span class="hero-tag">Horizon — منصة أفق • الرؤية الأكاديمية لمستقبل الإرشاد التربوي والمهني</span>
+        <h1>من التوجيه التقليدي إلى التمكين الذكي والمبني على البيانات</h1>
+        <p>
+          تُقدّم منصة أفق (Horizon) نموذجاً تطبيقياً حياً يربط العرض الأكاديمي «الرؤية الأكاديمية لمستقبل الإرشاد التربوي والمهني» بالتجربة التفاعلية المباشرة للحضور؛
+          لتوضيح كيف تتحول قرارات الإرشاد من الاستجابة المتأخرة إلى الاستشراف المبني على المؤشرات والمهارات المرنة.
+        </p>
+
+        <div class="role-box">
+          <div class="role-label">اختر دورك لاستعراض زاوية الاستفادة في المنصة:</div>
+          <div class="role-chips">
+            <button type="button" class="role-chip active" onclick="setRole('student', this)">طالب جامعي / ثانوي</button>
+            <button type="button" class="role-chip" onclick="setRole('advisor', this)">مرشد أكاديمي أو تربوي</button>
+            <button type="button" class="role-chip" onclick="setRole('researcher', this)">باحث / مشارك في المؤتمر</button>
+          </div>
+          <div id="role-message" class="role-note"></div>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="pillar-num">01</div>
+          <h3>إرشاد تنبؤي بالبيانات</h3>
+          <p class="muted">قراءة المؤشرات الأكاديمية والمهارية مبكراً لدعم القرار وتقليل فجوة المواءمة مع المسارات المستقبلية.</p>
+        </div>
+        <div class="card">
+          <div class="pillar-num">02</div>
+          <h3>تخصيص فردي للمسار</h3>
+          <p class="muted">الانتقال من التوصيات العامة إلى محاكاة تفاعلية تراعي اهتمامات الفرد ونقاط قوته وبيئة عمله.</p>
+        </div>
+        <div class="card">
+          <div class="pillar-num">03</div>
+          <h3>المرشد كشريك إنساني</h3>
+          <p class="muted">توظيف الأدوات الذكية لتنظيم البيانات وتقريب الخيارات، مع إبقاء البعد الإنساني والقيمي في قلب الإرشاد.</p>
+        </div>
+        <div class="card">
+          <div class="pillar-num">04</div>
+          <h3>مهارات قابلة للتحويل</h3>
+          <p class="muted">التركيز على القدرة على التعلم المستمر وحل المشكلات والعمل الرقمي وسط تغير المسميات الوظيفية.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="quick-card">
+          <div>
+            <h3>مختبر المحاكاة والتخصصات</h3>
+            <p class="muted">جرّب محاكاة تفاعلية من 4 خطوات تعرض نسب التوافق للمسارات والمهارات المطلوبة وخطوات إرشادية مختصرة.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="showSection('sim')">الانتقال إلى المختبر</button>
+        </div>
+
+        <div class="quick-card">
+          <div>
+            <h3>مركز المقاييس والتحليل البصري</h3>
+            <p class="muted">قيّم جاهزيتك عبر 5 أبعاد أساسية واستخرج مخططاً رادارياً وتوصية إرشادية قابلة للنسخ الفوري.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="showSection('assess')">بدء المقياس التفاعلي</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: مختبر المحاكاة -->
+    <section id="sec-sim" class="section">
+      <div class="card" style="margin-bottom: 18px;">
+        <h2>مختبر المحاكاة والتخصصات</h2>
+        <p class="muted">أكمل الخطوات الأربع التالية لحساب نسب التوافق مع المسارات الأكاديمية والمهنية واستعراض المهارات وخطوات التوجيه.</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <span class="step-badge">1. الاهتمام</span>
+        <h3>ما المجال المعرفي الأكثر جذباً لاهتمامك؟</h3>
+        <div class="choice-grid" data-dim="interest">
+          <button type="button" class="choice-btn" data-val="analytics">البيانات والنمذجة الكمية</button>
+          <button type="button" class="choice-btn" data-val="guidance">الإرشاد والتنمية البشرية</button>
+          <button type="button" class="choice-btn" data-val="ai">الذكاء الاصطناعي والأنظمة</button>
+          <button type="button" class="choice-btn" data-val="design">التصميم التفاعلي والمحتوى</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <span class="step-badge">2. نقطة القوة</span>
+        <h3>ما نقطة القوة الأبرز في أسلوب عملك؟</h3>
+        <div class="choice-grid" data-dim="strength">
+          <button type="button" class="choice-btn" data-val="analysis">التحليل المنطقي وحل المشكلات</button>
+          <button type="button" class="choice-btn" data-val="empathy">التواصل الفعال وبناء الثقة</button>
+          <button type="button" class="choice-btn" data-val="agile">سرعة التعلم والتجريب العملي</button>
+          <button type="button" class="choice-btn" data-val="planning">التنظيم وإدارة المبادرات</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <span class="step-badge">3. بيئة العمل</span>
+        <h3>ما بيئة العمل التي تفضلها مستقبلاً؟</h3>
+        <div class="choice-grid" data-dim="env">
+          <button type="button" class="choice-btn" data-val="academic">بيئة جامعية وبحثية</button>
+          <button type="button" class="choice-btn" data-val="institution">مؤسسات تعليمية وتنموية</button>
+          <button type="button" class="choice-btn" data-val="innovation">فرق ابتكار ومشاريع رقمية</button>
+          <button type="button" class="choice-btn" data-val="hybrid">عمل هجين مع فرق متعددة</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <span class="step-badge">4. المرحلة الحالية</span>
+        <h3>ما المرحلة الحالية التي تنطلق منها؟</h3>
+        <div class="choice-grid" data-dim="stage">
+          <button type="button" class="choice-btn" data-val="school">مرحلة مدرسية / اختيار تخصص</button>
+          <button type="button" class="choice-btn" data-val="undergrad">طالب جامعي في مرحلة البناء</button>
+          <button type="button" class="choice-btn" data-val="grad">خريج أو باحث عن تطوير مهني</button>
+          <button type="button" class="choice-btn" data-val="educator">أكاديمي أو مرشد تربوي</button>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary" onclick="runPathSimulation()">توليد المحاكاة الإرشادية</button>
+        <button type="button" class="btn btn-outline" onclick="resetPathSimulation()">إعادة ضبط الاختيارات</button>
+      </div>
+
+      <div id="sim-output" class="card result-panel">
+        <div class="banner-emerald">
+          <h3 id="sim-profile-title"></h3>
+          <p id="sim-profile-desc"></p>
+        </div>
+        <h3>المسارات الأكثر توافقاً والمهارات وخطوات التوجيه</h3>
+        <div id="sim-matches"></div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
+          <button type="button" class="btn btn-emerald" onclick="copySimSummary()">نسخ ملخص المحاكاة</button>
+          <button type="button" class="btn btn-outline" onclick="showSection('paths')">استعراض دليل المسارات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: مركز المقاييس -->
+    <section id="sec-assess" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <h2>مركز المقاييس والتحليل البصري</h2>
+          <p class="muted" style="margin-bottom: 12px;">قيّم كل بُعد من 1 (منخفض) إلى 5 (مرتفع جداً) لتحديث المخطط الراداري ونسبة الجاهزية وتفصيل الأبعاد.</p>
+          <div id="quiz-list"></div>
+          <button type="button" class="btn btn-primary" style="width: 100%; margin-top: 14px;" onclick="renderReadiness()">تحديث المخطط والنتيجة</button>
+        </div>
+
+        <div class="card">
+          <div class="banner-emerald">
+            <h3 id="readiness-headline">مؤشر الجاهزية: 60%</h3>
+            <p id="readiness-summary"></p>
+          </div>
+
+          <div class="radar-box">
+            <svg id="radar-chart" width="310" height="295" viewBox="0 0 320 300" aria-label="مخطط راداري للجاهزية"></svg>
+          </div>
+
+          <div id="dim-breakdown"></div>
+
+          <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-top: 10px;">
+            <strong style="display: block; color: var(--navy); font-size: 0.88rem; margin-bottom: 4px;">ملاحظة إرشادية:</strong>
+            <p id="readiness-advice" class="muted"></p>
+          </div>
+
+          <button type="button" class="btn btn-emerald" style="width: 100%; margin-top: 12px;" onclick="copyReadinessSummary()">نسخ بطاقة التقييم</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: دليل المسارات -->
+    <section id="sec-paths" class="section">
+      <div class="card" style="margin-bottom: 18px;">
+        <h2>دليل المسارات والمهارات المستقبلية</h2>
+        <p class="muted" style="margin-bottom: 14px;">ابحث أو صفّ حسب التصنيف لاستعراض المسارات وفتح تفاصيل أي مسار وخطوات البدء فيه.</p>
+
+        <div class="toolbar">
+          <input id="path-search" class="search-input" type="text" placeholder="ابحث عن مسار أو مهارة..." oninput="renderPaths()" />
+          <div class="filter-group" id="path-filters">
+            <button type="button" class="filter-btn active" data-cat="all" onclick="setPathCat('all', this)">الكل</button>
+            <button type="button" class="filter-btn" data-cat="data" onclick="setPathCat('data', this)">البيانات والقرار</button>
+            <button type="button" class="filter-btn" data-cat="counseling" onclick="setPathCat('counseling', this)">الإرشاد والتنمية</button>
+            <button type="button" class="filter-btn" data-cat="tech" onclick="setPathCat('tech', this)">التقنية والتعلم</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="paths-grid" class="grid-2"></div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="closeModalBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">تفاصيل</h3>
+        <button type="button" class="close-x" onclick="closeModal()" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    Horizon Platform • منصة أفق — نموذج تفاعلي لدعم العرض الأكاديمي «الرؤية الأكاديمية لمستقبل الإرشاد التربوي والمهني»
+  </footer>
+
+  <script>
+    /* =====================================================================
+       Role Selector Logic
+       ===================================================================== */
+    const roleTexts = {
+      student: "للطالب الجامعي أو الثانوي: تساعدك منصة أفق على ربط ميولك ومهاراتك بمسارات دراسية ومهنية واضحة، وقياس جاهزيتك للمهارات المطلوبة قبل اتخاذ قرارات التخصص أو التطوير.",
+      advisor: "للمرشد الأكاديمي أو التربوي: توفر المنصة إطاراً بصرياً ومنهجياً لفتح حوار مبني على البيانات والمهارات مع الطلبة، وتنظيم أولويات المتابعة الإرشادية الوقائية.",
+      researcher: "للباحث أو المشارك في المؤتمر: تمثل نموذجاً تطبيقياً حياً يترجم الرؤية الأكاديمية لمستقبل الإرشاد التربوي والمهني إلى تجربة تفاعلية مباشرة للحضور."
+    };
+
+    function setRole(role, btn) {
+      document.querySelectorAll('.role-chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('role-message').textContent = roleTexts[role] || roleTexts.student;
+    }
+
+    document.getElementById('role-message').textContent = roleTexts.student;
+
+    /* =====================================================================
+       Section Navigation
+       ===================================================================== */
+    function showSection(sec) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const targetSec = document.getElementById('sec-' + sec);
+      if (targetSec) targetSec.classList.add('active');
+      const navBtn = document.querySelector(`.nav-btn[data-sec="${sec}"]`);
+      if (navBtn) navBtn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       4-Step Career & Academic Pathway Simulator
+       ===================================================================== */
+    const simState = { interest: null, strength: null, env: null, stage: null };
+    document.querySelectorAll('.choice-grid').forEach(grid => {
+      const dim = grid.dataset.dim;
+      grid.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          grid.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          simState[dim] = btn.dataset.val;
+        });
+      });
+    });
+
+    const pathwaysData = [
+      {
+        id: "learning-analytics",
+        title: "أخصائي تحليلات التعلم والبيانات التربوية",
+        cat: "data",
+        tags: ["analytics", "analysis", "academic", "institution", "school", "undergrad", "grad", "educator"],
+        skills: ["تحليل البيانات", "النمذجة الإحصائية", "قراءة المؤشرات", "التواصل الأكاديمي"],
+        summary: "تحويل بيانات الأداء والمشاركة إلى مؤشرات استباقية تدعم التدخل الإرشادي المبكر وتحسين المخرجات التعليمية.",
+        plan: "البدء بإتقان أساسيات الإحصاء وتفسير البيانات، ثم تطبيقها على حالات دراسية تربوية أو أكاديمية.",
+        startSteps: [
+          "مراجعة المفاهيم الأساسية لتحليل البيانات وبناء المؤشرات التربوية.",
+          "تطبيق التحليل على مجموعة بيانات تجريبية أو حالة دراسية أكاديمية.",
+          "صياغة توصيات إرشادية واضحة مبنية على المؤشرات المستخلصة."
+        ]
+      },
+      {
+        id: "career-architect",
+        title: "مستشار التخطيط المهني والتحول المهاراتي",
+        cat: "counseling",
+        tags: ["guidance", "empathy", "planning", "institution", "academic", "school", "undergrad", "grad", "educator"],
+        skills: ["الإرشاد المبني على الأدلة", "بناء الخطط الفردية", "قراءة سوق العمل", "الإنصات الفعّال"],
+        summary: "مرافقة الطلبة والخريجين لبناء مسارات مرنة تجمع بين التخصص الأكاديمي والمهارات القابلة للتحويل.",
+        plan: "تطوير أدوات تقييم ذاتي واضحة وربط كل توصية مهنية بخطوات عملية قصيرة المدى.",
+        startSteps: [
+          "تحديد مصفوفة المهارات القابلة للتحويل المرتبطة بالمسار المستهدف.",
+          "إجراء جلسات تقييم ومقابلات إرشادية مركزة لاكتشاف الأولويات.",
+          "بناء خطة تطوير مرحلية بمتابعة دورية قابلة للقياس."
+        ]
+      },
+      {
+        id: "edtech-designer",
+        title: "مصمم تجارب التعلم والمحاكاة التفاعلية",
+        cat: "tech",
+        tags: ["design", "ai", "agile", "innovation", "hybrid", "undergrad", "grad", "educator"],
+        skills: ["تصميم التجربة التفاعلية", "تبسيط المفاهيم", "النماذج الأولية", "العمل متعدد التخصصات"],
+        summary: "بناء بيئات وأدوات رقمية تفاعلية تقرّب المفاهيم المجردة وتتيح للطلبة استكشاف الخيارات عبر التجربة.",
+        plan: "التركيز على وضوح الواجهة وسهولة الاستخدام وقياس أثر الأداة على تفاعل المستخدم وفهمه.",
+        startSteps: [
+          "تحديد الفجوة المفاهيمية أو الإرشادية التي ستعالجها المحاكاة التفاعلية.",
+          "بناء نموذج أولي سريع واختباره مع عينة من الطلبة أو المستفيدين.",
+          "تحسين التدفق التفاعلي بناءً على الملاحظات الفعلية ومؤشرات الاستخدام."
+        ]
+      },
+      {
+        id: "decision-scientist",
+        title: "محلل نماذج اتخاذ القرار والسياسات التعليمية",
+        cat: "data",
+        tags: ["analytics", "ai", "analysis", "planning", "academic", "institution", "grad", "educator"],
+        skills: ["النماذج التنبؤية", "تقييم الأثر", "صياغة التوصيات", "التفكير المنظومي"],
+        summary: "دعم المؤسسات التعليمية بقرارات مبنية على الأدلة والسيناريوهات لمواءمة البرامج مع احتياجات المستقبل.",
+        plan: "الجمع بين الدقة المنهجية والقدرة على عرض النتائج بلغة واضحة لصناع القرار.",
+        startSteps: [
+          "تحديد معايير القرار والأهداف الاستراتيجية للمؤسسة أو البرنامج.",
+          "مقارنة السيناريوهات البديلة وفق مؤشرات الأثر والمخاطر المحتملة.",
+          "إعداد ملخص تنفيذي يربط البيانات بالخطوات التنظيمية المقترحة."
+        ]
+      }
+    ];
+
+    let lastSimText = "";
+
+    function runPathSimulation() {
+      if (!simState.interest || !simState.strength || !simState.env || !simState.stage) {
+        showToast("يرجى اختيار خيار واحد في كل خطوة من الخطوات الأربع");
+        return;
+      }
+
+      const chosen = [simState.interest, simState.strength, simState.env, simState.stage];
+      const ranked = pathwaysData.map(p => {
+        const hits = p.tags.filter(t => chosen.includes(t)).length;
+        const pct = Math.min(97, 66 + hits * 8);
+        return { ...p, pct };
+      }).sort((a, b) => b.pct - a.pct).slice(0, 3);
+
+      const titles = {
+        analytics: "البصمة التحليلية الاستشرافية",
+        guidance: "البصمة الإرشادية الإنسانية التنموية",
+        ai: "البصمة التقنية المنظومية",
+        design: "البصمة التفاعلية التصميمية"
+      };
+
+      const profileName = titles[simState.interest] || "البصمة الإرشادية";
+      document.getElementById('sim-profile-title').textContent = profileName;
+      document.getElementById('sim-profile-desc').textContent =
+        "تمت مواءمة اختياراتك في الاهتمام، نقطة القوة، بيئة العمل، والمرحلة الحالية لترتيب المسارات الأكثر توافقاً مع المهارات وخطوات التوجيه:";
+
+      const container = document.getElementById('sim-matches');
+      container.innerHTML = "";
+      ranked.forEach(item => {
+        container.innerHTML += `
+          <div class="match-card">
+            <div class="match-top">
+              <span class="match-title">${item.title}</span>
+              <span class="pct-pill">توافق ${item.pct}%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" data-w="${item.pct}%"></div></div>
+            <p class="muted">${item.summary}</p>
+            <p style="font-size: 0.86rem; margin-top: 6px; color: var(--navy);"><strong>خطوة توجيه مختصرة:</strong> ${item.plan}</p>
+            <div class="skill-tags">${item.skills.map(s => `<span class="tag">${s}</span>`).join('')}</div>
+          </div>
+        `;
+      });
+
+      const out = document.getElementById('sim-output');
+      out.style.display = 'block';
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          out.querySelectorAll('.bar-fill').forEach(el => {
+            el.style.width = el.dataset.w;
+          });
+        }, 60);
+      });
+
+      lastSimText =
+        `ملخص محاكاة منصة أفق (${profileName}):\n` +
+        ranked.map((r, i) => `${i + 1}. ${r.title} (توافق ${r.pct}%) — خطوة التوجيه: ${r.plan}`).join('\n');
+
+      out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetPathSimulation() {
+      simState.interest = simState.strength = simState.env = simState.stage = null;
+      document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+      document.getElementById('sim-output').style.display = 'none';
+      lastSimText = "";
+      showToast("تمت إعادة ضبط اختيارات المحاكاة");
+    }
+
+    function copySimSummary() {
+      if (!lastSimText) {
+        showToast("قم بتوليد المحاكاة أولاً لنسخ الملخص");
+        return;
+      }
+      copyToClipboard(lastSimText, "تم نسخ ملخص المحاكاة");
+    }
+
+    /* =====================================================================
+       5-Dimension Readiness Assessment & Inline SVG Radar Chart
+       ===================================================================== */
+    const dims = [
+      { label: "المرونة والتعلم", q: "1. القدرة على اكتساب مهارات وأدوات جديدة بسرعة عند تغير المتطلبات." },
+      { label: "قراءة البيانات", q: "2. الاعتماد على المؤشرات والأدلة الموضوعية قبل اتخاذ القرارات." },
+      { label: "التوظيف الرقمي", q: "3. استخدام الأدوات والتقنيات الحديثة بوعي لتحسين الفاعلية." },
+      { label: "الأثر والتواصل", q: "4. وضوح التواصل والعمل التعاوني وفهم احتياجات الآخرين." },
+      { label: "التخطيط الاستباقي", q: "5. مراجعة المسار والمهارات دورياً للاستعداد للفرص القادمة." }
+    ];
+
+    const scores = [3, 3, 3, 3, 3];
+    const quizList = document.getElementById('quiz-list');
+
+    dims.forEach((d, idx) => {
+      let opts = "";
+      for (let v = 1; v <= 5; v++) {
+        opts += `<button type="button" class="scale-opt ${v === 3 ? 'active' : ''}" onclick="pickScore(${idx}, ${v}, this)">${v}</button>`;
+      }
+      quizList.innerHTML += `
+        <div class="q-item">
+          <div class="q-title">${d.q}</div>
+          <div class="scale-grid">${opts}</div>
+          <div class="scale-ends"><span>منخفض (1)</span><span>مرتفع جداً (5)</span></div>
+        </div>
+      `;
+    });
+
+    function pickScore(idx, val, btn) {
+      scores[idx] = val;
+      btn.parentElement.querySelectorAll('.scale-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderReadiness();
+    }
+
+    let lastReadinessText = "";
+
+    function renderReadiness() {
+      const sum = scores.reduce((a, b) => a + b, 0);
+      const pct = Math.round((sum / 25) * 100);
+      let lowestIdx = 0;
+      for (let i = 1; i < scores.length; i++) {
+        if (scores[i] < scores[lowestIdx]) lowestIdx = i;
+      }
+
+      let msg = "جاهزية متوازنة؛ تعزيز الربط بين البيانات والمهارات التطبيقية يرفع مستوى الاستعداد.";
+      let advice = `يُنصح بالتركيز على تطوير بُعد «${dims[lowestIdx].label}» (${scores[lowestIdx]}/5) عبر خطوة تطبيقية محددة ضمن خطة التطوير.`;
+
+      if (pct >= 80) {
+        msg = "جاهزية متقدمة؛ تمتلك قاعدة قوية تدعم المبادرة والتكيف مع المسارات المتغيرة.";
+        advice = `مستوى جاهزية مرتفع ومتوازن؛ يُنصح بتوظيف هذه الكفايات في مبادرات إرشادية أو تطبيقية مع صقل بُعد «${dims[lowestIdx].label}».`;
+      } else if (pct < 55) {
+        msg = "نقطة انطلاق واضحة؛ تحديد هدف مهاري واحد لكل مرحلة يساعد على بناء التقدم بثبات.";
+        advice = `البدء بتعزيز بُعد «${dims[lowestIdx].label}» (${scores[lowestIdx]}/5) عبر خطوات تدريجية واضحة يعزز الجاهزية العملية.`;
+      }
+
+      document.getElementById('readiness-headline').textContent = `مؤشر الجاهزية: ${pct}%`;
+      document.getElementById('readiness-summary').textContent = msg;
+      document.getElementById('readiness-advice').textContent = advice;
+
+      const bd = document.getElementById('dim-breakdown');
+      bd.innerHTML = dims.map((d, i) => `
+        <div class="dim-row">
+          <span>${d.label}</span>
+          <span style="color: var(--cyan-dark);">${scores[i]} / 5</span>
+        </div>
+      `).join('');
+
+      drawRadar(scores);
+      lastReadinessText = `بطاقة تقييم منصة أفق — مؤشر الجاهزية: ${pct}% | ${msg} | ملاحظة إرشادية: ${advice}`;
+    }
+
+    function drawRadar(vals) {
+      const svg = document.getElementById('radar-chart');
+      const cx = 160, cy = 152, maxR = 88, n = vals.length;
+      let out = "";
+
+      for (let ring = 1; ring <= 5; ring++) {
+        const r = (maxR / 5) * ring;
+        const pts = [];
+        for (let i = 0; i < n; i++) {
+          const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+          pts.push(`${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`);
+        }
+        out += `<polygon points="${pts.join(' ')}" fill="${ring === 5 ? '#f8fafc' : 'none'}" stroke="#cbd5e1" stroke-width="1"/>`;
+      }
+
+      const dataPts = [];
+      for (let i = 0; i < n; i++) {
+        const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const x2 = cx + maxR * Math.cos(ang);
+        const y2 = cy + maxR * Math.sin(ang);
+        out += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#cbd5e1" stroke-width="1"/>`;
+
+        const lx = cx + (maxR + 32) * Math.cos(ang);
+        const ly = cy + (maxR + 22) * Math.sin(ang);
+        out += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#0c2236" font-family="Cairo, sans-serif">${dims[i].label}</text>`;
+
+        const dr = (maxR / 5) * vals[i];
+        dataPts.push(`${(cx + dr * Math.cos(ang)).toFixed(1)},${(cy + dr * Math.sin(ang)).toFixed(1)}`);
+      }
+
+      out += `<polygon points="${dataPts.join(' ')}" fill="rgba(14, 165, 233, 0.25)" stroke="#0284c7" stroke-width="2.5"/>`;
+      dataPts.forEach(p => {
+        const [px, py] = p.split(',');
+        out += `<circle cx="${px}" cy="${py}" r="4.5" fill="#059669" stroke="#fff" stroke-width="1.5"/>`;
+      });
+
+      svg.innerHTML = out;
+    }
+
+    function copyReadinessSummary() {
+      if (!lastReadinessText) renderReadiness();
+      copyToClipboard(lastReadinessText, "تم نسخ بطاقة التقييم");
+    }
+
+    renderReadiness();
+
+    /* =====================================================================
+       Pathways & Skills Explorer + Modals
+       ===================================================================== */
+    let activeCat = "all";
+    function setPathCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderPaths();
+    }
+
+    function renderPaths() {
+      const q = document.getElementById('path-search').value.trim().toLowerCase();
+      const grid = document.getElementById('paths-grid');
+      const filtered = pathwaysData.filter(p => {
+        const catOk = activeCat === "all" || p.cat === activeCat;
+        const textOk = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.summary.toLowerCase().includes(q) ||
+          p.plan.toLowerCase().includes(q) ||
+          p.skills.some(s => s.toLowerCase().includes(q));
+        return catOk && textOk;
+      });
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="card">
+          <h3>${p.title}</h3>
+          <p class="muted" style="margin-bottom: 10px;">${p.summary}</p>
+          <div class="skill-tags" style="margin-bottom: 14px;">
+            ${p.skills.map(s => `<span class="tag">${s}</span>`).join('')}
+          </div>
+          <button type="button" class="btn btn-outline" onclick="openPathModal('${p.id}')">عرض التفاصيل وخطوات البدء</button>
+        </div>
+      `).join('') || `<div class="card"><p class="muted">لا توجد مسارات مطابقة لمعايير البحث الحالية.</p></div>`;
+    }
+
+    function openPathModal(id) {
+      const item = pathwaysData.find(p => p.id === id);
+      if (!item) return;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-body').innerHTML = `
+        <p style="margin-bottom: 12px;">${item.summary}</p>
+        <p style="margin-bottom: 12px;"><strong>مسار التطوير الموجز:</strong> ${item.plan}</p>
+        <div style="margin-bottom: 8px;"><strong>خطوات البدء المقترحة:</strong></div>
+        <ol style="padding-right: 18px; margin-bottom: 14px; font-size: 0.9rem; color: var(--text);">
+          ${item.startSteps.map(step => `<li style="margin-bottom: 5px;">${step}</li>`).join('')}
+        </ol>
+        <div style="margin-bottom: 8px;"><strong>المهارات الداعمة:</strong></div>
+        <div class="skill-tags">${item.skills.map(s => `<span class="tag">${s}</span>`).join('')}</div>
+      `;
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function openModal(type) {
+      if (type === 'brief') {
+        const briefText =
+          "موجز جلسة — الرؤية الأكاديمية لمستقبل الإرشاد التربوي والمهني (Horizon Platform • منصة أفق):\n" +
+          "• الانتقال من التوجيه التقليدي العام إلى منظومة إرشاد استباقية مبنية على البيانات.\n" +
+          "• دمج المحاكاة والتخصيص الفردي والذكاء الاصطناعي المساند مع الحفاظ على الدور الإنساني للمرشد.\n" +
+          "• التركيز على المهارات المرنة القابلة للتحويل والتعلم المستمر.";
+
+        document.getElementById('modal-title').textContent = "موجز الجلسة والمشاركة في المؤتمر";
+        document.getElementById('modal-body').innerHTML = `
+          <p style="margin-bottom: 10px;"><strong>العنوان:</strong> الرؤية الأكاديمية لمستقبل الإرشاد التربوي والمهني</p>
+          <p style="margin-bottom: 10px;"><strong>الفكرة المحورية:</strong> الانتقال من التوجيه التقليدي العام إلى منظومة إرشاد استباقية تجمع بين قراءة البيانات والمحاكاة التفاعلية والتمكين الإنساني.</p>
+          <p class="muted" style="margin-bottom: 14px;">يمكن مشاركة هذا الملف (<strong>horizon.html</strong>) عبر رابط الويب أو رمز QR أثناء الجلسة لتجربة المحاكاة والمقياس مباشرة أمام الحضور.</p>
+          <button type="button" class="btn btn-emerald" onclick="copyBriefFromModal()">نسخ موجز الجلسة للمشاركة</button>
+        `;
+        window.__currentBriefText = briefText;
+        document.getElementById('modal-backdrop').classList.add('open');
+      }
+    }
+
+    function copyBriefFromModal() {
+      if (window.__currentBriefText) {
+        copyToClipboard(window.__currentBriefText, "تم نسخ موجز الجلسة للمشاركة");
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    function closeModalBackdrop(e) {
+      if (e.target && e.target.id === 'modal-backdrop') {
+        closeModal();
+      }
+    }
+
+    /* =====================================================================
+       Clipboard & Toast Helper
+       ===================================================================== */
+    function copyToClipboard(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(msg))
+          .catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (err) {
+        showToast("تعذر النسخ التلقائي على هذا الجهاز");
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.style.display = 'none';
+      }, 2500);
+    }
+
+    renderPaths();
+  </script>
+</body>
+</html>
