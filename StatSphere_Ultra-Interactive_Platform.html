@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StatSphere | منصة الإحصاء التفاعلي والذكاء الاصطناعي</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Plus Jakarta Sans -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandIndigo: '#1E1B4B',
+            brandEmerald: '#10B981',
+            brandCyan: '#06B6D4',
+            brandAmber: '#F59E0B',
+            brandPink: '#EC4899',
+            brandPurple: '#8B5CF6'
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+    .num-font {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Custom Range Sliders */
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #1E1B4B;
+      border: 3px solid #10B981;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+    /* Interactive SVG Dot Cursor */
+    .draggable-dot {
+      cursor: grab;
+      transition: r 0.15s ease, filter 0.15s ease;
+    }
+    .draggable-dot:hover {
+      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.7));
+    }
+    .draggable-dot:active {
+      cursor: grabbing;
+    }
+    .tab-panel {
+      display: none;
+      animation: panelFade 0.3s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Brand Header -->
+  <header class="bg-brandIndigo text-white shadow-xl border-b-4 border-brandEmerald sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Brand -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brandEmerald via-brandCyan to-brandPurple flex items-center justify-center shadow-lg text-white text-2xl">
+          <i class="fa-solid fa-atom"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight num-font bg-clip-text text-transparent bg-gradient-to-r from-white via-emerald-200 to-cyan-200">
+              StatSphere
+            </h1>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-brandEmerald/20 text-emerald-300 border border-emerald-400/40 num-font">
+              v2.0 Interactive
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-indigo-200 font-medium" data-ar="منصة الإحصاء التفاعلي والذكاء الاصطناعي — د. إسلام وليد الصرايرة" data-en="Interactive Statistics & AI Hub — Dr. Islam Waleed Al-Sarayrah">
+            منصة الإحصاء التفاعلي والذكاء الاصطناعي — د. إسلام وليد الصرايرة
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs & Language Switcher -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <nav class="flex flex-wrap items-center gap-1.5 bg-indigo-950/70 p-1.5 rounded-2xl border border-indigo-700/50">
+          <button onclick="switchTab('labs', this)" class="nav-tab active flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold transition bg-brandEmerald text-white shadow-md">
+            <span>🔬</span>
+            <span data-ar="المختبرات التفاعلية" data-en="Interactive Labs">المختبرات التفاعلية</span>
+          </button>
+          <button onclick="switchTab('generators', this)" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold text-indigo-200 hover:bg-indigo-800/60 transition">
+            <span>🎯</span>
+            <span data-ar="مولدات الأسئلة الذكية" data-en="Smart Generators">مولدات الأسئلة الذكية</span>
+          </button>
+          <button onclick="switchTab('research', this)" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold text-indigo-200 hover:bg-indigo-800/60 transition">
+            <span>📊</span>
+            <span data-ar="لوحة البحث (n=29)" data-en="Research (n=29)">لوحة البحث (n=29)</span>
+          </button>
+        </nav>
+
+        <button onclick="toggleLanguage()" id="langBtn" class="px-4 py-2.5 rounded-xl bg-brandAmber hover:bg-amber-400 text-brandIndigo font-extrabold text-sm shadow-md transition flex items-center gap-2 num-font">
+          <i class="fa-solid fa-language text-base"></i>
+          <span>English</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: DEEPLY INTERACTIVE LABORATORIES                    -->
+    <!-- ========================================================= -->
+    <section id="tab-labs" class="tab-panel active space-y-8">
+
+      <!-- LAB A: Interactive Draggable Number Line & Boxplot Stats Lab -->
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200/80 overflow-hidden">
+        <!-- Lab A Header -->
+        <div class="bg-gradient-to-r from-brandIndigo via-indigo-900 to-slate-900 text-white p-6 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-brandEmerald/20 border border-brandEmerald text-brandEmerald flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-sliders"></i>
+            </div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold" data-ar="مختبر البيانات التفاعلي الحي (Interactive Stats Lab)" data-en="Interactive Stats Lab — Draggable Number Line & Boxplot">
+                مختبر البيانات التفاعلي الحي (Interactive Stats Lab)
+              </h2>
+              <p class="text-xs sm:text-sm text-indigo-200" data-ar="اسحب النقاط الملونة يميناً أو يساراً، انقر على خط الأعداد لإضافة نقطة جديدة، أو انقر مرتين لحذف نقطة." data-en="Drag any colored dot left/right, click anywhere on the number line to add a point, or double-click a dot to remove it.">
+                اسحب النقاط الملونة يميناً أو يساراً، انقر على خط الأعداد لإضافة نقطة جديدة، أو انقر مرتين لحذف نقطة.
+              </p>
+            </div>
+          </div>
+
+          <!-- Skewness Live Badge -->
+          <div id="skewBadge" class="px-4 py-2 rounded-2xl bg-emerald-500/20 border border-emerald-400 text-emerald-200 text-sm font-bold flex items-center gap-2">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span id="skewText">توزيع متماثل تقريباً (Symmetric)</span>
+          </div>
+        </div>
+
+        <!-- Lab A Controls & Presets -->
+        <div class="p-6 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 ml-2" data-ar="نماذج جاهزة:" data-en="Presets:">نماذج جاهزة:</span>
+            <button onclick="applyPreset('symmetric')" class="px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs sm:text-sm transition">
+              <i class="fa-solid fa-arrows-left-right-to-line ml-1"></i>
+              <span data-ar="بيانات متماثلة (Symmetric)" data-en="Symmetric Data">بيانات متماثلة (Symmetric)</span>
+            </button>
+            <button onclick="applyPreset('skewed')" class="px-3.5 py-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-900 font-bold text-xs sm:text-sm transition">
+              <i class="fa-solid fa-arrow-trend-up ml-1"></i>
+              <span data-ar="التواء يميني + قيمة متطرفة" data-en="Right Skew + Outlier">التواء يميني + قيمة متطرفة</span>
+            </button>
+            <button onclick="applyPreset('spread')" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm transition">
+              <i class="fa-solid fa-expand ml-1"></i>
+              <span data-ar="تشتت عالٍ (High Spread)" data-en="High Spread">تشتت عالٍ (High Spread)</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="addRandomDot()" class="px-3.5 py-2 rounded-xl bg-brandCyan hover:bg-cyan-600 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+              <i class="fa-solid fa-plus ml-1"></i>
+              <span data-ar="إضافة نقطة عشوائية" data-en="+ Random Point">إضافة نقطة عشوائية</span>
+            </button>
+            <button onclick="removeLastDot()" class="px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs sm:text-sm transition">
+              <i class="fa-solid fa-trash-can ml-1"></i>
+              <span data-ar="حذف آخر نقطة" data-en="Remove Last">حذف آخر نقطة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Lab A Interactive SVG Number Line & Live Boxplot Canvas -->
+        <div class="p-6 space-y-6">
+          <!-- Visual Legend -->
+          <div class="flex flex-wrap items-center justify-center gap-5 text-xs sm:text-sm font-bold text-slate-700 bg-slate-100/80 py-2.5 px-4 rounded-2xl">
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-1 border-t-2 border-dashed border-rose-500 inline-block"></span>
+              <span class="text-rose-600" data-ar="الوسط الحسابي (Mean x̄)" data-en="Mean (x̄)">الوسط الحسابي (Mean x̄)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rotate-45 bg-emerald-500 inline-block"></span>
+              <span class="text-emerald-700" data-ar="الوسيط (Median x̃)" data-en="Median (x̃)">الوسيط (Median x̃)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-3.5 bg-indigo-500/20 border border-indigo-400 rounded inline-block"></span>
+              <span class="text-indigo-800" data-ar="نطاق ±1 انحراف معياري (x̄ ± s)" data-en="±1 SD Band (x̄ ± s)">نطاق ±1 انحراف معياري (x̄ ± s)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-3.5 bg-amber-400/30 border-2 border-amber-500 rounded inline-block"></span>
+              <span class="text-amber-800" data-ar="الصندوق الربيعي (IQR: Q1–Q3)" data-en="Boxplot IQR (Q1–Q3)">الصندوق الربيعي (IQR: Q1–Q3)</span>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Stage -->
+          <div class="relative w-full bg-gradient-to-b from-slate-50 to-white border-2 border-slate-200 rounded-2xl p-2 select-none touch-none">
+            <svg id="statsLabSvg" viewBox="0 0 1000 320" class="w-full h-auto overflow-visible">
+              <!-- ±1 SD Shaded Band -->
+              <rect id="sdBandRect" x="300" y="25" width="200" height="175" fill="rgba(99, 102, 241, 0.12)" stroke="rgba(99, 102, 241, 0.35)" stroke-dasharray="4 4" rx="8"/>
+              <text id="sdBandLabel" x="400" y="20" text-anchor="middle" fill="#4338ca" font-size="12" font-weight="800" class="num-font">x̄ ± 1s</text>
+
+              <!-- Grid Lines & Axis Ticks Group -->
+              <g id="axisGroup"></g>
+
+              <!-- Mean Vertical Line & Badge -->
+              <g id="meanMarkerGroup">
+                <line id="meanLine" x1="500" y1="28" x2="500" y2="205" stroke="#f43f5e" stroke-width="3" stroke-dasharray="6 4"/>
+                <rect id="meanTagBg" x="455" y="2" width="90" height="22" rx="6" fill="#f43f5e"/>
+                <text id="meanTagText" x="500" y="17" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" class="num-font">x̄ = 50.0</text>
+              </g>
+
+              <!-- Median Marker & Badge -->
+              <g id="medianMarkerGroup">
+                <line id="medianLine" x1="500" y1="45" x2="500" y2="205" stroke="#10b981" stroke-width="2.5"/>
+                <polygon id="medianDiamond" points="500,36 508,44 500,52 492,44" fill="#10b981"/>
+                <text id="medianTagText" x="500" y="218" text-anchor="middle" fill="#047857" font-size="12" font-weight="800" class="num-font">Med = 50.0</text>
+              </g>
+
+              <!-- Draggable Data Dots Layer -->
+              <g id="dotsLayer"></g>
+
+              <!-- Synchronized Live Boxplot Layer (Bottom Track y=240..300) -->
+              <g id="boxplotLayer">
+                <text x="50" y="242" fill="#64748b" font-size="12" font-weight="800">Boxplot (Q1, Median, Q3)</text>
+                <!-- Whisker Main Horizontal Line -->
+                <line id="boxWhiskerLine" x1="200" y1="270" x2="800" y2="270" stroke="#475569" stroke-width="2.5"/>
+                <!-- Min & Max Caps -->
+                <line id="boxMinCap" x1="200" y1="258" x2="200" y2="282" stroke="#475569" stroke-width="3"/>
+                <line id="boxMaxCap" x1="800" y1="258" x2="800" y2="282" stroke="#475569" stroke-width="3"/>
+                <!-- IQR Box (Q1 to Q3) -->
+                <rect id="boxIqrRect" x="350" y="250" width="300" height="40" rx="6" fill="rgba(245, 158, 11, 0.25)" stroke="#d97706" stroke-width="2.5"/>
+                <!-- Median Vertical Line inside Box -->
+                <line id="boxMedianLine" x1="500" y1="250" x2="500" y2="290" stroke="#059669" stroke-width="3.5"/>
+                <!-- Quartile Text Labels -->
+                <text id="q1Label" x="350" y="306" text-anchor="middle" fill="#b45309" font-size="11" font-weight="800" class="num-font">Q1</text>
+                <text id="q3Label" x="650" y="306" text-anchor="middle" fill="#b45309" font-size="11" font-weight="800" class="num-font">Q3</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Current Dataset Pill List -->
+          <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-3 rounded-2xl">
+            <span class="text-xs font-extrabold text-slate-600 ml-2" data-ar="القيم الحالية المرتبة:" data-en="Sorted Dataset:">القيم الحالية المرتبة:</span>
+            <div id="datasetPills" class="flex flex-wrap gap-1.5 num-font"></div>
+          </div>
+
+          <!-- Live KPI Cards Grid (8 Metrics) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+              <div class="text-xs font-bold text-slate-500" data-ar="حجم العينة (n)" data-en="Count (n)">حجم العينة (n)</div>
+              <div id="kpiN" class="text-xl font-black text-brandIndigo num-font mt-1">8</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-center">
+              <div class="text-xs font-bold text-rose-600" data-ar="الوسط (Mean)" data-en="Mean (x̄)">الوسط (Mean)</div>
+              <div id="kpiMean" class="text-xl font-black text-rose-700 num-font mt-1">50.0</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center">
+              <div class="text-xs font-bold text-emerald-600" data-ar="الوسيط (Median)" data-en="Median">الوسيط (Median)</div>
+              <div id="kpiMedian" class="text-xl font-black text-emerald-700 num-font mt-1">50.0</div>
+            </div>
+            <div class="bg-cyan-50 border border-cyan-200 rounded-2xl p-3 text-center">
+              <div class="text-xs font-bold text-cyan-700" data-ar="المنوال (Mode)" data-en="Mode">المنوال (Mode)</div>
+              <div id="kpiMode" class="text-lg font-black text-cyan-800 num-font mt-1">—</div>
+            </div>
+            <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3 text-center">
+              <div class="text-xs font-bold text-indigo-600" data-ar="الانحراف (SD)" data-en="Std Dev (s)">الانحراف (SD)</div>
+              <div id="kpiSd" class="text-xl font-black text-indigo-800 num-font mt-1">12.5</div>
+            </div>
+            <div class="bg-purple-50 border border-purple-200 rounded-2xl p-3 text-center">
+              <div class="text-xs font-bold text-purple-600" data-ar="التباين (s²)" data-en="Variance (s²)">التباين (s²)</div>
+              <div id="kpiVar" class="text-xl font-black text-purple-800 num-font mt-1">156.2</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center">
+              <div class="text-xs font-bold text-amber-700" data-ar="المدى الربيعي IQR" data-en="IQR (Q3-Q1)">المدى الربيعي IQR</div>
+              <div id="kpiIqr" class="text-xl font-black text-amber-800 num-font mt-1">18.0</div>
+            </div>
+            <div class="bg-pink-50 border border-pink-200 rounded-2xl p-3 text-center">
+              <div class="text-xs font-bold text-pink-600" data-ar="المدى (Range)" data-en="Range">المدى (Range)</div>
+              <div id="kpiRange" class="text-xl font-black text-pink-800 num-font mt-1">40</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB B: Interactive Bell Curve Lab & Quest -->
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200/80 overflow-hidden">
+        <!-- Lab B Header -->
+        <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-pink-600 text-white p-6 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold" data-ar="مختبر وتحدي منحنى الجرس التفاعلي (Bell Curve Lab & Quest)" data-en="Interactive Bell Curve Lab & Quest">
+                مختبر وتحدي منحنى الجرس التفاعلي (Bell Curve Lab & Quest)
+              </h2>
+              <p class="text-xs sm:text-sm text-amber-50" data-ar="تحكّم في الوسط (μ) والانحراف المعياري (σ) وحدود المساحة المظللة، أو اختبر مهاراتك في وضع التحدي!" data-en="Control Mean (μ), Standard Deviation (σ), and shaded bounds, or test your skills in Quest Mode!">
+                تحكّم في الوسط (μ) والانحراف المعياري (σ) وحدود المساحة المظللة، أو اختبر مهاراتك في وضع التحدي!
+              </p>
+            </div>
+          </div>
+
+          <!-- Mode Toggle: Explore vs Quest -->
+          <div class="flex items-center gap-2 bg-black/20 p-1.5 rounded-2xl">
+            <button onclick="setBellMode('explore')" id="btnBellExplore" class="px-4 py-2 rounded-xl bg-white text-brandIndigo font-extrabold text-xs sm:text-sm shadow transition">
+              <i class="fa-solid fa-compass ml-1"></i>
+              <span data-ar="وضع الاستكشاف" data-en="Explore Mode">وضع الاستكشاف</span>
+            </button>
+            <button onclick="setBellMode('quest')" id="btnBellQuest" class="px-4 py-2 rounded-xl text-white hover:bg-white/10 font-extrabold text-xs sm:text-sm transition">
+              <i class="fa-solid fa-trophy ml-1"></i>
+              <span data-ar="وضع التحدي (Quest)" data-en="Quest Mode">وضع التحدي (Quest)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quest Banner (Visible only in Quest Mode) -->
+        <div id="bellQuestBanner" class="hidden bg-indigo-950 text-white p-5 border-b border-indigo-800">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-brandIndigo text-xs font-black uppercase num-font">Quest Challenge</span>
+                <span class="text-xs text-emerald-300 font-bold" id="questScoreBadge">النقاط: 0 | السلسلة: 0 🔥</span>
+              </div>
+              <p id="questPromptText" class="text-base sm:text-lg font-extrabold text-white">
+                اضبط الحدود X1 و X2 لتظليل المنطقة التي تمثل 68.3% حول الوسط الحسابي!
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="checkBellQuest()" class="px-5 py-2.5 rounded-xl bg-brandEmerald hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg transition">
+                <i class="fa-solid fa-check ml-1"></i>
+                <span data-ar="تحقق من المساحة" data-en="Check Area">تحقق من المساحة</span>
+              </button>
+              <button onclick="newBellQuest()" class="px-4 py-2.5 rounded-xl bg-indigo-800 hover:bg-indigo-700 text-indigo-100 font-bold text-sm transition">
+                <i class="fa-solid fa-rotate ml-1"></i>
+                <span data-ar="تحدٍ جديد" data-en="New Quest">تحدٍ جديد</span>
+              </button>
+            </div>
+          </div>
+          <div id="questFeedback" class="hidden mt-3 p-3 rounded-xl text-sm font-bold"></div>
+        </div>
+
+        <!-- Lab B Interactive Controls & Curve -->
+        <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left Controls (5 cols) -->
+          <div class="lg:col-span-5 space-y-5 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <!-- Empirical Rule Quick Buttons -->
+            <div>
+              <label class="block text-xs font-extrabold text-slate-500 uppercase mb-2" data-ar="اختصارات القاعدة التجريبية (Empirical Rule):" data-en="Empirical Rule Presets:">
+                اختصارات القاعدة التجريبية (Empirical Rule):
+              </label>
+              <div class="grid grid-cols-3 gap-2 num-font">
+                <button onclick="setEmpiricalBounds(1)" class="py-2 px-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-extrabold text-xs transition border border-emerald-300">
+                  μ ± 1σ (68.3%)
+                </button>
+                <button onclick="setEmpiricalBounds(2)" class="py-2 px-2 rounded-xl bg-cyan-100 hover:bg-cyan-200 text-cyan-900 font-extrabold text-xs transition border border-cyan-300">
+                  μ ± 2σ (95.4%)
+                </button>
+                <button onclick="setEmpiricalBounds(3)" class="py-2 px-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 font-extrabold text-xs transition border border-purple-300">
+                  μ ± 3σ (99.7%)
+                </button>
+              </div>
+            </div>
+
+            <!-- Mean Slider -->
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1">
+                <span data-ar="الوسط الحسابي (μ):" data-en="Mean (μ):">الوسط الحسابي (μ):</span>
+                <span id="muValDisplay" class="text-brandIndigo font-black num-font">60</span>
+              </div>
+              <input type="range" id="muSlider" min="40" max="80" step="1" value="60" oninput="onDistributionParamChange()" class="w-full">
+            </div>
+
+            <!-- SD Slider -->
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1">
+                <span data-ar="الانحراف المعياري (σ):" data-en="Std Dev (σ):">الانحراف المعياري (σ):</span>
+                <span id="sigmaValDisplay" class="text-brandIndigo font-black num-font">8</span>
+              </div>
+              <input type="range" id="sigmaSlider" min="4" max="15" step="1" value="8" oninput="onDistributionParamChange()" class="w-full">
+            </div>
+
+            <!-- Lower & Upper Bound Sliders -->
+            <div class="pt-2 border-t border-slate-200 space-y-4">
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-1">
+                  <span class="text-teal-700" data-ar="الحد الأدنى (X₁):" data-en="Lower Bound (X₁):">الحد الأدنى (X₁):</span>
+                  <span id="x1ValDisplay" class="text-teal-700 font-black num-font">52 (z₁ = -1.00)</span>
+                </div>
+                <input type="range" id="x1Slider" min="15" max="105" step="0.5" value="52" oninput="updateBellCurve()" class="w-full">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm font-bold mb-1">
+                  <span class="text-indigo-700" data-ar="الحد الأعلى (X₂):" data-en="Upper Bound (X₂):">الحد الأعلى (X₂):</span>
+                  <span id="x2ValDisplay" class="text-indigo-700 font-black num-font">68 (z₂ = +1.00)</span>
+                </div>
+                <input type="range" id="x2Slider" min="15" max="105" step="0.5" value="68" oninput="updateBellCurve()" class="w-full">
+              </div>
+            </div>
+          </div>
+
+          <!-- Right SVG Bell Curve Visualization (7 cols) -->
+          <div class="lg:col-span-7 space-y-4">
+            <!-- Probability Readout Banner -->
+            <div class="grid grid-cols-3 gap-3 bg-gradient-to-r from-indigo-50 via-cyan-50 to-emerald-50 p-4 rounded-2xl border border-cyan-200 text-center">
+              <div>
+                <div class="text-xs font-bold text-slate-500" data-ar="المساحة المظللة P(X₁ < X < X₂)" data-en="Shaded Area P(X₁ < X < X₂)">المساحة المظللة P(X₁ &lt; X &lt; X₂)</div>
+                <div id="probPercentDisplay" class="text-2xl sm:text-3xl font-black text-brandEmerald num-font mt-0.5">68.27%</div>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-500" data-ar="الدرجة المعيارية z₁" data-en="Z-Score z₁">الدرجة المعيارية z₁</div>
+                <div id="z1Readout" class="text-xl font-black text-teal-700 num-font mt-1">-1.00</div>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-500" data-ar="الدرجة المعيارية z₂" data-en="Z-Score z₂">الدرجة المعيارية z₂</div>
+                <div id="z2Readout" class="text-xl font-black text-indigo-700 num-font mt-1">+1.00</div>
+              </div>
+            </div>
+
+            <!-- High-Precision Interactive SVG Normal Curve -->
+            <div class="relative bg-white border-2 border-slate-200 rounded-2xl p-3 shadow-inner">
+              <svg id="bellSvg" viewBox="0 0 700 280" class="w-full h-auto select-none">
+                <defs>
+                  <linearGradient id="bellAreaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.45"/>
+                    <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#6366f1" stop-opacity="0.45"/>
+                  </linearGradient>
+                </defs>
+                <!-- Axis & Sigma Ticks -->
+                <g id="bellAxisGroup"></g>
+                <!-- Shaded Area Polygon -->
+                <path id="bellShadedPath" d="" fill="url(#bellAreaGrad)"/>
+                <!-- Full Normal Curve Stroke -->
+                <path id="bellCurvePath" d="" fill="none" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Mean Dashed Centerline -->
+                <line id="bellMeanLine" x1="350" y1="25" x2="350" y2="235" stroke="#ec4899" stroke-width="2" stroke-dasharray="5 4"/>
+                <!-- Bound Vertical Markers -->
+                <line id="bellX1Line" x1="250" y1="40" x2="250" y2="235" stroke="#0d9488" stroke-width="2.5"/>
+                <line id="bellX2Line" x1="450" y1="40" x2="450" y2="235" stroke="#4f46e5" stroke-width="2.5"/>
+                <!-- Hover Inspection Crosshair -->
+                <g id="bellHoverGroup" class="hidden">
+                  <line id="bellHoverLine" x1="0" y1="20" x2="0" y2="235" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 3"/>
+                  <circle id="bellHoverDot" cx="0" cy="0" r="5" fill="#f59e0b" stroke="#1e1b4b" stroke-width="2"/>
+                  <rect id="bellHoverBg" x="0" y="5" width="135" height="24" rx="6" fill="#1e1b4b"/>
+                  <text id="bellHoverText" x="0" y="21" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" class="num-font">X=60 | z=0.00</text>
+                </g>
+              </svg>
+              <p class="text-center text-xs text-slate-400 mt-1" data-ar="مرّر المؤشر فوق المنحنى لمعاينة القيمة X والدرجة المعيارية z لحظياً" data-en="Hover over the curve to inspect X and Z-score values in real time">
+                مرّر المؤشر فوق المنحنى لمعاينة القيمة X والدرجة المعيارية z لحظياً
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: SMART QUESTION GENERATORS (STEP-BY-STEP HINTS)     -->
+    <!-- ========================================================= -->
+    <section id="tab-generators" class="tab-panel space-y-6">
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-2xl font-extrabold text-brandIndigo flex items-center gap-2.5">
+              <i class="fa-solid fa-wand-magic-sparkles text-brandPurple"></i>
+              <span data-ar="منظومة مولدات الأسئلة الذكية مع الشرح التدريجي" data-en="Smart Question Generators with Step-by-Step Scaffolding">
+                منظومة مولدات الأسئلة الذكية مع الشرح التدريجي
+              </span>
+            </h2>
+            <p class="text-sm text-slate-500 mt-1" data-ar="عند اختيار إجابة خاطئة، يمنحك النظام شرحاً تدريجياً خطوة بخطوة للتفكير وكسر رهبة الإحصاء بدلاً من إظهار الحل مباشرة." data-en="When an incorrect answer is selected, step-by-step scaffolding guides your thinking to reduce statistics anxiety.">
+              عند اختيار إجابة خاطئة، يمنحك النظام شرحاً تدريجياً خطوة بخطوة للتفكير وكسر رهبة الإحصاء بدلاً من إظهار الحل مباشرة.
+            </p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-purple-50 border border-purple-200 text-purple-900 font-extrabold text-sm num-font" id="genStreakDisplay">
+            Solved: 0 ✅
+          </div>
+        </div>
+
+        <!-- 3 Level Mode Selector Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <button onclick="selectGeneratorMode('homework')" id="modeCard-homework" class="mode-card text-right p-5 rounded-2xl border-2 border-brandEmerald bg-emerald-50/70 shadow-sm transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-10 h-10 rounded-xl bg-brandEmerald text-white flex items-center justify-center text-lg"><i class="fa-solid fa-book-open"></i></span>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-900 num-font">58.6% Preferred</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-brandIndigo" data-ar="1. مولد الواجبات (Homework)" data-en="1. Homework Generator">1. مولد الواجبات (Homework)</h3>
+            <p class="text-xs text-slate-600 mt-1" data-ar="مقاييس النزعة المركزية، المدى، والأساسيات الإحصائية." data-en="Central tendency, range, and foundational statistics.">مقاييس النزعة المركزية، المدى، والأساسيات الإحصائية.</p>
+          </button>
+
+          <button onclick="selectGeneratorMode('midterm')" id="modeCard-midterm" class="mode-card text-right p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-brandAmber transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-10 h-10 rounded-xl bg-brandAmber text-brandIndigo flex items-center justify-center text-lg"><i class="fa-solid fa-file-pen"></i></span>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 num-font">44.8% Preferred</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-brandIndigo" data-ar="2. تدريبات النصفي (Midterm)" data-en="2. Midterm Practice">2. تدريبات النصفي (Midterm)</h3>
+            <p class="text-xs text-slate-600 mt-1" data-ar="الدرجات المعيارية (Z-scores)، القاعدة التجريبية، والاحتمالات." data-en="Z-scores, Empirical Rule, and normal probabilities.">الدرجات المعيارية (Z-scores)، القاعدة التجريبية، والاحتمالات.</p>
+          </button>
+
+          <button onclick="selectGeneratorMode('pro')" id="modeCard-pro" class="mode-card text-right p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-brandPurple transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-10 h-10 rounded-xl bg-brandPurple text-white flex items-center justify-center text-lg"><i class="fa-solid fa-rocket"></i></span>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-purple-100 text-purple-900 num-font">Stats Pro</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-brandIndigo" data-ar="3. المستوى المتقدم (Stats Pro)" data-en="3. Stats Pro (Advanced)">3. المستوى المتقدم (Stats Pro)</h3>
+            <p class="text-xs text-slate-600 mt-1" data-ar="التباين، الخطأ المعياري، وتفسير الجداول التكرارية." data-en="Variance, Standard Error, and frequency distribution analysis.">التباين، الخطأ المعياري، وتفسير الجداول التكرارية.</p>
+          </button>
+        </div>
+
+        <!-- Active Problem Workspace -->
+        <div class="bg-slate-50 border-2 border-indigo-100 rounded-3xl p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="problemTopicBadge" class="px-3 py-1 rounded-xl bg-indigo-100 text-brandIndigo text-xs font-extrabold">مقاييس النزعة المركزية</span>
+            <button onclick="generateSmartProblem()" class="px-4 py-2 rounded-xl bg-brandIndigo hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold shadow transition">
+              <i class="fa-solid fa-shuffle ml-1"></i>
+              <span data-ar="توليد مسألة جديدة" data-en="Generate New Problem">توليد مسألة جديدة</span>
+            </button>
+          </div>
+
+          <div id="problemPrompt" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed bg-white p-5 rounded-2xl border border-slate-200">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Multiple Choice Options Grid -->
+          <div id="problemOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 num-font">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Action & Step-by-Step Hint Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="revealNextHint()" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-sm border border-amber-300 transition flex items-center gap-2">
+              <i class="fa-solid fa-lightbulb text-amber-600"></i>
+              <span data-ar="اطلب تلميحاً تدريجياً (خطوة بخطوة)" data-en="Get Step-by-Step Hint">اطلب تلميحاً تدريجياً (خطوة بخطوة)</span>
+            </button>
+            <span id="hintCounterText" class="text-xs font-bold text-slate-500">الخطوات المعروضة: 0 / 3</span>
+          </div>
+
+          <!-- Progressive Scaffolding Hints Container -->
+          <div id="scaffoldingContainer" class="space-y-2.5 hidden"></div>
+
+          <!-- Answer Result Feedback -->
+          <div id="problemFeedback" class="hidden p-4 rounded-2xl font-bold text-sm sm:text-base"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: EMPIRICAL RESEARCH DASHBOARD (n = 29)              -->
+    <!-- ========================================================= -->
+    <section id="tab-research" class="tab-panel space-y-6">
+      <!-- Top Research KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white rounded-2xl p-5 shadow border-t-4 border-brandEmerald">
+          <div class="text-xs font-bold text-slate-500" data-ar="حجم العينة المستمرة" data-en="Active Sample Size">حجم العينة المستمرة</div>
+          <div class="text-3xl font-black text-brandIndigo num-font mt-1">n = 29</div>
+          <div class="text-xs text-emerald-600 font-bold mt-1" data-ar="جامعة العقبة للتكنولوجيا" data-en="Aqaba Univ. of Technology">جامعة العقبة للتكنولوجيا</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow border-t-4 border-brandCyan">
+          <div class="text-xs font-bold text-slate-500" data-ar="الوصول عبر الهاتف الذكي" data-en="Smartphone Access">الوصول عبر الهاتف الذكي</div>
+          <div class="text-3xl font-black text-brandCyan num-font mt-1">76%</div>
+          <div class="text-xs text-slate-500 mt-1" data-ar="تصميم متجاوب للهواتف" data-en="Mobile-first engagement">تصميم متجاوب للهواتف</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow border-t-4 border-brandAmber">
+          <div class="text-xs font-bold text-slate-500" data-ar="الاستخدام المتكرر (≥ مرتين)" data-en="Repeat Usage (≥ 2x)">الاستخدام المتكرر (≥ مرتين)</div>
+          <div class="text-3xl font-black text-brandAmber num-font mt-1">76%</div>
+          <div class="text-xs text-slate-500 mt-1" data-ar="تفاعل ذاتي مستمر" data-en="Sustained self-practice">تفاعل ذاتي مستمر</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow border-t-4 border-brandPurple">
+          <div class="text-xs font-bold text-slate-500" data-ar="متوسط الرضا العام" data-en="Overall Satisfaction">متوسط الرضا العام</div>
+          <div class="text-3xl font-black text-brandPurple num-font mt-1">4.20 / 5</div>
+          <div class="text-xs text-slate-500 mt-1" data-ar="وضوح بصري وسهولة" data-en="Visual clarity & ease">وضوح بصري وسهولة</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow border-t-4 border-brandPink col-span-2 lg:col-span-1">
+          <div class="text-xs font-bold text-slate-500" data-ar="تأييد التوسع والتعميم" data-en="Recommend Expansion">تأييد التوسع والتعميم</div>
+          <div class="text-3xl font-black text-brandPink num-font mt-1">94.7%</div>
+          <div class="text-xs text-slate-500 mt-1" data-ar="تعميم على مساقات أخرى" data-en="Expand across courses">تعميم على مساقات أخرى</div>
+        </div>
+      </div>
+
+      <!-- Q10 Tool Preferences Chart + Qualitative Insights -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Tool Preference Chart (7 cols) -->
+        <div class="lg:col-span-7 bg-white rounded-3xl shadow-lg border border-slate-200 p-6">
+          <h3 class="text-xl font-extrabold text-brandIndigo mb-1" data-ar="ترتيب الأدوات الأكثر فائدة للطلبة (السؤال 10، n = 29)" data-en="Most Useful Tools Ranked by Students (Q10, n = 29)">
+            ترتيب الأدوات الأكثر فائدة للطلبة (السؤال 10، n = 29)
+          </h3>
+          <p class="text-xs text-slate-500 mb-6" data-ar="النسب المئوية وعدد الطلبة الذين اختاروا كل أداة (متعدد الاختيار)" data-en="Percentage and count of students selecting each tool (multi-select)">
+            النسب المئوية وعدد الطلبة الذين اختاروا كل أداة (متعدد الاختيار)
+          </p>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1">
+                <span>1. Homework Generator (مولد الواجبات والتدريبات)</span>
+                <span class="text-emerald-600 font-black num-font">58.6% (17)</span>
+              </div>
+              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-brandEmerald rounded-full" style="width: 58.6%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1">
+                <span>2. Gemini AI Virtual World (عالم الإحصاء التفاعلي)</span>
+                <span class="text-cyan-600 font-black num-font">51.7% (15)</span>
+              </div>
+              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-brandCyan rounded-full" style="width: 51.7%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1">
+                <span>3. Midterm Practice Generator (مولد تدريبات النصفي)</span>
+                <span class="text-amber-600 font-black num-font">44.8% (13)</span>
+              </div>
+              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-brandAmber rounded-full" style="width: 44.8%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1">
+                <span>4. Stats Lab (مختبر تشكيل البيانات التفاعلي)</span>
+                <span class="text-purple-600 font-black num-font">41.4% (12)</span>
+              </div>
+              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-brandPurple rounded-full" style="width: 41.4%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1">
+                <span>5. Bell Curve Quest (مغامرة المنحنى الجرسي)</span>
+                <span class="text-pink-600 font-black num-font">34.5% (10)</span>
+              </div>
+              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-brandPink rounded-full" style="width: 34.5%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-1">
+                <span>6. Stats Pro Generator (المولد المتقدم للإحصاء)</span>
+                <span class="text-rose-600 font-black num-font">34.5% (10)</span>
+              </div>
+              <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-rose-500 rounded-full" style="width: 34.5%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Qualitative Findings Q11 & Q12 (5 cols) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-gradient-to-br from-indigo-900 to-brandIndigo text-white rounded-3xl p-6 shadow-lg">
+            <div class="flex items-center gap-2 text-amber-300 text-xs font-extrabold uppercase mb-2">
+              <i class="fa-solid fa-quote-right"></i>
+              <span data-ar="أبرز نتيجة نوعية (السؤال 11)" data-en="Key Qualitative Finding (Q11)">أبرز نتيجة نوعية (السؤال 11)</span>
+            </div>
+            <p class="text-base font-bold leading-relaxed" data-ar="«شرح السؤال مع الترجمة قبل الإجابة، وعند الخطأ يشرح طريقة الحل فيعطي فرصة للتفكير ويكسر حاجز الخوف والقلق عند حل الأسئلة»." data-en="“Translating and explaining the question beforehand, and providing step-by-step guidance when wrong rather than just the final answer, gives room to think and breaks the barrier of fear and anxiety.”">
+              «شرح السؤال مع الترجمة قبل الإجابة، وعند الخطأ يشرح طريقة الحل فيعطي فرصة للتفكير ويكسر حاجز الخوف والقلق عند حل الأسئلة».
+            </p>
+          </div>
+
+          <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-6">
+            <h4 class="font-extrabold text-emerald-950 text-base mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-lightbulb text-brandEmerald"></i>
+              <span data-ar="مقترحات الطلبة للتطوير (السؤال 12)" data-en="Student Improvement Suggestions (Q12)">مقترحات الطلبة للتطوير (السؤال 12)</span>
+            </h4>
+            <p class="text-sm text-emerald-900 leading-relaxed" data-ar="أوصى الطلبة بإضافة المزيد من الأسئلة المتنوعة وزيادة مستويات الصعوبة التدريجية مع توفير شرح مبسط لكل إجابة خاطئة — وهو ما تم تطبيقه مباشرة في منظومة مولدات StatSphere." data-en="Students recommended adding more varied questions, progressive difficulty tiers, and simplified explanations for every wrong answer — directly implemented in StatSphere’s Smart Generators.">
+              أوصى الطلبة بإضافة المزيد من الأسئلة المتنوعة وزيادة مستويات الصعوبة التدريجية مع توفير شرح مبسط لكل إجابة خاطئة — وهو ما تم تطبيقه مباشرة في منظومة مولدات StatSphere.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-500 font-semibold">
+      <span class="num-font font-extrabold text-brandIndigo">StatSphere</span> —
+      <span data-ar="إعداد د. إسلام وليد الصرايرة | قسم المساقات، كلية الآداب والعلوم، جامعة العقبة للتكنولوجيا" data-en="Developed by Dr. Islam Waleed Al-Sarayrah | Department of Courses, Faculty of Arts and Sciences, Aqaba University of Technology">
+        إعداد د. إسلام وليد الصرايرة | قسم المساقات، كلية الآداب والعلوم، جامعة العقبة للتكنولوجيا
+      </span>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE JAVASCRIPT ENGINE                             -->
+  <!-- ========================================================= -->
+  <script>
+    let currentLang = 'ar';
+
+    // ---------------------------------------------------------
+    // 1. LANGUAGE & NAVIGATION
+    // ---------------------------------------------------------
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').querySelector('span').innerText = currentLang === 'ar' ? 'English' : 'عربي';
+
+      document.querySelectorAll('[data-ar]').forEach(el => {
+        el.innerText = currentLang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+      });
+
+      renderStatsLab();
+      updateBellCurve();
+      if (bellMode === 'quest') renderQuestPrompt();
+      generateSmartProblem();
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        b.classList.remove('active', 'bg-brandEmerald', 'text-white', 'shadow-md');
+        b.classList.add('text-indigo-200');
+      });
+      btn.classList.add('active', 'bg-brandEmerald', 'text-white', 'shadow-md');
+      btn.classList.remove('text-indigo-200');
+    }
+
+    // ---------------------------------------------------------
+    // 2. LAB A: DRAGGABLE NUMBER LINE & LIVE BOXPLOT
+    // ---------------------------------------------------------
+    let labPoints = [30, 38, 44, 48, 52, 56, 62, 70];
+    let draggingIndex = null;
+    const dotColors = ['#10b981', '#06b6d4', '#8b5cf6', '#ec4899', '#f59e0b', '#3b82f6', '#14b8a6', '#f43f5e'];
+    const svgPadLeft = 60;
+    const svgPadRight = 940;
+    const axisY = 185;
+
+    function valToSvgX(val) {
+      return svgPadLeft + (val / 100) * (svgPadRight - svgPadLeft);
+    }
+
+    function svgXToVal(svgX) {
+      const clamped = Math.max(svgPadLeft, Math.min(svgPadRight, svgX));
+      return Math.round(((clamped - svgPadLeft) / (svgPadRight - svgPadLeft)) * 100);
+    }
+
+    function buildNumberLineAxis() {
+      const g = document.getElementById('axisGroup');
+      let html = `<line x1="${svgPadLeft}" y1="${axisY}" x2="${svgPadRight}" y2="${axisY}" stroke="#334155" stroke-width="3" stroke-linecap="round"/>`;
+      for (let v = 0; v <= 100; v += 10) {
+        const x = valToSvgX(v);
+        html += `
+          <line x1="${x}" y1="35" x2="${x}" y2="${axisY}" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="${x}" y1="${axisY - 6}" x2="${x}" y2="${axisY + 6}" stroke="#334155" stroke-width="2.5"/>
+          <text x="${x}" y="${axisY + 22}" text-anchor="middle" fill="#475569" font-size="12" font-weight="800" class="num-font">${v}</text>
+        `;
+      }
+      g.innerHTML = html;
+    }
+
+    function getQuantile(sorted, q) {
+      const pos = (sorted.length - 1) * q;
+      const base = Math.floor(pos);
+      const rest = pos - base;
+      if (sorted[base + 1] !== undefined) {
+        return sorted[base] + rest * (sorted[base + 1] - sorted[base]);
+      }
+      return sorted[base];
+    }
+
+    function renderStatsLab() {
+      const n = labPoints.length;
+      if (n === 0) return;
+
+      const sorted = [...labPoints].sort((a, b) => a - b);
+      const sum = sorted.reduce((a, b) => a + b, 0);
+      const mean = sum / n;
+      const median = getQuantile(sorted, 0.5);
+      const q1 = getQuantile(sorted, 0.25);
+      const q3 = getQuantile(sorted, 0.75);
+      const iqr = q3 - q1;
+      const variance = n > 1 ? sorted.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / (n - 1) : 0;
+      const sd = Math.sqrt(variance);
+      const minVal = sorted[0];
+      const maxVal = sorted[n - 1];
+      const range = maxVal - minVal;
+
+      // Mode calculation
+      const freq = {};
+      let maxFreq = 1;
+      sorted.forEach(v => {
+        freq[v] = (freq[v] || 0) + 1;
+        if (freq[v] > maxFreq) maxFreq = freq[v];
+      });
+      const modes = Object.keys(freq).filter(k => freq[k] === maxFreq);
+      const modeStr = maxFreq === 1 ? (currentLang === 'ar' ? 'لا يوجد' : 'None') : modes.join(', ');
+
+      // Update KPI Cards
+      document.getElementById('kpiN').innerText = n;
+      document.getElementById('kpiMean').innerText = mean.toFixed(1);
+      document.getElementById('kpiMedian').innerText = median.toFixed(1);
+      document.getElementById('kpiMode').innerText = modeStr;
+      document.getElementById('kpiSd').innerText = sd.toFixed(1);
+      document.getElementById('kpiVar').innerText = variance.toFixed(1);
+      document.getElementById('kpiIqr').innerText = iqr.toFixed(1);
+      document.getElementById('kpiRange').innerText = range;
+
+      // Skewness Indicator
+      const diff = mean - median;
+      const skewBadge = document.getElementById('skewBadge');
+      const skewText = document.getElementById('skewText');
+      if (Math.abs(diff) < 2.2) {
+        skewBadge.className = 'px-4 py-2 rounded-2xl bg-emerald-500/20 border border-emerald-400 text-emerald-200 text-sm font-bold flex items-center gap-2';
+        skewText.innerText = currentLang === 'ar' ? 'متماثل تقريباً (x̄ ≈ Median)' : 'Nearly Symmetric (x̄ ≈ Median)';
+      } else if (diff >= 2.2) {
+        skewBadge.className = 'px-4 py-2 rounded-2xl bg-pink-500/25 border border-pink-400 text-pink-200 text-sm font-bold flex items-center gap-2';
+        skewText.innerText = currentLang === 'ar' ? 'التواء موجب / يميني (x̄ > Median)' : 'Positive / Right Skew (x̄ > Median)';
+      } else {
+        skewBadge.className = 'px-4 py-2 rounded-2xl bg-amber-500/25 border border-amber-400 text-amber-200 text-sm font-bold flex items-center gap-2';
+        skewText.innerText = currentLang === 'ar' ? 'التواء سالب / يساري (x̄ < Median)' : 'Negative / Left Skew (x̄ < Median)';
+      }
+
+      // Update ±1 SD Band on SVG
+      const sdLowX = valToSvgX(Math.max(0, mean - sd));
+      const sdHighX = valToSvgX(Math.min(100, mean + sd));
+      const sdRect = document.getElementById('sdBandRect');
+      sdRect.setAttribute('x', sdLowX);
+      sdRect.setAttribute('width', Math.max(4, sdHighX - sdLowX));
+      document.getElementById('sdBandLabel').setAttribute('x', (sdLowX + sdHighX) / 2);
+
+      // Update Mean Marker
+      const meanX = valToSvgX(mean);
+      document.getElementById('meanLine').setAttribute('x1', meanX);
+      document.getElementById('meanLine').setAttribute('x2', meanX);
+      document.getElementById('meanTagBg').setAttribute('x', meanX - 45);
+      document.getElementById('meanTagText').setAttribute('x', meanX);
+      document.getElementById('meanTagText').textContent = `x̄ = ${mean.toFixed(1)}`;
+
+      // Update Median Marker
+      const medX = valToSvgX(median);
+      document.getElementById('medianLine').setAttribute('x1', medX);
+      document.getElementById('medianLine').setAttribute('x2', medX);
+      document.getElementById('medianDiamond').setAttribute('points', `${medX},36 ${medX+8},44 ${medX},52 ${medX-8},44`);
+      document.getElementById('medianTagText').setAttribute('x', medX);
+      document.getElementById('medianTagText').textContent = `Med = ${median.toFixed(1)}`;
+
+      // Stack Dots cleanly when values overlap
+      const stackCounts = {};
+      const dotsLayer = document.getElementById('dotsLayer');
+      let dotsHtml = '';
+      labPoints.forEach((val, idx) => {
+        const bucket = Math.round(val / 2);
+        const level = stackCounts[bucket] || 0;
+        stackCounts[bucket] = level + 1;
+
+        const cx = valToSvgX(val);
+        const cy = axisY - 18 - level * 24;
+        const color = dotColors[idx % dotColors.length];
+
+        dotsHtml += `
+          <g class="draggable-dot" data-idx="${idx}" onmousedown="startDragDot(event, ${idx})" ontouchstart="startDragDot(event, ${idx})" ondblclick="deleteDot(${idx})">
+            <circle cx="${cx}" cy="${cy}" r="11" fill="${color}" stroke="#ffffff" stroke-width="2.5"/>
+            <text x="${cx}" y="${cy + 3.5}" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" class="num-font pointer-events-none">${val}</text>
+          </g>
+        `;
+      });
+      dotsLayer.innerHTML = dotsHtml;
+
+      // Update Synchronized Boxplot
+      const minX = valToSvgX(minVal);
+      const maxX = valToSvgX(maxVal);
+      const q1X = valToSvgX(q1);
+      const q3X = valToSvgX(q3);
+
+      document.getElementById('boxWhiskerLine').setAttribute('x1', minX);
+      document.getElementById('boxWhiskerLine').setAttribute('x2', maxX);
+      document.getElementById('boxMinCap').setAttribute('x1', minX);
+      document.getElementById('boxMinCap').setAttribute('x2', minX);
+      document.getElementById('boxMaxCap').setAttribute('x1', maxX);
+      document.getElementById('boxMaxCap').setAttribute('x2', maxX);
+
+      const iqrRect = document.getElementById('boxIqrRect');
+      iqrRect.setAttribute('x', q1X);
+      iqrRect.setAttribute('width', Math.max(4, q3X - q1X));
+
+      document.getElementById('boxMedianLine').setAttribute('x1', medX);
+      document.getElementById('boxMedianLine').setAttribute('x2', medX);
+
+      document.getElementById('q1Label').setAttribute('x', q1X);
+      document.getElementById('q1Label').textContent = `Q1=${q1.toFixed(1)}`;
+      document.getElementById('q3Label').setAttribute('x', q3X);
+      document.getElementById('q3Label').textContent = `Q3=${q3.toFixed(1)}`;
+
+      // Render Sorted Pills
+      document.getElementById('datasetPills').innerHTML = sorted.map(v =>
+        `<span class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-extrabold text-slate-800 shadow-xs">${v}</span>`
+      ).join('');
+    }
+
+    function clientToSvgX(clientX) {
+      const svg = document.getElementById('statsLabSvg');
+      const rect = svg.getBoundingClientRect();
+      return ((clientX - rect.left) / rect.width) * 1000;
+    }
+
+    function startDragDot(e, idx) {
+      e.stopPropagation();
+      draggingIndex = idx;
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      if (draggingIndex === null) return;
+      const svgX = clientToSvgX(e.clientX);
+      labPoints[draggingIndex] = svgXToVal(svgX);
+      renderStatsLab();
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (draggingIndex === null) return;
+      const touch = e.touches[0];
+      const svgX = clientToSvgX(touch.clientX);
+      labPoints[draggingIndex] = svgXToVal(svgX);
+      renderStatsLab();
+    }, { passive: true });
+
+    window.addEventListener('mouseup', () => { draggingIndex = null; });
+    window.addEventListener('touchend', () => { draggingIndex = null; });
+
+    // Click empty area on number line to add a point
+    document.getElementById('statsLabSvg').addEventListener('click', (e) => {
+      if (e.target.closest('.draggable-dot')) return;
+      if (labPoints.length >= 18) return;
+      const svgX = clientToSvgX(e.clientX);
+      const newVal = svgXToVal(svgX);
+      labPoints.push(newVal);
+      renderStatsLab();
+    });
+
+    function deleteDot(idx) {
+      if (labPoints.length <= 3) return;
+      labPoints.splice(idx, 1);
+      renderStatsLab();
+    }
+
+    function addRandomDot() {
+      if (labPoints.length >= 18) return;
+      labPoints.push(Math.floor(Math.random() * 90) + 5);
+      renderStatsLab();
+    }
+
+    function removeLastDot() {
+      if (labPoints.length <= 3) return;
+      labPoints.pop();
+      renderStatsLab();
+    }
+
+    function applyPreset(type) {
+      if (type === 'symmetric') labPoints = [30, 38, 44, 48, 52, 56, 62, 70];
+      else if (type === 'skewed') labPoints = [15, 18, 22, 25, 28, 32, 35, 95];
+      else if (type === 'spread') labPoints = [8, 15, 25, 45, 55, 78, 88, 96];
+      renderStatsLab();
+    }
+
+    // ---------------------------------------------------------
+    // 3. LAB B: INTERACTIVE BELL CURVE & QUEST MODE
+    // ---------------------------------------------------------
+    let bellMode = 'explore';
+    let questScore = 0;
+    let questStreak = 0;
+    let currentBellQuest = { targetPct: 68.27, textAr: '', textEn: '' };
+
+    // Error function approximation for accurate Normal CDF
+    function erf(x) {
+      const sign = x >= 0 ? 1 : -1;
+      x = Math.abs(x);
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+      const a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+      const t = 1.0 / (1.0 + p * x);
+      const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return sign * y;
+    }
+
+    function normalCDF(x, mu, sigma) {
+      return 0.5 * (1 + erf((x - mu) / (sigma * Math.sqrt(2))));
+    }
+
+    function normalPDF(x, mu, sigma) {
+      return (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mu) / sigma, 2));
+    }
+
+    function onDistributionParamChange() {
+      const mu = parseFloat(document.getElementById('muSlider').value);
+      const sigma = parseFloat(document.getElementById('sigmaSlider').value);
+      document.getElementById('x1Slider').value = mu - sigma;
+      document.getElementById('x2Slider').value = mu + sigma;
+      updateBellCurve();
+    }
+
+    function setEmpiricalBounds(k) {
+      const mu = parseFloat(document.getElementById('muSlider').value);
+      const sigma = parseFloat(document.getElementById('sigmaSlider').value);
+      document.getElementById('x1Slider').value = Math.max(15, mu - k * sigma);
+      document.getElementById('x2Slider').value = Math.min(105, mu + k * sigma);
+      updateBellCurve();
+    }
+
+    function updateBellCurve() {
+      const mu = parseFloat(document.getElementById('muSlider').value);
+      const sigma = parseFloat(document.getElementById('sigmaSlider').value);
+      let x1 = parseFloat(document.getElementById('x1Slider').value);
+      let x2 = parseFloat(document.getElementById('x2Slider').value);
+
+      if (x1 > x2) {
+        const tmp = x1; x1 = x2; x2 = tmp;
+      }
+
+      const z1 = (x1 - mu) / sigma;
+      const z2 = (x2 - mu) / sigma;
+      const prob = Math.max(0, normalCDF(x2, mu, sigma) - normalCDF(x1, mu, sigma)) * 100;
+
+      document.getElementById('muValDisplay').innerText = mu;
+      document.getElementById('sigmaValDisplay').innerText = sigma;
+      document.getElementById('x1ValDisplay').innerText = `${x1.toFixed(1)} (z₁ = ${z1.toFixed(2)})`;
+      document.getElementById('x2ValDisplay').innerText = `${x2.toFixed(1)} (z₂ = ${z2 >= 0 ? '+' : ''}${z2.toFixed(2)})`;
+      document.getElementById('probPercentDisplay').innerText = `${prob.toFixed(2)}%`;
+      document.getElementById('z1Readout').innerText = z1.toFixed(2);
+      document.getElementById('z2Readout').innerText = `${z2 >= 0 ? '+' : ''}${z2.toFixed(2)}`;
+
+      // Render SVG Bell Curve across domain [15, 105]
+      const domMin = 15, domMax = 105;
+      const padL = 40, padR = 660, baseY = 235, peakH = 195;
+      const maxPdf = normalPDF(mu, mu, 4); // Reference height scale so width & height morph visually
+
+      const mapX = (x) => padL + ((x - domMin) / (domMax - domMin)) * (padR - padL);
+      const mapY = (pdf) => baseY - (pdf / maxPdf) * peakH;
+
+      // Axis ticks
+      let axisHtml = `<line x1="${padL}" y1="${baseY}" x2="${padR}" y2="${baseY}" stroke="#334155" stroke-width="2.5"/>`;
+      for (let v = 20; v <= 100; v += 10) {
+        const px = mapX(v);
+        axisHtml += `
+          <line x1="${px}" y1="${baseY}" x2="${px}" y2="${baseY + 6}" stroke="#334155" stroke-width="2"/>
+          <text x="${px}" y="${baseY + 22}" text-anchor="middle" fill="#475569" font-size="11" font-weight="800" class="num-font">${v}</text>
+        `;
+      }
+      document.getElementById('bellAxisGroup').innerHTML = axisHtml;
+
+      // Full Curve Path
+      let curveD = '';
+      for (let x = domMin; x <= domMax; x += 0.5) {
+        const px = mapX(x);
+        const py = mapY(normalPDF(x, mu, sigma));
+        curveD += (x === domMin ? `M ${px} ${py}` : ` L ${px} ${py}`);
+      }
+      document.getElementById('bellCurvePath').setAttribute('d', curveD);
+
+      // Shaded Area Path from x1 to x2
+      let areaD = `M ${mapX(x1)} ${baseY}`;
+      for (let x = x1; x <= x2; x += 0.25) {
+        areaD += ` L ${mapX(x)} ${mapY(normalPDF(x, mu, sigma))}`;
+      }
+      areaD += ` L ${mapX(x2)} ${mapY(normalPDF(x2, mu, sigma))} L ${mapX(x2)} ${baseY} Z`;
+      document.getElementById('bellShadedPath').setAttribute('d', areaD);
+
+      // Marker Lines
+      document.getElementById('bellMeanLine').setAttribute('x1', mapX(mu));
+      document.getElementById('bellMeanLine').setAttribute('x2', mapX(mu));
+      document.getElementById('bellX1Line').setAttribute('x1', mapX(x1));
+      document.getElementById('bellX1Line').setAttribute('x2', mapX(x1));
+      document.getElementById('bellX2Line').setAttribute('x1', mapX(x2));
+      document.getElementById('bellX2Line').setAttribute('x2', mapX(x2));
+    }
+
+    // Hover Inspection on Bell Curve
+    document.getElementById('bellSvg').addEventListener('mousemove', (e) => {
+      const svg = document.getElementById('bellSvg');
+      const rect = svg.getBoundingClientRect();
+      const svgX = ((e.clientX - rect.left) / rect.width) * 700;
+      const padL = 40, padR = 660, baseY = 235, peakH = 195;
+      if (svgX < padL || svgX > padR) return;
+
+      const mu = parseFloat(document.getElementById('muSlider').value);
+      const sigma = parseFloat(document.getElementById('sigmaSlider').value);
+      const maxPdf = normalPDF(mu, mu, 4);
+
+      const xVal = 15 + ((svgX - padL) / (padR - padL)) * 90;
+      const zVal = (xVal - mu) / sigma;
+      const py = baseY - (normalPDF(xVal, mu, sigma) / maxPdf) * peakH;
+
+      const hg = document.getElementById('bellHoverGroup');
+      hg.classList.remove('hidden');
+      document.getElementById('bellHoverLine').setAttribute('x1', svgX);
+      document.getElementById('bellHoverLine').setAttribute('x2', svgX);
+      document.getElementById('bellHoverDot').setAttribute('cx', svgX);
+      document.getElementById('bellHoverDot').setAttribute('cy', py);
+
+      const clampedBoxX = Math.max(10, Math.min(555, svgX - 67));
+      document.getElementById('bellHoverBg').setAttribute('x', clampedBoxX);
+      document.getElementById('bellHoverText').setAttribute('x', clampedBoxX + 67);
+      document.getElementById('bellHoverText').textContent = `X=${xVal.toFixed(1)} | z=${zVal >= 0 ? '+' : ''}${zVal.toFixed(2)}`;
+    });
+
+    document.getElementById('bellSvg').addEventListener('mouseleave', () => {
+      document.getElementById('bellHoverGroup').classList.add('hidden');
+    });
+
+    // Bell Quest Mode Logic
+    function setBellMode(mode) {
+      bellMode = mode;
+      const banner = document.getElementById('bellQuestBanner');
+      const btnExp = document.getElementById('btnBellExplore');
+      const btnQst = document.getElementById('btnBellQuest');
+
+      if (mode === 'quest') {
+        banner.classList.remove('hidden');
+        btnQst.className = 'px-4 py-2 rounded-xl bg-white text-brandIndigo font-extrabold text-xs sm:text-sm shadow transition';
+        btnExp.className = 'px-4 py-2 rounded-xl text-white hover:bg-white/10 font-extrabold text-xs sm:text-sm transition';
+        newBellQuest();
+      } else {
+        banner.classList.add('hidden');
+        btnExp.className = 'px-4 py-2 rounded-xl bg-white text-brandIndigo font-extrabold text-xs sm:text-sm shadow transition';
+        btnQst.className = 'px-4 py-2 rounded-xl text-white hover:bg-white/10 font-extrabold text-xs sm:text-sm transition';
+      }
+    }
+
+    function newBellQuest() {
+      const mu = parseFloat(document.getElementById('muSlider').value);
+      const sigma = parseFloat(document.getElementById('sigmaSlider').value);
+      const challenges = [
+        {
+          targetPct: 68.27,
+          textAr: `التحدي: اضبط الحدود X₁ و X₂ لتظليل نسبة 68.3% من البيانات حول الوسط (μ = ${mu}, σ = ${sigma}).`,
+          textEn: `Quest: Adjust X₁ and X₂ to shade 68.3% of data centered around the mean (μ = ${mu}, σ = ${sigma}).`
+        },
+        {
+          targetPct: 95.45,
+          textAr: `التحدي: اضبط الحدود لتغطية 95.4% من التوزيع الطبيعي (نطاق انحرافين معياريين حول μ = ${mu}).`,
+          textEn: `Quest: Adjust bounds to cover 95.4% of the normal distribution (±2σ around μ = ${mu}).`
+        },
+        {
+          targetPct: 50.0,
+          textAr: `التحدي: ظلل النصف الأيسر تحت المنحنى (المساحة الأقل من الوسط μ = ${mu}) لتساوي 50.0%.`,
+          textEn: `Quest: Shade the left half below the mean (X < ${mu}) so the shaded area equals 50.0%.`
+        },
+        {
+          targetPct: 84.13,
+          textAr: `التحدي: ظلل المنطقة الأقل من (μ + 1σ = ${mu + sigma}) بحيث تمثل مساحة تراكمية قدرها 84.1%.`,
+          textEn: `Quest: Shade the cumulative area below (μ + 1σ = ${mu + sigma}) equal to 84.1%.`
+        }
+      ];
+      currentBellQuest = challenges[Math.floor(Math.random() * challenges.length)];
+      document.getElementById('questFeedback').classList.add('hidden');
+      renderQuestPrompt();
+    }
+
+    function renderQuestPrompt() {
+      document.getElementById('questPromptText').innerText = currentLang === 'ar' ? currentBellQuest.textAr : currentBellQuest.textEn;
+      document.getElementById('questScoreBadge').innerText = currentLang === 'ar'
+        ? `النقاط: ${questScore} | السلسلة: ${questStreak} 🔥`
+        : `Score: ${questScore} | Streak: ${questStreak} 🔥`;
+    }
+
+    function checkBellQuest() {
+      const currentPct = parseFloat(document.getElementById('probPercentDisplay').innerText);
+      const diff = Math.abs(currentPct - currentBellQuest.targetPct);
+      const fb = document.getElementById('questFeedback');
+      fb.classList.remove('hidden');
+
+      if (diff <= 1.8) {
+        questScore += 10;
+        questStreak += 1;
+        renderQuestPrompt();
+        fb.className = 'mt-3 p-3 rounded-xl text-sm font-bold bg-emerald-500/25 border border-emerald-400 text-emerald-200';
+        fb.innerText = currentLang === 'ar'
+          ? `🎉 ممتاز! حققت مساحة ${currentPct.toFixed(1)}% (الهدف ${currentBellQuest.targetPct.toFixed(1)}%). اضغط "تحدٍ جديد" للمتابعة!`
+          : `🎉 Spot on! You shaded ${currentPct.toFixed(1)}% (Target: ${currentBellQuest.targetPct.toFixed(1)}%). Click "New Quest"!`;
+      } else {
+        questStreak = 0;
+        renderQuestPrompt();
+        fb.className = 'mt-3 p-3 rounded-xl text-sm font-bold bg-amber-500/25 border border-amber-400 text-amber-200';
+        fb.innerText = currentLang === 'ar'
+          ? `💡 المساحة الحالية هي ${currentPct.toFixed(1)}% بينما المطلوب ${currentBellQuest.targetPct.toFixed(1)}%. جرّب تحريك منزلقات X₁ و X₂ أو استعن بالقاعدة التجريبية!`
+          : `💡 Current shaded area is ${currentPct.toFixed(1)}%, target is ${currentBellQuest.targetPct.toFixed(1)}%. Adjust X₁/X₂ sliders and try again!`;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 4. SMART QUESTION GENERATORS WITH STEP-BY-STEP HINTS
+    // ---------------------------------------------------------
+    let genMode = 'homework';
+    let solvedCount = 0;
+    let currentProblem = null;
+    let revealedHints = 0;
+
+    function selectGeneratorMode(mode) {
+      genMode = mode;
+      document.querySelectorAll('.mode-card').forEach(c => {
+        c.classList.remove('border-brandEmerald', 'bg-emerald-50/70', 'border-brandAmber', 'bg-amber-50/70', 'border-brandPurple', 'bg-purple-50/70');
+        c.classList.add('border-slate-200', 'bg-white');
+      });
+      const activeCard = document.getElementById('modeCard-' + mode);
+      activeCard.classList.remove('border-slate-200', 'bg-white');
+      if (mode === 'homework') activeCard.classList.add('border-brandEmerald', 'bg-emerald-50/70');
+      else if (mode === 'midterm') activeCard.classList.add('border-brandAmber', 'bg-amber-50/70');
+      else activeCard.classList.add('border-brandPurple', 'bg-purple-50/70');
+
+      generateSmartProblem();
+    }
+
+    function generateSmartProblem() {
+      revealedHints = 0;
+      document.getElementById('scaffoldingContainer').innerHTML = '';
+      document.getElementById('scaffoldingContainer').classList.add('hidden');
+      document.getElementById('problemFeedback').classList.add('hidden');
+      document.getElementById('hintCounterText').innerText = currentLang === 'ar' ? 'الخطوات المعروضة: 0 / 3' : 'Steps Shown: 0 / 3';
+
+      if (genMode === 'homework') {
+        const base = Math.floor(Math.random() * 8) + 6;
+        const nums = [base, base + 2, base + 4, base + 6, base + 12];
+        const sum = nums.reduce((a, b) => a + b, 0);
+        const mean = sum / 5;
+        currentProblem = {
+          topicAr: 'مولد الواجبات — الوسط الحسابي',
+          topicEn: 'Homework — Arithmetic Mean',
+          promptAr: `احسب الوسط الحسابي (Mean) للدرجات التالية: [ ${nums.join(' , ')} ] (علماً أن مجموع القيم = ${sum})`,
+          promptEn: `Calculate the Arithmetic Mean for the scores: [ ${nums.join(' , ')} ] (Given Sum = ${sum})`,
+          correct: mean.toFixed(1),
+          options: [mean.toFixed(1), (mean + 1.5).toFixed(1), (nums[2]).toFixed(1), (sum / 4).toFixed(1)],
+          hintsAr: [
+            `الخطوة 1 (القانون): الوسط الحسابي x̄ = (مجموع القيم) ÷ (عدد القيم n).`,
+            `الخطوة 2 (التعويض): لدينا n = 5 قيم، ومجموعها المعطى هو ${sum}.`,
+            `الخطوة 3 (الحساب): اقسم ${sum} ÷ 5 للحصول على الناتج النهائي.`
+          ],
+          hintsEn: [
+            `Step 1 (Formula): Mean x̄ = (Sum of values) ÷ (Sample size n).`,
+            `Step 2 (Substitution): We have n = 5 observations with a given sum of ${sum}.`,
+            `Step 3 (Calculation): Divide ${sum} ÷ 5 to get the final answer.`
+          ]
+        };
+      } else if (genMode === 'midterm') {
+        const mu = 70;
+        const sigma = 5;
+        const z = [1, 2, -1, -2][Math.floor(Math.random() * 4)];
+        const x = mu + z * sigma;
+        currentProblem = {
+          topicAr: 'تدريبات النصفي — الدرجة المعيارية Z-Score',
+          topicEn: 'Midterm Practice — Z-Score',
+          promptAr: `في اختبار إحصاء يتبع التوزيع الطبيعي بوسط حسابي μ = ${mu} وانحراف معياري σ = ${sigma}، ما هي الدرجة المعيارية (z) لطالب حصل على علامة X = ${x}؟`,
+          promptEn: `In a normally distributed exam with μ = ${mu} and σ = ${sigma}, what is the Z-score for a student scoring X = ${x}?`,
+          correct: z.toFixed(2),
+          options: [z.toFixed(2), (-z).toFixed(2), ((x - mu)).toFixed(2), (z * 0.5).toFixed(2)],
+          hintsAr: [
+            `الخطوة 1 (القانون): الدرجة المعيارية تُحسب بالعلاقة z = (X - μ) ÷ σ.`,
+            `الخطوة 2 (التعويض): اطرح الوسط من العلامة: (${x} - ${mu}) = ${x - mu}.`,
+            `الخطوة 3 (القسمة): اقسم الفارق (${x - mu}) على الانحراف المعياري σ = ${sigma}.`
+          ],
+          hintsEn: [
+            `Step 1 (Formula): Z-score is given by z = (X - μ) ÷ σ.`,
+            `Step 2 (Substitution): Subtract the mean from X: (${x} - ${mu}) = ${x - mu}.`,
+            `Step 3 (Division): Divide (${x - mu}) by standard deviation σ = ${sigma}.`
+          ]
+        };
+      } else {
+        const sigma = [12, 16, 20][Math.floor(Math.random() * 3)];
+        const n = 16;
+        const se = sigma / 4;
+        currentProblem = {
+          topicAr: 'المستوى المتقدم — الخطأ المعياري للوسط (SE)',
+          topicEn: 'Stats Pro — Standard Error of the Mean',
+          promptAr: `سُحبت عينة عشوائية حجمها n = ${n} من مجتمع انحرافه المعياري σ = ${sigma}. احسب الخطأ المعياري للوسط الحسابي (Standard Error).`,
+          promptEn: `A random sample of size n = ${n} is drawn from a population with σ = ${sigma}. Calculate the Standard Error (SE) of the mean.`,
+          correct: se.toFixed(1),
+          options: [se.toFixed(1), (sigma / n).toFixed(1), (sigma * 2).toFixed(1), (se + 2).toFixed(1)],
+          hintsAr: [
+            `الخطوة 1 (القانون): الخطأ المعياري SE = σ ÷ √n.`,
+            `الخطوة 2 (الجذر التربيعي): أوجد الجذر التربيعي لحجم العينة: √${n} = 4.`,
+            `الخطوة 3 (الحساب النهائي): اقسم σ = ${sigma} على 4.`
+          ],
+          hintsEn: [
+            `Step 1 (Formula): Standard Error SE = σ ÷ √n.`,
+            `Step 2 (Square Root): Compute √n = √${n} = 4.`,
+            `Step 3 (Final Division): Divide σ = ${sigma} by 4.`
+          ]
+        };
+      }
+
+      // Shuffle options
+      const shuffled = [...currentProblem.options].sort(() => Math.random() - 0.5);
+      document.getElementById('problemTopicBadge').innerText = currentLang === 'ar' ? currentProblem.topicAr : currentProblem.topicEn;
+      document.getElementById('problemPrompt').innerText = currentLang === 'ar' ? currentProblem.promptAr : currentProblem.promptEn;
+
+      document.getElementById('problemOptions').innerHTML = shuffled.map(opt => `
+        <button onclick="submitOption('${opt}')" class="p-4 rounded-2xl bg-white hover:bg-indigo-50 border-2 border-slate-200 hover:border-brandIndigo font-extrabold text-lg text-brandIndigo transition shadow-xs">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function revealNextHint() {
+      if (!currentProblem || revealedHints >= 3) return;
+      const hints = currentLang === 'ar' ? currentProblem.hintsAr : currentProblem.hintsEn;
+      const container = document.getElementById('scaffoldingContainer');
+      container.classList.remove('hidden');
+
+      const stepDiv = document.createElement('div');
+      stepDiv.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-sm font-bold flex items-start gap-2.5';
+      stepDiv.innerHTML = `<i class="fa-solid fa-stairs text-amber-600 mt-1"></i><span>${hints[revealedHints]}</span>`;
+      container.appendChild(stepDiv);
+
+      revealedHints++;
+      document.getElementById('hintCounterText').innerText = currentLang === 'ar'
+        ? `الخطوات المعروضة: ${revealedHints} / 3`
+        : `Steps Shown: ${revealedHints} / 3`;
+    }
+
+    function submitOption(selected) {
+      const fb = document.getElementById('problemFeedback');
+      fb.classList.remove('hidden');
+
+      if (selected === currentProblem.correct) {
+        solvedCount++;
+        document.getElementById('genStreakDisplay').innerText = `Solved: ${solvedCount} ✅`;
+        fb.className = 'p-4 rounded-2xl font-bold text-sm sm:text-base bg-emerald-100 border border-emerald-400 text-emerald-950';
+        fb.innerHTML = currentLang === 'ar'
+          ? `<i class="fa-solid fa-circle-check text-emerald-600 ml-1"></i> أحسنت! إجابة صحيحة (${currentProblem.correct}). يمكنك الآن توليد مسألة جديدة للتدرب أكثر.`
+          : `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Excellent! Correct answer (${currentProblem.correct}). Generate a new problem to continue practicing.`;
+      } else {
+        // Automatically reveal a step-by-step hint instead of giving away the answer!
+        if (revealedHints < 3) revealNextHint();
+        fb.className = 'p-4 rounded-2xl font-bold text-sm sm:text-base bg-rose-50 border border-rose-300 text-rose-900';
+        fb.innerHTML = currentLang === 'ar'
+          ? `<i class="fa-solid fa-hand-holding-heart text-rose-600 ml-1"></i> ليست هذه الإجابة — لا تقلق! تم فتح خطوة إرشادية لمساعدتك على التفكير والمحاولة مرة أخرى.`
+          : `<i class="fa-solid fa-hand-holding-heart text-rose-600 mr-1"></i> Not quite — no worries! A step-by-step hint has been unlocked above to guide your next attempt.`;
+      }
+    }
+
+    // Initialize All Interactive Labs on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      buildNumberLineAxis();
+      renderStatsLab();
+      updateBellCurve();
+      generateSmartProblem();
+    });
+  </script>
+</body>
+</html>
