@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StatSphere | Interactive Statistics & AI Learning Hub</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --indigo: #1e1b4b;
+      --emerald: #10b981;
+      --cyan: #06b6d4;
+      --amber: #f59e0b;
+      --pink: #ec4899;
+      --purple: #8b5cf6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .brand { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }
+    .en-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Navbar */
+    header {
+      background: var(--indigo);
+      color: #fff;
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 4px solid var(--emerald);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+    }
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: rgba(255,255,255,0.1);
+      color: #e0e7ff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .lang-btn {
+      background: var(--amber);
+      color: #1e1b4b;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+      color: #fff;
+      padding: 48px 5%;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid #10b981;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #c7d2fe;
+      max-width: 780px;
+      margin: 0 auto 20px auto;
+    }
+    .author-tag {
+      font-size: 15px;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 24px;
+    }
+    .card-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--indigo);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-sub {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 16px;
+    }
+
+    /* Stats Lab Controls */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 800px) { .lab-grid { grid-template-columns: 1fr; } }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    input[type="text"], input[type="number"] {
+      flex: 1;
+      padding: 12px 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover { background: #059669; }
+    .btn-amber { background: var(--amber); color: #1e1b4b; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-pink { background: var(--pink); color: #fff; }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+    @media (max-width: 650px) { .metrics-row { grid-template-columns: repeat(2, 1fr); } }
+    .metric-box {
+      background: #f1f5f9;
+      padding: 16px;
+      border-radius: 14px;
+      text-align: center;
+      border-top: 4px solid var(--cyan);
+    }
+    .metric-val {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--indigo);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .metric-lbl { font-size: 14px; color: var(--muted); font-weight: 700; }
+
+    .bars-visual {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 180px;
+      padding: 20px;
+      background: #f8fafc;
+      border-radius: 14px;
+      border: 1px dashed #cbd5e1;
+    }
+    .v-bar-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .v-bar {
+      width: 100%;
+      max-width: 44px;
+      background: linear-gradient(180deg, var(--cyan), var(--emerald));
+      border-radius: 8px 8px 0 0;
+      transition: height 0.3s ease;
+    }
+    .v-bar-num {
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Bell Curve */
+    .rule-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .bell-display {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    /* Question Generator */
+    .level-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .q-box {
+      background: #f5f3ff;
+      border: 2px solid #ddd6fe;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .q-text {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--indigo);
+      margin-bottom: 14px;
+    }
+    .feedback-box {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 12px;
+      display: none;
+      font-size: 16px;
+    }
+    .feedback-ok { background: #d1fae5; color: #064e3b; border: 1px solid #34d399; }
+    .feedback-err { background: #ffe4e6; color: #881337; border: 1px solid #fda4af; }
+
+    /* Research Dashboard Bars */
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .stat-name { width: 250px; font-weight: 700; font-size: 15px; }
+    .stat-track {
+      flex: 1;
+      height: 24px;
+      background: #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .stat-fill { height: 100%; border-radius: 12px; }
+    .stat-pct { width: 65px; font-weight: 900; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand en-font">
+    <div class="brand-icon"><i class="fa-solid fa-chart-area"></i></div>
+    <span>StatSphere</span>
+  </div>
+  <nav>
+    <button class="nav-btn active" onclick="showTab('lab', this)" data-ar="مختبر البيانات (Stats Lab)" data-en="Stats Lab">مختبر البيانات (Stats Lab)</button>
+    <button class="nav-btn" onclick="showTab('bell', this)" data-ar="منحنى الجرس (Bell Curve)" data-en="Bell Curve Quest">منحنى الجرس (Bell Curve)</button>
+    <button class="nav-btn" onclick="showTab('gen', this)" data-ar="مولد الأسئلة الذكي" data-en="Smart Generators">مولد الأسئلة الذكي</button>
+    <button class="nav-btn" onclick="showTab('research', this)" data-ar="نتائج البحث (n=29)" data-en="Research Data (n=29)">نتائج البحث (n=29)</button>
+  </nav>
+  <button class="lang-btn" onclick="toggleLang()" id="langToggle">English</button>
+</header>
+
+<section class="hero">
+  <span class="hero-badge en-font">StatSphere Interactive Learning Ecosystem</span>
+  <h1 data-ar="منصة StatSphere لتعليم الإحصاء التفاعلي والذكاء الاصطناعي" data-en="StatSphere: Interactive Statistics & Generative AI Platform">منصة StatSphere لتعليم الإحصاء التفاعلي والذكاء الاصطناعي</h1>
+  <p data-ar="بيئة تعليمية متكاملة تجمع بين المحاكاة البصرية الفورية، مولدات الأسئلة المتدرجة، والشرح الذكي خطوة بخطوة لكسر القلق الإحصائي." data-en="An integrated educational hub combining visual simulations, progressive question generators, and step-by-step AI explanations to overcome statistics anxiety.">بيئة تعليمية متكاملة تجمع بين المحاكاة البصرية الفورية، مولدات الأسئلة المتدرجة، والشرح الذكي خطوة بخطوة لكسر القلق الإحصائي.</p>
+  <div class="author-tag" data-ar="إعداد: د. إسلام وليد الصرايرة — جامعة العقبة للتكنولوجيا" data-en="By: Dr. Islam Waleed Al-Sarayrah — Aqaba University of Technology">إعداد: د. إسلام وليد الصرايرة — جامعة العقبة للتكنولوجيا</div>
+</section>
+
+<div class="container">
+
+  <!-- 1. STATS LAB -->
+  <div id="lab" class="section active">
+    <div class="card">
+      <div class="card-title"><i class="fa-solid fa-sliders" style="color:var(--emerald)"></i> <span data-ar="مختبر تشكيل البيانات التفاعلي (Stats Lab)" data-en="Interactive Data Shaping Lab (Stats Lab)">مختبر تشكيل البيانات التفاعلي (Stats Lab)</span></div>
+      <p class="card-sub" data-ar="أدخل قيماً رقمية أو أضف قيمة متطرفة لملاحظة التغير الفوري في مقاييس النزعة المركزية والتشتت." data-en="Enter numeric values or add an outlier to observe real-time changes in central tendency and dispersion.">أدخل قيماً رقمية أو أضف قيمة متطرفة لملاحظة التغير الفوري في مقاييس النزعة المركزية والتشتت.</p>
+      
+      <div class="input-group">
+        <input type="text" id="dataInput" value="12, 15, 18, 20, 22, 25" placeholder="10, 20, 30...">
+        <button class="btn btn-emerald" onclick="calculateStats()" data-ar="تحديث الحساب والرسم" data-en="Update Visuals">تحديث الحساب والرسم</button>
+        <button class="btn btn-pink" onclick="addOutlier()" data-ar="+ إضافة قيمة متطرفة (95)" data-en="+ Add Outlier (95)">+ إضافة قيمة متطرفة (95)</button>
+        <button class="btn btn-amber" onclick="resetData()" data-ar="إعادة ضبط" data-en="Reset">إعادة ضبط</button>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric-box" style="border-color:var(--emerald)">
+          <div class="metric-val" id="meanVal">18.67</div>
+          <div class="metric-lbl" data-ar="الوسط الحسابي (Mean)" data-en="Mean">الوسط الحسابي (Mean)</div>
+        </div>
+        <div class="metric-box" style="border-color:var(--cyan)">
+          <div class="metric-val" id="medianVal">19.00</div>
+          <div class="metric-lbl" data-ar="الوسيط (Median)" data-en="Median">الوسيط (Median)</div>
+        </div>
+        <div class="metric-box" style="border-color:var(--purple)">
+          <div class="metric-val" id="sdVal">4.68</div>
+          <div class="metric-lbl" data-ar="الانحراف المعياري (SD)" data-en="Std Dev (SD)">الانحراف المعياري (SD)</div>
+        </div>
+        <div class="metric-box" style="border-color:var(--pink)">
+          <div class="metric-val" id="rangeVal">13</div>
+          <div class="metric-lbl" data-ar="المدى (Range)" data-en="Range">المدى (Range)</div>
+        </div>
+      </div>
+
+      <div class="bars-visual" id="barsContainer"></div>
+    </div>
+  </div>
+
+  <!-- 2. BELL CURVE QUEST -->
+  <div id="bell" class="section">
+    <div class="card">
+      <div class="card-title"><i class="fa-solid fa-bell" style="color:var(--amber)"></i> <span data-ar="مغامرة المنحنى الجرسي والقاعدة التجريبية (Bell Curve Quest)" data-en="Bell Curve Quest & Empirical Rule (68-95-99.7)">مغامرة المنحنى الجرسي والقاعدة التجريبية (Bell Curve Quest)</span></div>
+      <p class="card-sub" data-ar="اختر نطاق الانحراف المعياري حول الوسط الحسابي لاستكشاف نسبة البيانات تحت المنحنى الطبيعي." data-en="Select standard deviation intervals around the mean to explore data distribution under the normal curve.">اختر نطاق الانحراف المعياري حول الوسط الحسابي لاستكشاف نسبة البيانات تحت المنحنى الطبيعي.</p>
+
+      <div class="rule-btns">
+        <button class="btn btn-emerald" onclick="showBellRule(1)">±1 SD (68%)</button>
+        <button class="btn btn-amber" onclick="showBellRule(2)">±2 SD (95%)</button>
+        <button class="btn btn-purple" onclick="showBellRule(3)">±3 SD (99.7%)</button>
+      </div>
+
+      <div class="bell-display">
+        <svg viewBox="0 0 600 200" style="width:100%;max-width:620px;height:auto;margin:0 auto;display:block;">
+          <path d="M 20 180 C 120 180, 180 20, 300 20 C 420 20, 480 180, 580 180" fill="none" stroke="#1e1b4b" stroke-width="4"/>
+          <rect id="bellZone" x="210" y="20" width="180" height="160" fill="rgba(16, 185, 129, 0.25)" rx="8"/>
+          <line x1="300" y1="15" x2="300" y2="185" stroke="#ec4899" stroke-width="3" stroke-dasharray="6 4"/>
+        </svg>
+        <h3 id="bellTitle" style="font-size:24px;color:var(--indigo);margin-top:12px;">نطاق ±1 انحراف معياري: يضم 68% من البيانات</h3>
+        <p id="bellDesc" style="color:var(--text);margin-top:6px;">تقع غالبية القيم الطبيعية بالقرب من الوسط الحسابي ضمن مسافة انحراف معياري واحد يميناً ويساراً.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. SMART GENERATORS -->
+  <div id="gen" class="section">
+    <div class="card">
+      <div class="card-title"><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--purple)"></i> <span data-ar="منظومة مولدات الأسئلة الذكية (مع الشرح التدريجي)" data-en="Smart Question Generators (With Step-by-Step Hints)">منظومة مولدات الأسئلة الذكية (مع الشرح التدريجي)</span></div>
+      <p class="card-sub" data-ar="تدرّب على مسائل متجددة تلقائياً؛ وعند الخطأ ستحصل على شرح تدريجي خطوة بخطوة بدلاً من الإجابة الجاهزة." data-en="Practice with unlimited auto-generated problems; receive step-by-step guidance when incorrect instead of just the final answer.">تدرّب على مسائل متجددة تلقائياً؛ وعند الخطأ ستحصل على شرح تدريجي خطوة بخطوة بدلاً من الإجابة الجاهزة.</p>
+
+      <div class="level-tabs">
+        <button class="btn btn-emerald" onclick="generateQuestion('homework')" data-ar="1. مولد الواجبات (Homework)" data-en="1. Homework Generator">1. مولد الواجبات (Homework)</button>
+        <button class="btn btn-amber" onclick="generateQuestion('midterm')" data-ar="2. تدريبات النصفي (Midterm)" data-en="2. Midterm Practice">2. تدريبات النصفي (Midterm)</button>
+        <button class="btn btn-purple" onclick="generateQuestion('pro')" data-ar="3. المستوى المتقدم (Stats Pro)" data-en="3. Stats Pro">3. المستوى المتقدم (Stats Pro)</button>
+      </div>
+
+      <div class="q-box">
+        <div class="q-text" id="questionText">احسب الوسط الحسابي للقيم التالية: 10, 14, 16, 20</div>
+        <div class="input-group">
+          <input type="number" step="any" id="userAnswer" placeholder="أدخل إجابتك هنا / Enter answer...">
+          <button class="btn btn-purple" onclick="checkAnswer()" data-ar="تحقق من الإجابة" data-en="Check Answer">تحقق من الإجابة</button>
+          <button class="btn btn-emerald" onclick="generateQuestion(currentLevel)" data-ar="سؤال جديد" data-en="New Question">سؤال جديد</button>
+        </div>
+        <div id="feedbackBox" class="feedback-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. RESEARCH DASHBOARD (n = 29) -->
+  <div id="research" class="section">
+    <div class="card">
+      <div class="card-title"><i class="fa-solid fa-chart-pie" style="color:var(--pink)"></i> <span data-ar="لوحة مؤشرات البحث الميداني المحدّثة (n = 29)" data-en="Updated Field Study Dashboard (n = 29)">لوحة مؤشرات البحث الميداني المحدّثة (n = 29)</span></div>
+      <p class="card-sub" data-ar="نتائج تقييم طلبة مساق الإحصاء للأدوات الأكثر فائدة في جامعة العقبة للتكنولوجيا." data-en="Student evaluation results of the most useful tools in the Statistics course at Aqaba University of Technology.">نتائج تقييم طلبة مساق الإحصاء للأدوات الأكثر فائدة في جامعة العقبة للتكنولوجيا.</p>
+
+      <div class="stat-row">
+        <div class="stat-name">1. Homework Generator (مولد الواجبات)</div>
+        <div class="stat-track"><div class="stat-fill" style="width:58.6%;background:var(--emerald)"></div></div>
+        <div class="stat-pct" style="color:var(--emerald)">58.6% (17)</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-name">2. Gemini AI World (عالم جيميناي)</div>
+        <div class="stat-track"><div class="stat-fill" style="width:51.7%;background:var(--cyan)"></div></div>
+        <div class="stat-pct" style="color:var(--cyan)">51.7% (15)</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-name">3. Midterm Practice (تدريبات النصفي)</div>
+        <div class="stat-track"><div class="stat-fill" style="width:44.8%;background:var(--amber)"></div></div>
+        <div class="stat-pct" style="color:var(--amber)">44.8% (13)</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-name">4. Stats Lab (مختبر البيانات)</div>
+        <div class="stat-track"><div class="stat-fill" style="width:41.4%;background:var(--purple)"></div></div>
+        <div class="stat-pct" style="color:var(--purple)">41.4% (12)</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-name">5. Bell Curve Quest (منحنى الجرس)</div>
+        <div class="stat-track"><div class="stat-fill" style="width:34.5%;background:var(--pink)"></div></div>
+        <div class="stat-pct" style="color:var(--pink)">34.5% (10)</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-name">6. Stats Pro (المولد المتقدم)</div>
+        <div class="stat-track"><div class="stat-fill" style="width:34.5%;background:#f43f5e"></div></div>
+        <div class="stat-pct" style="color:#f43f5e">34.5% (10)</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span class="en-font">StatSphere Platform © 2026</span> — <span data-ar="تطوير د. إسلام وليد الصرايرة | جامعة العقبة للتكنولوجيا" data-en="Developed by Dr. Islam Waleed Al-Sarayrah | Aqaba University of Technology">تطوير د. إسلام وليد الصرايرة | جامعة العقبة للتكنولوجيا</span>
+</footer>
+
+<script>
+  let isArabic = true;
+  let currentLevel = 'homework';
+  let currentAnswer = 15;
+  let currentHint = "اجمع القيم (10 + 14 + 16 + 20 = 60) ثم اقسم المجموع على عددها (4).";
+
+  function showTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleLang() {
+    isArabic = !isArabic;
+    document.documentElement.lang = isArabic ? 'ar' : 'en';
+    document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+    document.getElementById('langToggle').innerText = isArabic ? 'English' : 'عربي';
+    document.querySelectorAll('[data-ar]').forEach(el => {
+      el.innerText = isArabic ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+    });
+    generateQuestion(currentLevel);
+  }
+
+  // Stats Lab Logic
+  function calculateStats() {
+    const raw = document.getElementById('dataInput').value;
+    const nums = raw.split(',').map(n => parseFloat(n.trim())).filter(n => !isNaN(n));
+    if (nums.length === 0) return;
+
+    const sum = nums.reduce((a, b) => a + b, 0);
+    const mean = sum / nums.length;
+    const sorted = [...nums].sort((a, b) => a - b);
+    const mid = Math.floor(sorted.length / 2);
+    const median = sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    const variance = nums.reduce((acc, val) => acc + Math.pow(val - mean, 2), 0) / nums.length;
+    const sd = Math.sqrt(variance);
+    const range = Math.max(...nums) - Math.min(...nums);
+
+    document.getElementById('meanVal').innerText = mean.toFixed(2);
+    document.getElementById('medianVal').innerText = median.toFixed(2);
+    document.getElementById('sdVal').innerText = sd.toFixed(2);
+    document.getElementById('rangeVal').innerText = range.toFixed(1);
+
+    const maxVal = Math.max(...nums, 1);
+    const container = document.getElementById('barsContainer');
+    container.innerHTML = '';
+    nums.forEach(val => {
+      const h = Math.max((val / maxVal) * 120, 12);
+      container.innerHTML += `
+        <div class="v-bar-wrap">
+          <div class="v-bar" style="height:${h}px"></div>
+          <div class="v-bar-num">${val}</div>
+        </div>`;
+    });
+  }
+
+  function addOutlier() {
+    const inp = document.getElementById('dataInput');
+    inp.value = inp.value + ', 95';
+    calculateStats();
+  }
+
+  function resetData() {
+    document.getElementById('dataInput').value = '12, 15, 18, 20, 22, 25';
+    calculateStats();
+  }
+
+  // Bell Curve Logic
+  function showBellRule(sd) {
+    const zone = document.getElementById('bellZone');
+    const title = document.getElementById('bellTitle');
+    const desc = document.getElementById('bellDesc');
+    if (sd === 1) {
+      zone.setAttribute('x', '210'); zone.setAttribute('width', '180');
+      zone.setAttribute('fill', 'rgba(16, 185, 129, 0.3)');
+      title.innerText = isArabic ? 'نطاق ±1 انحراف معياري: يضم 68% من البيانات' : '±1 SD Interval: Contains 68% of Data';
+      desc.innerText = isArabic ? 'تقع غالبية القيم الطبيعية بالقرب من الوسط الحسابي ضمن مسافة انحراف معياري واحد.' : 'Most normal values fall close to the mean within one standard deviation.';
+    } else if (sd === 2) {
+      zone.setAttribute('x', '130'); zone.setAttribute('width', '340');
+      zone.setAttribute('fill', 'rgba(245, 158, 11, 0.3)');
+      title.innerText = isArabic ? 'نطاق ±2 انحراف معياري: يضم 95% من البيانات' : '±2 SD Interval: Contains 95% of Data';
+      desc.innerText = isArabic ? '95% من المشاهدات تقع ضمن انحرافين معياريين، وما خارج ذلك يُعد قيماً نادرة.' : '95% of observations fall within two standard deviations; values beyond are unusual.';
+    } else {
+      zone.setAttribute('x', '50'); zone.setAttribute('width', '500');
+      zone.setAttribute('fill', 'rgba(139, 92, 246, 0.3)');
+      title.innerText = isArabic ? 'نطاق ±3 انحراف معياري: يضم 99.7% من البيانات' : '±3 SD Interval: Contains 99.7% of Data';
+      desc.innerText = isArabic ? 'تشمل هذه المنطقة تقريباً جميع البيانات في التوزيع الطبيعي.' : 'Nearly all data in a normal distribution falls within three standard deviations.';
+    }
+  }
+
+  // Smart Question Generator Logic
+  function generateQuestion(level) {
+    currentLevel = level;
+    document.getElementById('feedbackBox').style.display = 'none';
+    document.getElementById('userAnswer').value = '';
+
+    if (level === 'homework') {
+      const a = Math.floor(Math.random() * 10) + 4;
+      const b = a + 4;
+      const c = b + 4;
+      const d = c + 4;
+      currentAnswer = (a + b + c + d) / 4;
+      document.getElementById('questionText').innerText = isArabic
+        ? `احسب الوسط الحسابي (Mean) للقيم التالية: ${a}, ${b}, ${c}, ${d}`
+        : `Calculate the Mean for the following values: ${a}, ${b}, ${c}, ${d}`;
+      currentHint = isArabic
+        ? `الخطوة 1: اجمع الأرقام الأربعة (${a} + ${b} + ${c} + ${d} = ${a+b+c+d}). الخطوة 2: اقسم المجموع على 4.`
+        : `Step 1: Sum the four numbers (${a} + ${b} + ${c} + ${d} = ${a+b+c+d}). Step 2: Divide the sum by 4.`;
+    } else if (level === 'midterm') {
+      const mean = 50;
+      const sd = 5;
+      const x = mean + (Math.floor(Math.random() * 3) + 1) * sd;
+      currentAnswer = (x - mean) / sd;
+      document.getElementById('questionText').innerText = isArabic
+        ? `إذا كان الوسط الحسابي μ = 50 والانحراف المعياري σ = 5، أوجد الدرجة المعيارية (Z-score) للقيمة X = ${x}`
+        : `If Mean μ = 50 and SD σ = 5, find the Z-score for X = ${x}`;
+      currentHint = isArabic
+        ? `الخطوة 1: اطرح الوسط من القيمة (${x} - 50 = ${x-50}). الخطوة 2: اقسم الناتج على الانحراف المعياري (5).`
+        : `Step 1: Subtract the mean from X (${x} - 50 = ${x-50}). Step 2: Divide the result by SD (5).`;
+    } else {
+      const n = 25;
+      const sd = 10;
+      currentAnswer = sd / Math.sqrt(n);
+      document.getElementById('questionText').innerText = isArabic
+        ? `عينة حجمها n = 25 مأخوذة من مجتمع انحرافه المعياري σ = 10، احسب الخطأ المعياري للوسط (Standard Error)`
+        : `A sample of size n = 25 is drawn from a population with σ = 10. Find the Standard Error (SE).`;
+      currentHint = isArabic
+        ? `الخطوة 1: أوجد الجذر التربيعي لحجم العينة (√25 = 5). الخطوة 2: اقسم σ (10) على 5.`
+        : `Step 1: Find the square root of sample size (√25 = 5). Step 2: Divide σ (10) by 5.`;
+    }
+  }
+
+  function checkAnswer() {
+    const val = parseFloat(document.getElementById('userAnswer').value);
+    const fb = document.getElementById('feedbackBox');
+    fb.style.display = 'block';
+    if (Math.abs(val - currentAnswer) < 0.05) {
+      fb.className = 'feedback-box feedback-ok';
+      fb.innerHTML = isArabic
+        ? `<strong><i class="fa-solid fa-circle-check"></i> أحسنت! إجابة صحيحة (${currentAnswer}).</strong> يمكنك الانتقال لسؤال جديد.`
+        : `<strong><i class="fa-solid fa-circle-check"></i> Excellent! Correct answer (${currentAnswer}).</strong> Try another question!`;
+    } else {
+      fb.className = 'feedback-box feedback-err';
+      fb.innerHTML = isArabic
+        ? `<strong><i class="fa-solid fa-lightbulb"></i> حاول مرة أخرى — إليك الشرح التدريجي:</strong><br>${currentHint}`
+        : `<strong><i class="fa-solid fa-lightbulb"></i> Try again — Step-by-Step Hint:</strong><br>${currentHint}`;
+    }
+  }
+
+  calculateStats();
+</script>
+</body>
+</html>
