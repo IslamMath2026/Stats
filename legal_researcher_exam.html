@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك أسئلة اختبار باحث قانوني - وزارة الصناعة والتجارة والتموين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2b6cb0;
+            --accent: #3182ce;
+            --bg: #f7fafc;
+            --card-bg: #ffffff;
+            --text: #2d3748;
+            --muted: #718096;
+            --success: #2f855a;
+            --success-bg: #f0fff4;
+            --danger: #c53030;
+            --danger-bg: #fff5f5;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0 0 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .controls {
+            background: var(--card-bg);
+            padding: 1.25rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        select, button {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        select {
+            background-color: white;
+            color: var(--text);
+        }
+
+        button.primary-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+
+        button.primary-btn:hover {
+            background-color: var(--primary);
+        }
+
+        button.outline-btn {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+            font-weight: 600;
+        }
+
+        button.outline-btn:hover {
+            background-color: #ebf8ff;
+        }
+
+        .score-bar {
+            background: #edf2f7;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #ebf8ff;
+            color: var(--secondary);
+            padding: 0.2rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .option {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .option:hover:not(.disabled) {
+            background-color: #f7fafc;
+            border-color: var(--accent);
+        }
+
+        .option.selected {
+            border-color: var(--secondary);
+            background-color: #ebf8ff;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background-color: var(--success-bg);
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .option.wrong {
+            border-color: var(--danger);
+            background-color: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .option.disabled {
+            cursor: default;
+        }
+
+        .explanation {
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            background-color: #f8fafc;
+            border-right: 4px solid var(--secondary);
+            border-radius: 4px;
+            font-size: 0.92rem;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .footer-actions {
+            text-align: center;
+            margin: 2rem 0 3rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        #result-modal {
+            display: none;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--secondary);
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4rem; }
+            .controls { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>اختبار تجريبي: باحث قانوني</h1>
+    <p>وزارة الصناعة والتجارة والتموين | هيئة الخدمة والإدارة العامة (الأردن)</p>
+</header>
+
+<div class="container">
+    <div class="controls">
+        <div class="filter-group">
+            <label for="category-filter"><strong>المحور:</strong></label>
+            <select id="category-filter" onchange="filterQuestions()">
+                <option value="all">جميع المحاور (25 سؤال)</option>
+                <option value="تشريعات الوزارة">تشريعات الصناعة والتجارة والتموين</option>
+                <option value="القانون التجاري والشركات">القانون التجاري والشركات</option>
+                <option value="القانون الإداري والدستوري">القانون الإداري والدستوري</option>
+                <option value="القانون المدني وأصول المحاكمات">القانون المدني وأصول المحاكمات</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <button class="outline-btn" onclick="shuffleQuestions()">خلط الأسئلة</button>
+            <button class="outline-btn" onclick="resetQuiz()">إعادة الاختبار</button>
+        </div>
+    </div>
+
+    <div class="score-bar">
+        <span id="progress-text">تمت الإجابة على: 0 / 25</span>
+        <span id="score-text">النتيجة الحالية: 0</span>
+    </div>
+
+    <div id="result-modal">
+        <h2 id="final-title">نتيجة الاختبار</h2>
+        <p id="final-score" style="font-size: 1.3rem; font-weight: bold;"></p>
+        <p id="final-feedback"></p>
+        <button class="primary-btn" onclick="resetQuiz()">إعادة المحاولة</button>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="footer-actions">
+        <button class="primary-btn" style="padding: 0.75rem 2rem; font-size: 1.1rem;" onclick="finishQuiz()">إنهاء الاختبار وعرض النتيجة النهائية</button>
+    </div>
+</div>
+
+<script>
+    const questionsData = [
+        // تشريعات الوزارة
+        {
+            id: 1,
+            category: "تشريعات الوزارة",
+            question: "وفقاً لقانون الصناعة والتجارة الأردني، أي من المهام التالية تُعد من الاختصاصات الأصيلة لوزارة الصناعة والتجارة والتموين؟",
+            options: [
+                "إصدار رخص المهن داخل حدود أمانة عمان الكبرى",
+                "تنظيم التجارة الداخلية والخارجية ومراقبة الأسواق والمخزون الاستراتيجي",
+                "الفصل في النزاعات العمالية الجماعية",
+                "ترخيص البنوك وشركات الصرافة"
+            ],
+            correct: 1,
+            explanation: "تتولى وزارة الصناعة والتجارة والتموين بموجب قانونها تنظيم التجارة الداخلية والخارجية وتنمية الصناعة وإدارة المخزون الاستراتيجي للسلع الأساسية."
+        },
+        {
+            id: 2,
+            category: "تشريعات الوزارة",
+            question: "بموجب قانون المنافسة الأردني، متى يُشترط الحصول على موافقة مسبقة من وزير الصناعة والتجارة والتموين لإتمام عمليات التركز الاقتصادي؟",
+            options: [
+                "إذا تجاوزت الحصة الإجمالية للمنشآت المعنية 40% من مجمل المعاملات في السوق",
+                "إذا تجاوزت الحصة الإجمالية للمنشآت المعنية 25% من مجمل المعاملات في السوق",
+                "في جميع عمليات الاندماج بغض النظر عن الحصة السوقية",
+                "فقط إذا كانت إحدى الشركات أجنبية"
+            ],
+            correct: 0,
+            explanation: "تنص المادة (9) من قانون المنافسة الأردني على اشتراط موافقة الوزير الخطية المسبقة إذا تجاوزت الحصة الإجمالية للمنشأة أو المنشآت المعنية 40% من مجمل المعاملات في السوق."
+        },
+        {
+            id: 3,
+            category: "تشريعات الوزارة",
+            question: "وفقاً لقانون حماية المستهلك الأردني، أي من الممارسات التالية تُعد مخالفة صريحة لأحكام القانون؟",
+            options: [
+                "إعلان الأسعار بالعملة المحلية بشكل واضح",
+                "الامتناع عن بيع سلعة معروضة أو إخفاؤها بقصد التحكم في سعرها",
+                "تقديم كفالة خطية للمنتجات الكهربائية",
+                "إصدار فاتورة مفصلة باللغة العربية"
+            ],
+            correct: 1,
+            explanation: "يحظر قانون حماية المستهلك وقانون الصناعة والتجارة حجب السلع عن التداول أو الامتناع عن بيعها بقصد الاحتكار أو رفع الأسعار."
+        },
+        {
+            id: 4,
+            category: "تشريعات الوزارة",
+            question: "تُعد دائرة مراقبة الشركات في الأردن دائرة مرتبطة بـ:",
+            options: [
+                "البنك المركزي الأردني",
+                "وزير الصناعة والتجارة والتموين",
+                "وزارة المالية",
+                "هيئة الأوراق المالية"
+            ],
+            correct: 1,
+            explanation: "تتمتع دائرة مراقبة الشركات بالاستقلال المالي والإداري وترتبط بوزير الصناعة والتجارة والتموين بموجب قانون الشركات."
+        },
+        {
+            id: 5,
+            category: "تشريعات الوزارة",
+            question: "وفقاً لقانون العلامات التجارية الأردني، ما هي مدة حماية العلامة التجارية المسجلة من تاريخ تقديم طلب التسجيل؟",
+            options: [
+                "5 سنوات قابلة للتجديد",
+                "10 سنوات قابلة للتجديد لمدد مماثلة",
+                "15 سنة غير قابلة للتجديد",
+                "20 سنة قابلة للتجديد"
+            ],
+            correct: 1,
+            explanation: "تكون مدة ملكية حقوق العلامة التجارية عشر سنوات من تاريخ تسجيلها، ويجوز تجديدها لمدد مماثلة وفقاً لأحكام القانون."
+        },
+        {
+            id: 6,
+            category: "تشريعات الوزارة",
+            question: "بموجب قانون الأسماء التجارية الأردني، يترتب على عدم قيام التاجر بتسجيل اسمه التجاري خلال المدة القانونية:",
+            options: [
+                "إغلاق المحل التجاري فوراً بقرار إداري نهائي",
+                "فرض غرامة مالية عن كل يوم تأخير بعد انقضاء المهلة المحددة",
+                "مصادرة البضائع الموجودة في المحل",
+                "منعه من السفر"
+            ],
+            correct: 1,
+            explanation: "يلزم قانون الأسماء التجارية كل تاجر بتسجيل اسمه التجاري في السجل، وتُفرض غرامة يومية عن التأخير في التسجيل أو التعديل."
+        },
+        {
+            id: 7,
+            category: "تشريعات الوزارة",
+            question: "في قانون براءات الاختراع الأردني، ما هي مدة حماية براءة الاختراع؟",
+            options: [
+                "10 سنوات من تاريخ المنح",
+                "15 سنة من تاريخ النشر",
+                "20 سنة من تاريخ إيداع طلب تسجيلها",
+                "25 سنة من تاريخ الاستغلال الفعلي"
+            ],
+            correct: 2,
+            explanation: "تكون مدة حماية براءة الاختراع عشرين سنة تبدأ من تاريخ إيداع طلب تسجيلها وفقاً لقانون براءات الاختراع الأردني."
+        },
+
+        // القانون التجاري والشركات
+        {
+            id: 8,
+            category: "القانون التجاري والشركات",
+            question: "في شركة التضامن وفقاً لقانون الشركات الأردني، تكون مسؤولية الشركاء عن ديون الشركة والتزاماتها:",
+            options: [
+                "محدودة بمقدار حصة كل شريك في رأس المال",
+                "شخصية وتضامنية في جميع أموالهم الخاصة",
+                "تقتصر على الشريك المدير فقط",
+                "محدودة بضعف قيمة الحصة"
+            ],
+            correct: 1,
+            explanation: "يُعد الشريك في شركة التضامن مسؤولاً بالتضامن والتكافل مع سائر الشركاء عن جميع الديون والالتزامات التي تترتب على الشركة، ويكون ضامناً بأمواله الشخصية."
+        },
+        {
+            id: 9,
+            category: "القانون التجاري والشركات",
+            question: "تتكون شركة التوصية البسيطة من فئتين من الشركاء هما:",
+            options: [
+                "شركاء مؤسسون وشركاء مساهمون",
+                "شركاء متضامنون وشركاء موصون",
+                "شركاء مديرون وشركاء مراقبون",
+                "شركاء محليون وشركاء أجانب"
+            ],
+            correct: 1,
+            explanation: "تتألف شركة التوصية البسيطة من شركاء متضامنين يديرون الشركة ويسألون بالتضامن عن ديونها، وشركاء موصين يسألون بمقدار حصصهم فقط ولا يحق لهم الإدارة."
+        },
+        {
+            id: 10,
+            category: "القانون التجاري والشركات",
+            question: "أي من الشركات التالية لا يجوز أن يقل عدد المساهمين المؤسسين فيها عن شخصين (باستثناء حالات التملك الواحد المنصوص عليها قانوناً) وتقتصر مسؤولية الشريك فيها على حصته؟",
+            options: [
+                "الشركة ذات المسؤولية المحدودة",
+                "شركة التضامن",
+                "شركة المحاصة",
+                "المؤسسة الفردية"
+            ],
+            correct: 0,
+            explanation: "الشركة ذات المسؤولية المحدودة تتألف من شخصين فأكثر (ويجوز تسجيلها من شخص واحد بموافقة المراقب)، وتُعتبر الذمة المالية للشركة مستقلة وتقتصر مسؤولية الشريك على حصته."
+        },
+        {
+            id: 11,
+            category: "القانون التجاري والشركات",
+            question: "تتميز شركة المحاصة عن باقي الشركات التجارية بأنها:",
+            options: [
+                "تتمتع بشخصية اعتبارية مستقلة",
+                "تُشهر في سجل الشركات وتُعلن في الجريدة الرسمية",
+                "شركة مستترة لا تتمتع بشخصية اعتبارية ولا تخضع لإجراءات التسجيل والترخيص",
+                "تطرح أسهمها للاكتتاب العام"
+            ],
+            correct: 2,
+            explanation: "شركة المحاصة هي شركة تجارية تنعقد بين شخصين أو أكثر، وتمارس أعمالها من قبل شريك ظاهر يتعامل مع الغير، ولا تتمتع بشخصية اعتبارية ولا تخضع للتسجيل."
+        },
+        {
+            id: 12,
+            category: "القانون التجاري والشركات",
+            question: "وفقاً لقانون التجارة الأردني، أي من الأعمال التالية يُعد عملاً تجارياً بحكم ماهيته الذاتية؟",
+            options: [
+                "شراء العقارات بقصد السكن الشخصي",
+                "شراء المنقولات لأجل بيعها بربح سواء بيعت على حالتها أم بعد شغلها",
+                "العمل الزراعي وبيع المحاصيل من قبل المزارع",
+                "ممارسة مهنة المحاماة أو الطب"
+            ],
+            correct: 1,
+            explanation: "تنص المادة (6) من قانون التجارة الأردني على أن شراء البضائع وغيرها من المنقولات المادية وغير المادية لأجل بيعها بربح يُعد عملاً تجارياً برياً بحكم ماهيته الذاتية."
+        },
+        {
+            id: 13,
+            category: "القانون التجاري والشركات",
+            question: "ما هي المدة القانونية التي يلزم فيها التاجر بالاحتفاظ بالدفاتر التجارية الإلزامية بعد اختتامها؟",
+            options: [
+                "3 سنوات",
+                "5 سنوات",
+                "10 سنوات",
+                "15 سنة"
+            ],
+            correct: 2,
+            explanation: "يلزم قانون التجارة الأردني التاجر بالاحتفاظ بالدفاتر التجارية والمراسلات لمدة عشر سنوات من تاريخ اختتامها."
+        },
+        {
+            id: 14,
+            category: "القانون التجاري والشركات",
+            question: "في الأوراق التجارية، يُعد الشيك أداة:",
+            options: [
+                "ائتمان وضمان فقط",
+                "وفاء واجب الدفع لدى الاطلاع",
+                "تأجيل للدين لمدة 6 أشهر",
+                "رهن تجاري"
+            ],
+            correct: 1,
+            explanation: "الشيك في القانون التجاري الأردني هو أداة وفاء مستحق الأداء لدى الاطلاع، وأي بيان مخالف لذلك يُعتبر كأن لم يكن."
+        },
+
+        // القانون الإداري والدستوري
+        {
+            id: 15,
+            category: "القانون الإداري والدستوري",
+            question: "وفقاً لقانون القضاء الإداري الأردني، ما هي مدة الطعن بالإلغاء في القرار الإداري النهائي أمام المحكمة الإدارية؟",
+            options: [
+                "30 يوماً من تاريخ تبليغ القرار أو نشره",
+                "60 يوماً من اليوم التالي لتاريخ تبليغ القرار أو نشره أو العلم اليقيني به",
+                "90 يوماً من تاريخ صدور القرار",
+                "سنة كاملة من تاريخ القرار"
+            ],
+            correct: 1,
+            explanation: "حدد قانون القضاء الإداري الأردني مدة الطعن أمام المحكمة الإدارية بستين يوماً تبدأ من اليوم التالي لتاريخ تبليغ القرار الإداري لصاحب الشأن أو نشره."
+        },
+        {
+            id: 16,
+            category: "القانون الإداري والدستوري",
+            question: "أي من العيوب التالية لا يُعد من أوجه الطعن بالإلغاء في القرارات الإدارية؟",
+            options: [
+                "عيب عدم الاختصاص",
+                "عيب الشكل والإجراءات",
+                "عيب إساءة استعمال السلطة (الانحراف بالسلطة)",
+                "عيب عدم ملاءمة القرار من حيث الجدوى السياسية"
+            ],
+            correct: 3,
+            explanation: "رقابة القضاء الإداري هي رقابة مشروعية وليست رقابة ملاءمة (إلا في حدود ضيقة كالغلو)، وتنحصر أوجه الطعن في عدم الاختصاص، الشكل، مخالفة القانون، انعدام السبب، وإساءة استعمال السلطة."
+        },
+        {
+            id: 17,
+            category: "القانون الإداري والدستوري",
+            question: "وفقاً للدستور الأردني، التدرج التشريعي الصحيح من الأعلى إلى الأدنى هو:",
+            options: [
+                "الدستور ← الأنظمة ← القوانين ← التعليمات",
+                "الدستور ← القوانين ← الأنظمة ← التعليمات",
+                "القوانين ← الدستور ← التعليمات ← الأنظمة",
+                "الدستور ← التعليمات ← القوانين ← الأنظمة"
+            ],
+            correct: 1,
+            explanation: "يأتي الدستور في قمة الهرم التشريعي، يليه القانون الصادر عن السلطة التشريعية، ثم النظام الصادر عن السلطة التنفيذية، وأخيراً التعليمات."
+        },
+        {
+            id: 18,
+            category: "القانون الإداري والدستوري",
+            question: "الجهة المختصة بإصدار الأنظمة التنفيذية اللازمة لتنفيذ القوانين في المملكة الأردنية الهاشمية هي:",
+            options: [
+                "مجلس النواب",
+                "مجلس الأعيان",
+                "مجلس الوزراء بموافقة الملك",
+                "المحكمة الدستورية"
+            ],
+            correct: 2,
+            explanation: "تنص المادة (31) من الدستور الأردني على أن الملك يصدق على القوانين ويصدرها ويأمر بوضع الأنظمة اللازمة لتنفيذها بشرط أن لا تتضمن ما يخالف أحكامها."
+        },
+        {
+            id: 19,
+            category: "القانون الإداري والدستوري",
+            question: "بموجب نظام إدارة الموارد البشرية في القطاع العام، أي من العقوبات التأديبية التالية تُعد الأشد بحق الموظف العام؟",
+            options: [
+                "الإنذار",
+                "الحسم من الراتب الأساسي",
+                "الاستغناء عن الخدمة",
+                "العزل"
+            ],
+            correct: 3,
+            explanation: "العزل هو أشد العقوبات التأديبية في الوظيفة العامة، ويترتب عليه حرمان الموظف من العودة للعمل في القطاع العام."
+        },
+        {
+            id: 20,
+            category: "القانون الإداري والدستوري",
+            question: "الجهة المختصة بتفسير نصوص الدستور الأردني والرقابة على دستورية القوانين والأنظمة النافذة هي:",
+            options: [
+                "محكمة التمييز",
+                "المحكمة الإدارية العليا",
+                "المحكمة الدستورية",
+                "ديوان التشريع والرأي"
+            ],
+            correct: 2,
+            explanation: "تختص المحكمة الدستورية بالرقابة على دستورية القوانين والأنظمة النافذة وتفسير نصوص الدستور بموجب الدستور وقانون المحكمة الدستورية."
+        },
+
+        // القانون المدني وأصول المحاكمات
+        {
+            id: 21,
+            category: "القانون المدني وأصول المحاكمات",
+            question: "وفقاً للقانون المدني الأردني، متى ينعقد العقد بين الغائبين (التعاقد بالمراسلة أو الوسائل الإلكترونية)؟",
+            options: [
+                "في المكان والزمان اللذين يصدر فيهما الإيجاب",
+                "في المكان والزمان اللذين يصدر فيهما القبول ما لم يوجد اتفاق أو نص يقضي بغير ذلك",
+                "عند تسليم المبيع فعلياً",
+                "بعد مرور 24 ساعة من إرسال القبول"
+            ],
+            correct: 1,
+            explanation: "تنص المادة (101) من القانون المدني الأردني على أنه إذا كان المتعاقدان لا يضمهما وقت العقد مجلس واحد يُعتبر التعاقد قد تم في المكان وفي الزمان اللذين صدر فيهما القبول ما لم يوجد اتفاق أو نص يقضي بغير ذلك."
+        },
+        {
+            id: 22,
+            category: "القانون المدني وأصول المحاكمات",
+            question: "ما هي مدة التقادم العام لعدم سماع الدعوى بالحقوق الشخصية في القانون المدني الأردني ما لم يوجد نص خاص؟",
+            options: [
+                "5 سنوات",
+                "10 سنوات",
+                "15 سنة",
+                "20 سنة"
+            ],
+            correct: 2,
+            explanation: "تنص المادة (449) من القانون المدني الأردني على أن لا يُسمع الدعوى بالحق بانقضاء خمس عشرة سنة بدون عذر شرعي، مع مراعاة المدد الخاصة."
+        },
+        {
+            id: 23,
+            category: "القانون المدني وأصول المحاكمات",
+            question: "أركان المسؤولية التقصيرية (الفعل الضار) في القانون المدني الأردني هي:",
+            options: [
+                "العقد، الإخلال، والضرر",
+                "الفعل الضار (الإضرار)، والضرر، وعلاقة السببية بينهما",
+                "الخطأ الجسيم، النية الجرمية، والتعويض",
+                "الإيجاب، القبول، والمحل"
+            ],
+            correct: 1,
+            explanation: "يقوم القانون المدني الأردني في المسؤولية التقصيرية على نظرية الضرر (الفعل الضار)، وأركانها: الإضرار، والضرر، وعلاقة السببية."
+        },
+        {
+            id: 24,
+            category: "القانون المدني وأصول المحاكمات",
+            question: "وفقاً لقانون أصول المحاكمات المدنية الأردني، ما هي مدة الطعن بالاستئناف في الأحكام الصادرة عن محاكم البداية؟",
+            options: [
+                "10 أيام",
+                "15 يوماً",
+                "30 يوماً",
+                "60 يوماً"
+            ],
+            correct: 2,
+            explanation: "ميعاد الطعن بالاستئناف في الأحكام المنهية للخصومة الصادرة عن محاكم البداية هو ثلاثون يوماً من اليوم التالي لتاريخ صدورها إذا كانت وجاهية، أو من اليوم التالي لتبليغها."
+        },
+        {
+            id: 25,
+            category: "القانون المدني وأصول المحاكمات",
+            question: "في عقود الإذعان، إذا تضمن العقد شروطاً تعسفية، يحق للمحكمة وفقاً للقانون المدني الأردني:",
+            options: [
+                "إبطال العقد بالكامل تلقائياً",
+                "تعديل هذه الشروط أو إعفاء الطرف المذعن منها وفقاً لما تقضي به العدالة",
+                "إلزام الطرف المذعن بتنفيذها كما هي دون تعديل",
+                "إحالة النزاع للتحكيم الإجباري"
+            ],
+            correct: 1,
+            explanation: "تنص المادة (204) من القانون المدني الأردني على أنه إذا تم العقد بطريق الإذعان وكان قد تضمن شروطاً تعسفية جاز للمحكمة أن تعدل هذه الشروط أو تعفي الطرف المذعن منها وفقاً لما تقضي به العدالة."
+        }
+    ];
+
+    let currentQuestions = [...questionsData];
+    let userAnswers = {};
+
+    function renderQuiz() {
+        const container = document.getElementById("quiz-container");
+        container.innerHTML = "";
+
+        currentQuestions.forEach((q, index) => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+
+            const answered = userAnswers[q.id] !== undefined;
+            const selectedOption = userAnswers[q.id];
+
+            let optionsHtml = "";
+            q.options.forEach((opt, optIdx) => {
+                let cls = "option";
+                if (answered) {
+                    cls += " disabled";
+                    if (optIdx === q.correct) {
+                        cls += " correct";
+                    } else if (optIdx === selectedOption) {
+                        cls += " wrong";
+                    }
+                }
+
+                optionsHtml += `
+                    <div class="${cls}" onclick="selectOption(${q.id}, ${optIdx})">
+                        <span><strong>${["أ", "ب", "ج", "د"][optIdx]}.</strong></span>
+                        <span>${opt}</span>
+                    </div>
+                `;
+            });
+
+            card.innerHTML = `
+                <span class="category-badge">${q.category}</span>
+                <div class="question-text">${index + 1}. ${q.question}</div>
+                <div class="options">${optionsHtml}</div>
+                <div class="explanation ${answered ? 'show' : ''}">
+                    <strong>التوضيح القانوني:</strong> ${q.explanation}
+                </div>
+            `;
+
+            container.appendChild(card);
+        });
+
+        updateStats();
+    }
+
+    function selectOption(questionId, optionIndex) {
+        if (userAnswers[questionId] !== undefined) return;
+        userAnswers[questionId] = optionIndex;
+        renderQuiz();
+    }
+
+    function updateStats() {
+        const total = currentQuestions.length;
+        let answeredCount = 0;
+        let correctCount = 0;
+
+        currentQuestions.forEach(q => {
+            if (userAnswers[q.id] !== undefined) {
+                answeredCount++;
+                if (userAnswers[q.id] === q.correct) {
+                    correctCount++;
+                }
+            }
+        });
+
+        document.getElementById("progress-text").textContent = `تمت الإجابة على: ${answeredCount} / ${total}`;
+        document.getElementById("score-text").textContent = `الإجابات الصحيحة: ${correctCount}`;
+    }
+
+    function filterQuestions() {
+        const cat = document.getElementById("category-filter").value;
+        if (cat === "all") {
+            currentQuestions = [...questionsData];
+        } else {
+            currentQuestions = questionsData.filter(q => q.category === cat);
+        }
+        document.getElementById("result-modal").style.display = "none";
+        renderQuiz();
+    }
+
+    function shuffleQuestions() {
+        for (let i = currentQuestions.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [currentQuestions[i], currentQuestions[j]] = [currentQuestions[j], currentQuestions[i]];
+        }
+        renderQuiz();
+    }
+
+    function resetQuiz() {
+        userAnswers = {};
+        document.getElementById("result-modal").style.display = "none";
+        renderQuiz();
+    }
+
+    function finishQuiz() {
+        const total = currentQuestions.length;
+        let correctCount = 0;
+
+        currentQuestions.forEach(q => {
+            if (userAnswers[q.id] === undefined) {
+                userAnswers[q.id] = -1; // mark unanswered
+            }
+            if (userAnswers[q.id] === q.correct) {
+                correctCount++;
+            }
+        });
+
+        renderQuiz();
+
+        const percentage = Math.round((correctCount / total) * 100);
+        const modal = document.getElementById("result-modal");
+        document.getElementById("final-score").textContent = `نتيجتك: ${correctCount} من ${total} (${percentage}%)`;
+        
+        let feedback = "";
+        if (percentage >= 85) feedback = "ممتاز! مستوى قانوني متميز وجاهزية عالية للاختبار.";
+        else if (percentage >= 70) feedback = "جيد جداً! راجع التوضيحات للأسئلة التي أخطأت بها لتعزيز إجاباتك.";
+        else feedback = "تحتاج إلى مراجعة إضافية لتشريعات وزارة الصناعة والتجارة والقانون التجاري.";
+
+        document.getElementById("final-feedback").textContent = feedback;
+        modal.style.display = "block";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderQuiz();
+</script>
+
+</body>
+</html>
