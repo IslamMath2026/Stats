@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Probability Practice Generator — Sample Space & Events</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+      --solution-bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      margin-bottom: 20px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    select {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      color: var(--text);
+      background-color: #fff;
+      cursor: pointer;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .topic-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .problem-text {
+      font-size: 1.08rem;
+      color: #0f172a;
+      margin-bottom: 22px;
+      padding-left: 14px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .input-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-block label {
+      text-transform: none;
+      font-size: 0.95rem;
+      color: #1e293b;
+    }
+
+    .helper-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: 'Consolas', 'Courier New', monospace;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .feedback {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .feedback.correct {
+      display: block;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .feedback.incorrect {
+      display: block;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .solution-box {
+      margin-top: 18px;
+      padding: 18px;
+      background: var(--solution-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: none;
+    }
+
+    .solution-box.visible {
+      display: block;
+    }
+
+    .solution-box h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .solution-line {
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    .code-pill {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Probability Practice Generator</h1>
+      <p>Sample Space (<strong>S</strong>), Events, and Classical Probability Practice</p>
+    </header>
+
+    <div class="controls">
+      <div class="control-group">
+        <label for="topicSelect">Select Problem Type</label>
+        <select id="topicSelect">
+          <option value="all">All Topics (Mixed Practice)</option>
+          <option value="coins">Type 1: Tossing Fair Coins (e.g., 2 or 3 Coins)</option>
+          <option value="die">Type 2: Rolling a Fair Die</option>
+          <option value="marbles">Type 3: Drawing Colored Marbles / Cards</option>
+          <option value="compound">Type 4: Compound Experiments (Coin + Die / Spinner)</option>
+          <option value="classical">Type 5: Classical Probability P(E) Calculation</option>
+        </select>
+      </div>
+
+      <div class="stats-bar">
+        <span class="badge" id="scoreBadge">Score: 0 / 0</span>
+        <button class="btn btn-primary" id="newBtn">New Question ↻</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="topic-tag" id="topicTag">Topic</div>
+      <div class="problem-text" id="problemText">Loading question...</div>
+
+      <div class="input-section" id="inputSection"></div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="checkBtn">Check Answer</button>
+        <button class="btn btn-secondary" id="showSolBtn">Show Step-by-Step Solution</button>
+        <button class="btn btn-outline" id="nextBtn">Next Question →</button>
+      </div>
+
+      <div class="feedback" id="feedbackBox"></div>
+
+      <div class="solution-box" id="solutionBox">
+        <h3>Complete Solution &amp; Breakdown</h3>
+        <div id="solutionContent"></div>
+      </div>
+    </div>
+
+    <footer>
+      Tip: Order of elements inside sets like {HH, HT, TH} does not matter when checking your answer.
+    </footer>
+  </div>
+
+  <script>
+    let currentQuestion = null;
+    let score = 0;
+    let totalAttempted = 0;
+    let answeredCurrent = false;
+
+    const topicSelect = document.getElementById('topicSelect');
+    const topicTag = document.getElementById('topicTag');
+    const problemText = document.getElementById('problemText');
+    const inputSection = document.getElementById('inputSection');
+    const feedbackBox = document.getElementById('feedbackBox');
+    const solutionBox = document.getElementById('solutionBox');
+    const solutionContent = document.getElementById('solutionContent');
+    const scoreBadge = document.getElementById('scoreBadge');
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function gcd(a, b) {
+      return b === 0 ? a : gcd(b, a % b);
+    }
+
+    function formatFraction(num, den) {
+      if (num === 0) return "0";
+      const g = gcd(num, den);
+      const n = num / g;
+      const d = den / g;
+      return d === 1 ? `${n}` : `${n}/${d}`;
+    }
+
+    // Normalize set strings so {HT, TH} == {TH, HT} and {(H,1), (T,1)} == {(T,1),(H,1)}
+    function parseSetItems(raw) {
+      let cleaned = raw.trim();
+      if (cleaned.startsWith('{') && cleaned.endsWith('}')) {
+        cleaned = cleaned.slice(1, -1).trim();
+      }
+      if (!cleaned) return [];
+
+      // Split top-level commas (ignore commas inside parentheses)
+      const items = [];
+      let current = '';
+      let depth = 0;
+      for (let i = 0; i < cleaned.length; i++) {
+        const ch = cleaned[i];
+        if (ch === '(') depth++;
+        if (ch === ')') depth--;
+        if (ch === ',' && depth === 0) {
+          items.push(current.replace(/\s+/g, '').toUpperCase());
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      if (current.trim()) {
+        items.push(current.replace(/\s+/g, '').toUpperCase());
+      }
+      return Array.from(new Set(items)).sort();
+    }
+
+    function setsEqual(userStr, expectedArray) {
+      const userSet = parseSetItems(userStr);
+      const expSet = Array.from(new Set(expectedArray.map(x => x.replace(/\s+/g, '').toUpperCase()))).sort();
+      if (userSet.length !== expSet.length) return false;
+      for (let i = 0; i < expSet.length; i++) {
+        if (userSet[i] !== expSet[i]) return false;
+      }
+      return true;
+    }
+
+    function fractionsEqual(userStr, num, den) {
+      const clean = userStr.trim();
+      if (!clean) return false;
+      const targetVal = num / den;
+      if (clean.includes('/')) {
+        const parts = clean.split('/');
+        if (parts.length !== 2) return false;
+        const uNum = parseFloat(parts[0]);
+        const uDen = parseFloat(parts[1]);
+        if (isNaN(uNum) || isNaN(uDen) || uDen === 0) return false;
+        return Math.abs((uNum / uDen) - targetVal) < 1e-6;
+      } else {
+        const val = parseFloat(clean);
+        if (isNaN(val)) return false;
+        return Math.abs(val - targetVal) < 1e-4;
+      }
+    }
+
+    // Generators matching the worksheet style
+    function generateCoinsProblem() {
+      const numCoins = pickRandom([2, 3]);
+      let S = [];
+      if (numCoins === 2) {
+        S = ['HH', 'HT', 'TH', 'TT'];
+      } else {
+        S = ['HHH', 'HHT', 'HTH', 'HTT', 'THH', 'THT', 'TTH', 'TTT'];
+      }
+
+      const conditions2 = [
+        { desc: 'getting at least one Head (H)', fn: x => x.includes('H') },
+        { desc: 'getting at least one Tail (T)', fn: x => x.includes('T') },
+        { desc: 'getting exactly one Head (H)', fn: x => (x.match(/H/g) || []).length === 1 },
+        { desc: 'getting the same face on both coins', fn: x => x[0] === x[1] },
+        { desc: 'getting two Tails (TT)', fn: x => x === 'TT' }
+      ];
+
+      const conditions3 = [
+        { desc: 'getting at least two Heads (H)', fn: x => (x.match(/H/g) || []).length >= 2 },
+        { desc: 'getting exactly two Tails (T)', fn: x => (x.match(/T/g) || []).length === 2 },
+        { desc: 'getting all three coins showing the same face', fn: x => x === 'HHH' || x === 'TTT' },
+        { desc: 'getting no Heads', fn: x => !x.includes('H') },
+        { desc: 'getting a Head on the first toss', fn: x => x[0] === 'H' }
+      ];
+
+      const cond = numCoins === 2 ? pickRandom(conditions2) : pickRandom(conditions3);
+      const eventB = S.filter(cond.fn);
+      const coinWord = numCoins === 2 ? 'Two fair coins are tossed' : 'Three fair coins are tossed';
+
+      return {
+        tag: 'Tossing Fair Coins — Identifying S and Event B',
+        text: `${coinWord} simultaneously. Write down the complete sample space <strong>S</strong> and define the event <strong>B</strong> of ${cond.desc}.`,
+        fields: [
+          { id: 's', label: 'Sample Space S:', placeholder: numCoins === 2 ? 'e.g., {HH, HT, TH, TT}' : 'e.g., {HHH, HHT, ...}', type: 'set', answer: S },
+          { id: 'b', label: 'Event B:', placeholder: 'e.g., {HH, HT, TH}', type: 'set', answer: eventB }
+        ],
+        solutionLines: [
+          `<strong>Sample Space:</strong> <span class="code-pill">S = {${S.join(', ')}}</span> (${S.length} total possible outcomes).`,
+          `<strong>Event (B):</strong> Outcomes where ${cond.desc}: <span class="code-pill">B = {${eventB.join(', ')}}</span> (${eventB.length} outcome${eventB.length === 1 ? '' : 's'} in the event).`
+        ]
+      };
+    }
+
+    function generateDieProblem() {
+      const sides = pickRandom([6, 6, 8]);
+      const S = Array.from({ length: sides }, (_, i) => String(i + 1));
+      const cutoff = randInt(2, sides - 2);
+
+      const conditions = [
+        { desc: 'rolling an even number', fn: n => Number(n) % 2 === 0 },
+        { desc: 'rolling an odd number', fn: n => Number(n) % 2 === 1 },
+        { desc: `rolling a number greater than ${cutoff}`, fn: n => Number(n) > cutoff },
+        { desc: `rolling a number less than or equal to ${cutoff}`, fn: n => Number(n) <= cutoff },
+        { desc: 'rolling a prime number', fn: n => [2, 3, 5, 7].includes(Number(n)) },
+        { desc: 'rolling a multiple of 3', fn: n => Number(n) % 3 === 0 }
+      ];
+
+      const cond = pickRandom(conditions);
+      const eventE = S.filter(cond.fn);
+
+      return {
+        tag: 'Rolling a Fair Die — Identifying S and Event E',
+        text: `A fair ${sides}-sided die (numbered 1 to ${sides}) is rolled once. Define the sample space <strong>S</strong> and the event <strong>E</strong> of ${cond.desc}.`,
+        fields: [
+          { id: 's', label: 'Sample Space S:', placeholder: `e.g., {1, 2, ..., ${sides}}`, type: 'set', answer: S },
+          { id: 'e', label: 'Event E:', placeholder: 'e.g., {2, 4, 6}', type: 'set', answer: eventE }
+        ],
+        solutionLines: [
+          `<strong>Sample Space:</strong> <span class="code-pill">S = {${S.join(', ')}}</span> (${S.length} total possible outcomes).`,
+          `<strong>Event (E):</strong> ${cond.desc.charAt(0).toUpperCase() + cond.desc.slice(1)}, so <span class="code-pill">E = {${eventE.join(', ')}}</span> (${eventE.length} outcome${eventE.length === 1 ? '' : 's'}).`
+        ]
+      };
+    }
+
+    function generateMarblesProblem() {
+      const scenarios = [
+        {
+          descText: 'A jar contains 1 Red (<strong>R</strong>), 1 Green (<strong>G</strong>), 1 Blue (<strong>B</strong>), 1 Yellow (<strong>Y</strong>), and 1 White (<strong>W</strong>) marble. One marble is drawn at random.',
+          S: ['R', 'G', 'B', 'Y', 'W'],
+          events: [
+            { name: 'drawing a primary color (Red, Blue, or Yellow)', set: ['R', 'B', 'Y'] },
+            { name: 'drawing a marble that is NOT Red', set: ['G', 'B', 'Y', 'W'] },
+            { name: 'drawing either Green or White', set: ['G', 'W'] }
+          ]
+        },
+        {
+          descText: 'A bag holds 4 lettered tiles: <strong>A</strong>, <strong>E</strong>, <strong>B</strong>, and <strong>C</strong>. One tile is selected at random.',
+          S: ['A', 'E', 'B', 'C'],
+          events: [
+            { name: 'selecting a vowel (A or E)', set: ['A', 'E'] },
+            { name: 'selecting a consonant', set: ['B', 'C'] }
+          ]
+        },
+        {
+          descText: 'A spinner has 5 equal sections labeled <strong>Red (R)</strong>, <strong>Orange (O)</strong>, <strong>Yellow (Y)</strong>, <strong>Green (G)</strong>, and <strong>Purple (P)</strong>. The spinner is spun once.',
+          S: ['R', 'O', 'Y', 'G', 'P'],
+          events: [
+            { name: 'landing on a warm color (Red, Orange, or Yellow)', set: ['R', 'O', 'Y'] },
+            { name: 'landing on a cool color (Green or Purple)', set: ['G', 'P'] }
+          ]
+        }
+      ];
+
+      const sc = pickRandom(scenarios);
+      const ev = pickRandom(sc.events);
+
+      return {
+        tag: 'Drawing Items / Spinner — Identifying S and Event C',
+        text: `${sc.descText} Write the sample space <strong>S</strong> and the event <strong>C</strong> of ${ev.name}.`,
+        fields: [
+          { id: 's', label: 'Sample Space S:', placeholder: `e.g., {${sc.S.join(', ')}}`, type: 'set', answer: sc.S },
+          { id: 'c', label: 'Event C:', placeholder: `e.g., {${ev.set.join(', ')}}`, type: 'set', answer: ev.set }
+        ],
+        solutionLines: [
+          `<strong>Sample Space:</strong> <span class="code-pill">S = {${sc.S.join(', ')}}</span> (${sc.S.length} total possible outcomes).`,
+          `<strong>Event (C):</strong> ${ev.name.charAt(0).toUpperCase() + ev.name.slice(1)}, so <span class="code-pill">C = {${ev.set.join(', ')}}</span> (${ev.set.length} outcome${ev.set.length === 1 ? '' : 's'}).`
+        ]
+      };
+    }
+
+    function generateCompoundProblem() {
+      const dieSides = pickRandom([3, 4]);
+      const S = [];
+      for (const c of ['H', 'T']) {
+        for (let d = 1; d <= dieSides; d++) {
+          S.push(`(${c},${d})`);
+        }
+      }
+
+      const conditions = [
+        { desc: 'getting a Tail (T) and an odd number', fn: (c, d) => c === 'T' && d % 2 === 1 },
+        { desc: 'getting a Head (H) and an even number', fn: (c, d) => c === 'H' && d % 2 === 0 },
+        { desc: `getting a Head (H) and a number greater than 1`, fn: (c, d) => c === 'H' && d > 1 },
+        { desc: `getting a Tail (T) and the number ${dieSides}`, fn: (c, d) => c === 'T' && d === dieSides },
+        { desc: 'getting any coin result with the number 1', fn: (c, d) => d === 1 }
+      ];
+
+      const cond = pickRandom(conditions);
+      const eventD = [];
+      for (const c of ['H', 'T']) {
+        for (let d = 1; d <= dieSides; d++) {
+          if (cond.fn(c, d)) eventD.push(`(${c},${d})`);
+        }
+      }
+
+      return {
+        tag: 'Compound Sample Space — Tossing a Coin & Rolling a Die',
+        text: `A fair coin is tossed and a fair ${dieSides}-sided die (numbered 1 to ${dieSides}) is rolled together. List the complete sample space <strong>S</strong> and the event <strong>D</strong> of ${cond.desc}.`,
+        fields: [
+          { id: 's', label: 'Sample Space S:', placeholder: 'e.g., {(H,1), (H,2), ..., (T,4)}', type: 'set', answer: S },
+          { id: 'd', label: 'Event D:', placeholder: 'e.g., {(T,1), (T,3)}', type: 'set', answer: eventD }
+        ],
+        solutionLines: [
+          `<strong>Sample Space:</strong> <span class="code-pill">S = {${S.join(', ')}}</span> (${S.length} total possible outcomes).`,
+          `<strong>Event (D):</strong> Outcomes matching "${cond.desc}": <span class="code-pill">D = {${eventD.join(', ')}}</span> (${eventD.length} outcome${eventD.length === 1 ? '' : 's'}).`
+        ]
+      };
+    }
+
+    function generateClassicalProbProblem() {
+      const templates = [
+        () => {
+          const red = randInt(2, 5);
+          const blue = randInt(2, 5);
+          const green = randInt(1, 4);
+          const total = red + blue + green;
+          const targetColor = pickRandom([
+            { name: 'Red', count: red },
+            { name: 'Blue', count: blue },
+            { name: 'Green', count: green },
+            { name: 'NOT Red', count: blue + green }
+          ]);
+          return {
+            tag: 'Basics of Classical Probability — P(E) = n(E) / n(S)',
+            text: `A jar contains ${red} Red, ${blue} Blue, and ${green} Green marbles. One marble is drawn at random. Find the classical probability <strong>P(E)</strong> of drawing a <strong>${targetColor.name}</strong> marble.`,
+            num: targetColor.count,
+            den: total,
+            explanation: `Total marbles in sample space: <span class="code-pill">n(S) = ${red} + ${blue} + ${green} = ${total}</span>.<br>Favorable outcomes for ${targetColor.name}: <span class="code-pill">n(E) = ${targetColor.count}</span>.<br>Probability: <span class="code-pill">P(E) = ${targetColor.count}/${total} = ${formatFraction(targetColor.count, total)}</span>.`
+          };
+        },
+        () => {
+          const maxNum = pickRandom([6, 10, 12]);
+          const k = randInt(2, maxNum - 2);
+          const types = [
+            { name: `a number greater than ${k}`, count: maxNum - k },
+            { name: `a number less than or equal to ${k}`, count: k },
+            { name: `an even number`, count: Math.floor(maxNum / 2) }
+          ];
+          const chosen = pickRandom(types);
+          return {
+            tag: 'Basics of Classical Probability — P(E) = n(E) / n(S)',
+            text: `A fair ${maxNum}-sided die (numbered 1 to ${maxNum}) is rolled once. Calculate the probability <strong>P(E)</strong> of rolling <strong>${chosen.name}</strong>.`,
+            num: chosen.count,
+            den: maxNum,
+            explanation: `Sample space size: <span class="code-pill">n(S) = ${maxNum}</span>.<br>Favorable outcomes (${chosen.name}): <span class="code-pill">n(E) = ${chosen.count}</span>.<br>Probability: <span class="code-pill">P(E) = ${chosen.count}/${maxNum} = ${formatFraction(chosen.count, maxNum)}</span>.`
+          };
+        },
+        () => {
+          const S = ['HHH', 'HHT', 'HTH', 'HTT', 'THH', 'THT', 'TTH', 'TTT'];
+          const options = [
+            { name: 'exactly two Heads', count: 3 },
+            { name: 'at least two Heads', count: 4 },
+            { name: 'all three Tails', count: 1 }
+          ];
+          const chosen = pickRandom(options);
+          return {
+            tag: 'Basics of Classical Probability — P(E) = n(E) / n(S)',
+            text: `Three fair coins are tossed simultaneously (8 total outcomes in S). What is the probability <strong>P(E)</strong> of getting <strong>${chosen.name}</strong>?`,
+            num: chosen.count,
+            den: 8,
+            explanation: `Sample space: <span class="code-pill">S = {${S.join(', ')}}</span> so <span class="code-pill">n(S) = 8</span>.<br>Favorable outcomes (${chosen.name}): <span class="code-pill">n(E) = ${chosen.count}</span>.<br>Probability: <span class="code-pill">P(E) = ${chosen.count}/8 = ${formatFraction(chosen.count, 8)}</span>.`
+          };
+        }
+      ];
+
+      const item = pickRandom(templates)();
+      return {
+        tag: item.tag,
+        text: item.text,
+        fields: [
+          {
+            id: 'prob',
+            label: 'Probability P(E):',
+            placeholder: 'Enter fraction (e.g., 3/8) or decimal (e.g., 0.375)',
+            type: 'fraction',
+            num: item.num,
+            den: item.den
+          }
+        ],
+        solutionLines: [item.explanation]
+      };
+    }
+
+    function loadQuestion() {
+      const selected = topicSelect.value;
+      const generators = {
+        coins: generateCoinsProblem,
+        die: generateDieProblem,
+        marbles: generateMarblesProblem,
+        compound: generateCompoundProblem,
+        classical: generateClassicalProbProblem
+      };
+
+      const genFn = selected === 'all'
+        ? pickRandom(Object.values(generators))
+        : generators[selected];
+
+      currentQuestion = genFn();
+      answeredCurrent = false;
+
+      topicTag.textContent = currentQuestion.tag;
+      problemText.innerHTML = currentQuestion.text;
+
+      // Render inputs
+      inputSection.innerHTML = '';
+      currentQuestion.fields.forEach(field => {
+        const block = document.createElement('div');
+        block.className = 'field-block';
+
+        const lbl = document.createElement('label');
+        lbl.setAttribute('for', `input_${field.id}`);
+        lbl.textContent = field.label;
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.id = `input_${field.id}`;
+        inp.placeholder = field.placeholder;
+        inp.autocomplete = 'off';
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') checkAnswer();
+        });
+
+        block.appendChild(lbl);
+        block.appendChild(inp);
+        inputSection.appendChild(block);
+      });
+
+      // Reset feedback & solution
+      feedbackBox.className = 'feedback';
+      feedbackBox.innerHTML = '';
+      solutionBox.classList.remove('visible');
+      solutionContent.innerHTML = currentQuestion.solutionLines
+        .map(line => `<div class="solution-line">${line}</div>`)
+        .join('');
+    }
+
+    function checkAnswer() {
+      if (!currentQuestion) return;
+
+      let allCorrect = true;
+      const results = [];
+
+      currentQuestion.fields.forEach(field => {
+        const val = document.getElementById(`input_${field.id}`).value;
+        let isRight = false;
+        if (field.type === 'set') {
+          isRight = setsEqual(val, field.answer);
+        } else if (field.type === 'fraction') {
+          isRight = fractionsEqual(val, field.num, field.den);
+        }
+        if (!isRight) allCorrect = false;
+        results.push({ label: field.label, isRight });
+      });
+
+      if (!answeredCurrent) {
+        totalAttempted++;
+        if (allCorrect) score++;
+        answeredCurrent = true;
+        scoreBadge.textContent = `Score: ${score} / ${totalAttempted}`;
+      }
+
+      if (allCorrect) {
+        feedbackBox.className = 'feedback correct';
+        feedbackBox.innerHTML = '<strong>✓ Correct!</strong> Great job—your answer matches the exact outcomes.';
+        solutionBox.classList.add('visible');
+      } else {
+        const details = results
+          .map(r => `${r.label} <strong>${r.isRight ? '✓ Correct' : '✗ Incorrect'}</strong>`)
+          .join(' &nbsp;|&nbsp; ');
+        feedbackBox.className = 'feedback incorrect';
+        feedbackBox.innerHTML = `<strong>Not quite right.</strong> ${details}<br><small>Check your formatting (e.g., use commas between outcomes) or click "Show Step-by-Step Solution" for help.</small>`;
+      }
+    }
+
+    document.getElementById('newBtn').addEventListener('click', loadQuestion);
+    document.getElementById('nextBtn').addEventListener('click', loadQuestion);
+    topicSelect.addEventListener('change', loadQuestion);
+    document.getElementById('checkBtn').addEventListener('click', checkAnswer);
+    document.getElementById('showSolBtn').addEventListener('click', () => {
+      solutionBox.classList.add('visible');
+    });
+
+    // Initial load
+    loadQuestion();
+  </script>
+</body>
+</html>
