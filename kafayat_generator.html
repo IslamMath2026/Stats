@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولد أسئلة الكفايات للاختبارات التنافسية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f2942;
+            --secondary: #1e56a0;
+            --accent: #163172;
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --success: #15803d;
+            --success-bg: #f0fdf4;
+            --danger: #b91c1c;
+            --danger-bg: #fef2f2;
+            --border: #dbe4ee;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(15, 41, 66, 0.15);
+        }
+
+        header h1 {
+            margin: 0 0 0.4rem;
+            font-size: 1.85rem;
+            font-weight: 800;
+        }
+
+        header p {
+            margin: 0;
+            opacity: 0.92;
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 2rem auto;
+            padding: 0 1rem 3rem;
+        }
+
+        .generator-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(15, 41, 66, 0.05);
+            margin-bottom: 1.5rem;
+        }
+
+        .panel-title {
+            margin: 0 0 1rem;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .grid-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+            color: var(--primary);
+        }
+
+        select, input, button {
+            width: 100%;
+            padding: 0.6rem 0.85rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        select, input {
+            background: #fff;
+            color: var(--text);
+        }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .actions-row button {
+            width: auto;
+            flex: 1 1 180px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: #fff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--primary);
+            border: none;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--secondary);
+            border: 1.5px solid var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background: #eff6ff;
+        }
+
+        .stats-bar {
+            background: #e8eff7;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.9rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .question-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.4rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 2px 6px rgba(15, 41, 66, 0.04);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.2rem 0.7rem;
+            border-radius: 999px;
+            margin-bottom: 0.6rem;
+        }
+
+        .q-text {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .option {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.7rem 0.95rem;
+            cursor: pointer;
+            display: flex;
+            gap: 0.6rem;
+            align-items: flex-start;
+            transition: 0.18s;
+        }
+
+        .option:hover:not(.locked) {
+            background: #f8fafc;
+            border-color: var(--secondary);
+        }
+
+        .option.locked {
+            cursor: default;
+        }
+
+        .option.correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .option.wrong {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .rationale {
+            display: none;
+            margin-top: 0.9rem;
+            padding: 0.8rem 1rem;
+            background: #f8fafc;
+            border-right: 4px solid var(--secondary);
+            border-radius: 6px;
+            font-size: 0.92rem;
+        }
+
+        .rationale.show {
+            display: block;
+        }
+
+        .summary-box {
+            display: none;
+            background: #fff;
+            border: 2px solid var(--secondary);
+            border-radius: 12px;
+            padding: 1.75rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .submit-area {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .submit-area button {
+            width: auto;
+            padding: 0.75rem 2.2rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>مولد أسئلة الكفايات للاختبارات التنافسية</h1>
+    <p>تدريب تفاعلي على الكفايات المعرفية، التحليلية، والوظيفية والمهنية</p>
+</header>
+
+<div class="container">
+    <section class="generator-panel">
+        <h2 class="panel-title">إعداد وتوليد الاختبار</h2>
+        <div class="grid-controls">
+            <div class="field">
+                <label for="domain-select">مجال الكفاية</label>
+                <select id="domain-select">
+                    <option value="all">جميع الكفايات</option>
+                    <option value="الكفايات المعرفية واللغوية">الكفايات المعرفية واللغوية</option>
+                    <option value="الكفايات التحليلية والمنطقية">الكفايات التحليلية والمنطقية</option>
+                    <option value="الكفايات الوظيفية والإدارية">الكفايات الوظيفية والإدارية</option>
+                    <option value="الكفايات الرقمية والمهنية">الكفايات الرقمية والمهنية</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="count-select">عدد الأسئلة المولّدة</label>
+                <select id="count-select">
+                    <option value="5">5 أسئلة</option>
+                    <option value="10" selected>10 أسئلة</option>
+                    <option value="15">15 سؤالاً</option>
+                    <option value="20">20 سؤالاً</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="custom-topic">تخصص أو موضوع إضافي (اختياري)</label>
+                <input type="text" id="custom-topic" placeholder="مثال: التشريعات، الإدارة، البيانات...">
+            </div>
+        </div>
+
+        <div class="actions-row">
+            <button class="btn-primary" onclick="generateExam()">توليد اختبار جديد</button>
+            <button class="btn-outline" onclick="shuffleCurrent()">إعادة ترتيب الأسئلة</button>
+            <button class="btn-secondary" onclick="resetAnswers()">مسح الإجابات</button>
+        </div>
+    </section>
+
+    <div class="stats-bar">
+        <span id="answered-stat">المُجاب عليها: 0 / 0</span>
+        <span id="score-stat">الدرجة الحالية: 0</span>
+        <span id="active-domain-stat">المجال: جميع الكفايات</span>
+    </div>
+
+    <div id="summary-box" class="summary-box">
+        <h2 id="summary-heading" style="margin-top:0; color:var(--primary);">نتيجة الاختبار التنافسي</h2>
+        <p id="summary-score" style="font-size:1.35rem; font-weight:800; color:var(--secondary);"></p>
+        <p id="summary-note"></p>
+        <button class="btn-primary" style="width:auto; padding:0.6rem 1.5rem; cursor:pointer;" onclick="generateExam()">توليد مجموعة أسئلة جديدة</button>
+    </div>
+
+    <div id="questions-list"></div>
+
+    <div class="submit-area">
+        <button class="btn-primary" onclick="evaluateExam()">اعتماد وإنهاء الاختبار</button>
+    </div>
+</div>
+
+<script>
+    const bank = [
+        // الكفايات المعرفية واللغوية
+        {
+            id: 1,
+            domain: "الكفايات المعرفية واللغوية",
+            q: "أي من الجمل التالية كُتبت وفق القواعد الإملائية والنحوية السليمة؟",
+            options: [
+                "حضرَ الموظفونَ الجددُ مبكرونَ إلى قاعةِ الاجتماعِ.",
+                "حضرَ الموظفونَ الجددُ مبكرينَ إلى قاعةِ الاجتماعِ.",
+                "حضرَ الموظفينَ الجددُ مبكرينَ إلى قاعةِ الاجتماعِ.",
+                "حضرَ الموظفونَ الجددَ مبكرينَ إلى قاعةِ الاجتماعِ."
+            ],
+            ans: 1,
+            why: "«الموظفون» فاعل مرفوع بالواو، و«الجدد» نعت مرفوع، و«مبكرين» حال منصوبة بالياء لأنها جمع مذكر سالم."
+        },
+        {
+            id: 2,
+            domain: "الكفايات المعرفية واللغوية",
+            q: "ما المقصود بمصطلح «الشفافية المؤسسية» في سياق العمل الحكومي؟",
+            options: [
+                "إتاحة المعلومات والقرارات والإجراءات بوضوح ودقة للمعنيين وفق الضوابط القانونية",
+                "تفويض جميع الصلاحيات دون مساءلة أو توثيق",
+                "الاعتماد على المراسلات الشفهية لتسريع الإنجاز",
+                "حصر البيانات في وحدة إدارية واحدة"
+            ],
+            ans: 0,
+            why: "الشفافية المؤسسية تعني وضوح المعايير والإجراءات والقرارات وإتاحتها للجمهور والجهات الرقابية ضمن الأطر القانونية."
+        },
+        {
+            id: 3,
+            domain: "الكفايات المعرفية واللغوية",
+            q: "كلمة «استقصاء» في السياق البحثي والإداري تعني:",
+            options: [
+                "اختصار التقرير النهائي في صفحة واحدة",
+                "البحث الدقيق والتتبع المنهجي لجمع المعلومات والوقائع",
+                "تأجيل البت في الطلب لحين إشعار آخر",
+                "إعادة صياغة النص بلغة أدبية"
+            ],
+            ans: 1,
+            why: "الاستقصاء هو التتبع والبحث المعمق لاستجلاء الحقائق وجمع البيانات بدقة."
+        },
+        {
+            id: 4,
+            domain: "الكفايات المعرفية واللغوية",
+            q: "في صياغة المخاطبات الرسمية، يُفضّل أن تكون العبارات:",
+            options: [
+                "إنشائية مطولة لتعزيز الطابع البلاغي",
+                "واضحة ومحددة ومباشرة وخالية من اللبس والغموض",
+                "معتمدة على الاختصارات غير الشائعة",
+                "عامة دون الإشارة إلى المرجعيات أو المدد"
+            ],
+            ans: 1,
+            why: "المراسلات الرسمية تتطلب وضوحاً ودقة وإيجازاً غير مخل لضمان الفهم الصحيح وسهولة التنفيذ."
+        },
+        {
+            id: 5,
+            domain: "الكفايات المعرفية واللغوية",
+            q: "أي الكلمات التالية رُسمت همزتها المتطرفة بشكل صحيح؟",
+            options: [
+                "بدأ",
+                "بدء",
+                "بدؤ",
+                "بدئ"
+            ],
+            ans: 0,
+            why: "تُكتب الهمزة المتطرفة على ما يناسب حركة الحرف الذي قبلها؛ وما قبلها مفتوح (الدال مفتوحة) فتُكتب على الألف: «بدأ»."
+        },
+
+        // الكفايات التحليلية والمنطقية
+        {
+            id: 6,
+            domain: "الكفايات التحليلية والمنطقية",
+            q: "إذا كانت جميع المعاملات المكتملة تُرحّل يومياً، وكانت المعاملة (س) مكتملة، فما النتيجة المنطقية اللازمة؟",
+            options: [
+                "المعاملة (س) ستُرحّل يومياً",
+                "المعاملة (س) قد تُرحّل وقد لا تُرحّل",
+                "المعاملة (س) غير قابلة للترحيل",
+                "لا يمكن الاستنتاج لعدم ذكر اسم الموظف"
+            ],
+            ans: 0,
+            why: "بمقتضى القياس المنطقي المباشر، طالما تحقق الشرط العام لكل معاملة مكتملة، فإن كل فرد يندرج تحته يحقق النتيجة ذاتها."
+        },
+        {
+            id: 7,
+            domain: "الكفايات التحليلية والمنطقية",
+            q: "ما العدد التالي في المتتالية العددية: 4 ، 9 ، 19 ، 39 ، 79 ، ... ؟",
+            options: [
+                "119",
+                "139",
+                "159",
+                "169"
+            ],
+            ans: 2,
+            why: "القاعدة هي الضرب في 2 ثم طرح 1: (79 × 2) - 1 = 158 - 1 = 159."
+        },
+        {
+            id: 8,
+            domain: "الكفايات التحليلية والمنطقية",
+            q: "ارتفع عدد الطلبات الإلكترونية من 400 طلب إلى 500 طلب خلال شهر. ما نسبة الزيادة المئوية؟",
+            options: [
+                "20%",
+                "25%",
+                "40%",
+                "50%"
+            ],
+            ans: 1,
+            why: "مقدار الزيادة = 100؛ ونسبتها = (100 ÷ 400) × 100 = 25%."
+        },
+        {
+            id: 9,
+            domain: "الكفايات التحليلية والمنطقية",
+            q: "عند وجود تعارض بين نص عام ونص خاص في موضوع واحد، فإن القاعدة الأصولية والقانونية تقضي بـ:",
+            options: [
+                "تقديم النص العام لأنه أشمل",
+                "تقديم النص الخاص فيما ورد فيه النص الخاص",
+                "إلغاء النصين معاً",
+                "اختيار الأحدث تاريخاً دائماً حتى لو كان عاماً"
+            ],
+            ans: 1,
+            why: "الخاص يقيّد العام ويُقدّم عليه في نطاق حكمه الخاص."
+        },
+        {
+            id: 10,
+            domain: "الكفايات التحليلية والمنطقية",
+            q: "إذا كان متوسط درجات 5 مرشحين هو 80، ومجموع درجات أول 4 منهم هو 310، فما درجة المرشح الخامس؟",
+            options: [
+                "70",
+                "80",
+                "90",
+                "100"
+            ],
+            ans: 2,
+            why: "المجموع الكلي لخمسة مرشحين = 5 × 80 = 400؛ إذن الخامس = 400 - 310 = 90."
+        },
+
+        // الكفايات الوظيفية والإدارية
+        {
+            id: 11,
+            domain: "الكفايات الوظيفية والإدارية",
+            q: "ما الخطوة الأولى المنهجية عند إعداد مذكرة رأي أو دراسة حالة إدارية وقانونية؟",
+            options: [
+                "كتابة التوصيات النهائية قبل مراجعة الوقائع",
+                "تحديد المشكلة أو المسألة بدقة وجمع الوقائع والنصوص ذات الصلة",
+                "إرسال المسودة إلى جميع الأقسام قبل التدقيق",
+                "الاعتماد على رأي واحد دون مقارنة"
+            ],
+            ans: 1,
+            why: "تحليل الحالة يبدأ بتوصيف الوقائع بدقة وتحديد الإطار المرجعي والتشريعي قبل الوصول إلى التحليل والنتائج."
+        },
+        {
+            id: 12,
+            domain: "الكفايات الوظيفية والإدارية",
+            q: "تُعد «مصفوفة الأولويات (الأهمية مقابل الاستعجال)» أداة فعالة في:",
+            options: [
+                "إدارة الوقت وتنظيم المهام وتقليل تأخير الأعمال الحرجة",
+                "إلغاء الرقابة الداخلية",
+                "استبدال اللوائح التنظيمية بالاجتهاد الفردي",
+                "تأجيل المهام الاستراتيجية دائماً"
+            ],
+            ans: 0,
+            why: "تساعد مصفوفة الأولويات على تمييز المهام العاجلة والمهمة وتخصيص الجهد والوقت بكفاءة."
+        },
+        {
+            id: 13,
+            domain: "الكفايات الوظيفية والإدارية",
+            q: "عند اكتشاف خطأ إجرائي في معاملة قيد الدراسة، فإن التصرف المهني السليم هو:",
+            options: [
+                "تجاهل الخطأ ما دام لم يُكتشف بعد",
+                "توثيق الملاحظة بدقة ورفعها وفق التسلسل الإداري مع بيان السند والحل المقترح",
+                "تعديل المعاملة دون إعلام الجهة المختصة",
+                "إغلاق الملف دون توضيح السبب"
+            ],
+            ans: 1,
+            why: "النزاهة والمهنية تقتضيان توثيق الملاحظة بموضوعية ورفعها للجهة المختصة وفق الأصول."
+        },
+        {
+            id: 14,
+            domain: "الكفايات الوظيفية والإدارية",
+            q: "أي مما يلي يُعد مؤشراً على جودة خدمة المتعاملين؟",
+            options: [
+                "تعدد مراجعات المتعامل للحصول على معلومة واحدة",
+                "وضوح المتطلبات ودقة الإجراءات وسرعة الإنجاز ضمن المدة المحددة",
+                "غموض معايير القبول والرفض",
+                "عدم وجود قناة لتلقي الملاحظات"
+            ],
+            ans: 1,
+            why: "جودة الخدمة تقاس بوضوح الإجراءات، والالتزام بالمدد الزمنية، وسهولة الوصول للمعلومة."
+        },
+        {
+            id: 15,
+            domain: "الكفايات الوظيفية والإدارية",
+            q: "الفرق الجوهري بين «الهدف الاستراتيجي» و«النشاط التشغيلي» هو أن الهدف الاستراتيجي:",
+            options: [
+                "يمثل غاية بعيدة المدى تحدد الاتجاه العام، بينما النشاط خطوة تنفيذية يومية أو دورية",
+                "مهمة روتينية لا ترتبط بالنتائج",
+                "يُقاس بعدد الأوراق المطبوعة فقط",
+                "لا يحتاج إلى متابعة أو مؤشرات قياس"
+            ],
+            ans: 0,
+            why: "الأهداف الاستراتيجية ترسم التوجه والنتائج المستهدفة على المدى المتوسط أو الطويل، وتتحقق عبر أنشطة تشغيلية محددة."
+        },
+
+        // الكفايات الرقمية والمهنية
+        {
+            id: 16,
+            domain: "الكفايات الرقمية والمهنية",
+            q: "أي من الممارسات التالية تُعد الأفضل لحماية الوثائق والبيانات الحساسة أثناء العمل؟",
+            options: [
+                "مشاركة كلمة المرور مع الزملاء لتسهيل الدخول",
+                "تفعيل المصادقة الثنائية وحفظ النسخ في مساحات مخولة ومشفرة",
+                "رفع الملفات السرية على روابط عامة غير مقيدة",
+                "ترك الجهاز مفتوحاً دون قفل عند مغادرة المكتب"
+            ],
+            ans: 1,
+            why: "حماية البيانات تتطلب ضبط الصلاحيات، وتفعيل التحقق الثنائي، وتجنب المشاركة غير الآمنة."
+        },
+        {
+            id: 17,
+            domain: "الكفايات الرقمية والمهنية",
+            q: "عند إعداد جدول بيانات إحصائية لتلخيص نسب الإنجاز، فإن استخدام «المتوسط الحسابي» وحده قد يكون مضللاً إذا:",
+            options: [
+                "كانت البيانات متساوية تماماً",
+                "وُجدت قيم متطرفة جداً ترفع أو تخفض المتوسط بشكل غير ممثل للأغلبية",
+                "كان عدد الصفوف أقل من مئة",
+                "كانت العناوين مكتوبة باللغة العربية"
+            ],
+            ans: 1,
+            why: "يتأثر المتوسط الحسابي بالقيم المتطرفة، لذا يُستعان بالوسيط أو المدى الربيعي لتصوير التوزيع بدقة أكبر."
+        },
+        {
+            id: 18,
+            domain: "الكفايات الرقمية والمهنية",
+            q: "ما الهدف الأساسي من اعتماد «الأرشفة الإلكترونية المفهرسة» للوثائق؟",
+            options: [
+                "زيادة حجم الملفات المكررة",
+                "تسهيل البحث والاسترجاع السريع وحفظ سلامة الوثائق وتتبع نسخها",
+                "الاستغناء عن تصنيف الملفات حسب الموضوع والتاريخ",
+                "إتاحة التعديل العشوائي دون سجل تدقيق"
+            ],
+            ans: 1,
+            why: "الفهرسة المنظمة تضمن سرعة الاسترجاع، وضبط الإصدارات، وحفظ الوثائق من الضياع."
+        },
+        {
+            id: 19,
+            domain: "الكفايات الرقمية والمهنية",
+            q: "أي صيغة ملف تُعد الأنسب لمشاركة تقرير رسمي نهائي يُراد الحفاظ على تنسيقه وثبات عرضه على مختلف الأجهزة؟",
+            options: [
+                "PDF",
+                "TXT غير منسق",
+                "BMP خام",
+                "TMP مؤقت"
+            ],
+            ans: 0,
+            why: "صيغة PDF تحافظ على التنسيق والخطوط والترقيم كما أُعدّت دون تغيير عشوائي عند فتحها على أجهزة مختلفة."
+        },
+        {
+            id: 20,
+            domain: "الكفايات الرقمية والمهنية",
+            q: "عند التحقق من صحة معلومة رقمية أو إحصائية قبل إدراجها في تقرير رسمي، فإن الخطوة الأدق هي:",
+            options: [
+                "الرجوع إلى المصدر الرسمي المعتمد والتأكد من تاريخ التحديث ومنهجية الحساب",
+                "الاكتفاء بمنشور غير موثق على منصات التواصل",
+                "تقدير الرقم ذهنياً دون توثيق",
+                "نسخ الرقم دون مراجعة وحدته أو سياقه"
+            ],
+            ans: 0,
+            why: "الدقة المهنية تتطلب التحقق من موثوقية المصدر وحداثة البيانات وسياقها قبل اعتمادها."
+        }
+    ];
+
+    let activeQuestions = [];
+    let userSelections = {};
+
+    function getFilteredPool() {
+        const domain = document.getElementById("domain-select").value;
+        const topic = document.getElementById("custom-topic").value.trim().toLowerCase();
+
+        let pool = domain === "all" ? [...bank] : bank.filter(item => item.domain === domain);
+
+        if (topic) {
+            const matched = pool.filter(item =>
+                item.q.toLowerCase().includes(topic) ||
+                item.domain.toLowerCase().includes(topic) ||
+                item.why.toLowerCase().includes(topic)
+            );
+            if (matched.length > 0) {
+                pool = matched;
+            }
+        }
+        return pool.length ? pool : [...bank];
+    }
+
+    function generateExam() {
+        const count = parseInt(document.getElementById("count-select").value, 10);
+        const domain = document.getElementById("domain-select").value;
+        const pool = getFilteredPool();
+
+        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+        activeQuestions = shuffled.slice(0, Math.min(count, shuffled.length));
+        userSelections = {};
+
+        document.getElementById("summary-box").style.display = "none";
+        document.getElementById("active-domain-stat").textContent =
+            "المجال: " + (domain === "all" ? "جميع الكفايات" : domain);
+
+        renderQuestions();
+    }
+
+    function shuffleCurrent() {
+        activeQuestions = [...activeQuestions].sort(() => Math.random() - 0.5);
+        renderQuestions();
+    }
+
+    function resetAnswers() {
+        userSelections = {};
+        document.getElementById("summary-box").style.display = "none";
+        renderQuestions();
+    }
+
+    function renderQuestions() {
+        const list = document.getElementById("questions-list");
+        list.innerHTML = "";
+
+        const letters = ["أ", "ب", "ج", "د"];
+
+        activeQuestions.forEach((item, idx) => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+
+            const chosen = userSelections[item.id];
+            const isAnswered = chosen !== undefined;
+
+            const optsHtml = item.options.map((opt, oIdx) => {
+                let cls = "option";
+                if (isAnswered) {
+                    cls += " locked";
+                    if (oIdx === item.ans) cls += " correct";
+                    else if (oIdx === chosen) cls += " wrong";
+                }
+                return `
+                    <div class="${cls}" onclick="pickAnswer(${item.id}, ${oIdx})">
+                        <strong>${letters[oIdx]}.</strong>
+                        <span>${opt}</span>
+                    </div>
+                `;
+            }).join("");
+
+            card.innerHTML = `
+                <span class="badge">${item.domain}</span>
+                <div class="q-text">${idx + 1}. ${item.q}</div>
+                <div class="options">${optsHtml}</div>
+                <div class="rationale ${isAnswered ? "show" : ""}">
+                    <strong>التفسير:</strong> ${item.why}
+                </div>
+            `;
+
+            list.appendChild(card);
+        });
+
+        updateStats();
+    }
+
+    function pickAnswer(qId, optIdx) {
+        if (userSelections[qId] !== undefined) return;
+        userSelections[qId] = optIdx;
+        renderQuestions();
+    }
+
+    function updateStats() {
+        const total = activeQuestions.length;
+        let answered = 0;
+        let score = 0;
+
+        activeQuestions.forEach(item => {
+            if (userSelections[item.id] !== undefined) {
+                answered++;
+                if (userSelections[item.id] === item.ans) score++;
+            }
+        });
+
+        document.getElementById("answered-stat").textContent = `المُجاب عليها: ${answered} / ${total}`;
+        document.getElementById("score-stat").textContent = `الدرجة الحالية: ${score}`;
+    }
+
+    function evaluateExam() {
+        const total = activeQuestions.length;
+        if (!total) return;
+
+        let score = 0;
+        activeQuestions.forEach(item => {
+            if (userSelections[item.id] === undefined) {
+                userSelections[item.id] = -1;
+            }
+            if (userSelections[item.id] === item.ans) {
+                score++;
+            }
+        });
+
+        renderQuestions();
+
+        const pct = Math.round((score / total) * 100);
+        const box = document.getElementById("summary-box");
+        document.getElementById("summary-score").textContent = `النتيجة: ${score} من ${total} (${pct}%)`;
+
+        let msg = "مراجعة التبريرات لكل سؤال تساعدك على تثبيت المفاهيم قبل الاختبار.";
+        if (pct >= 85) msg = "أداء ممتاز! إتقان واضح للكفايات المطلوبة في هذا الاختبار.";
+        else if (pct >= 70) msg = "أداء جيد جداً؛ ركّز على الأسئلة التي لم تُصب فيها لمزيد من الجاهزية.";
+
+        document.getElementById("summary-note").textContent = msg;
+        box.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    generateExam();
+</script>
+
+</body>
+</html>
