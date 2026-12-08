@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StatSphere v3 — Interactive Statistics Hub</title>
+<style>
+  :root {
+    --bg: #070d1a;
+    --surface: #111c33;
+    --surface-2: #192847;
+    --surface-3: #22355c;
+    --primary: #10b981;
+    --secondary: #06b6d4;
+    --accent: #f59e0b;
+    --pink: #ec4899;
+    --purple: #8b5cf6;
+    --blue: #3b82f6;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #2b3f66;
+    --shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  body.rtl {
+    direction: rtl;
+  }
+
+  /* Horizontal Top Header & Progression Bar */
+  header {
+    background:
+      radial-gradient(circle at 12% 20%, rgba(16, 185, 129, 0.22), transparent 36%),
+      radial-gradient(circle at 88% 15%, rgba(139, 92, 246, 0.24), transparent 38%),
+      radial-gradient(circle at 75% 85%, rgba(236, 72, 153, 0.16), transparent 42%),
+      linear-gradient(135deg, #17153b 0%, #0b1326 55%, #06392c 100%);
+    padding: 1.6rem 1.5rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .top-bar {
+    max-width: 1260px;
+    margin: 0 auto 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    letter-spacing: -0.5px;
+  }
+
+  h1 span.grad {
+    background: linear-gradient(90deg, #10b981, #06b6d4, #8b5cf6, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(16, 185, 129, 0.14);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    padding: 0.25rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .lang-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--secondary);
+    padding: 0.38rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .lang-btn:hover {
+    background: var(--secondary);
+    color: #04202e;
+  }
+
+  /* Horizontal Stepper / Progression Bar */
+  .horizontal-stepper {
+    max-width: 1260px;
+    margin: 0 auto 0.9rem;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.55rem;
+  }
+
+  .step-pill {
+    background: rgba(17, 28, 51, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.48rem 0.85rem;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .step-pill:hover {
+    border-color: var(--secondary);
+    color: var(--text);
+  }
+
+  .step-pill.active {
+    background: linear-gradient(90deg, #10b981, #06b6d4);
+    color: #042018;
+    border-color: transparent;
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.28);
+  }
+
+  .progress-track {
+    max-width: 1260px;
+    margin: 0 auto;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 20%;
+    background: linear-gradient(90deg, #10b981, #06b6d4, #8b5cf6, #ec4899);
+    transition: width 0.35s ease;
+  }
+
+  main {
+    max-width: 1260px;
+    margin: 1.75rem auto;
+    padding: 0 1.25rem;
+  }
+
+  .panel {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.55rem;
+    margin-bottom: 1.4rem;
+    box-shadow: var(--shadow);
+  }
+
+  .card-header-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .card h2 {
+    font-size: 1.35rem;
+    color: #67e8f9;
+    margin-bottom: 0.25rem;
+  }
+
+  .card h3 {
+    font-size: 1.08rem;
+    color: #f8fafc;
+    margin-bottom: 0.6rem;
+  }
+
+  .card p.sub {
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+
+  .pill-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.15rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.1rem;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 1rem;
+  }
+
+  .stat-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.95rem;
+    text-align: center;
+  }
+
+  .stat-box .lbl {
+    font-size: 0.76rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-weight: 700;
+  }
+
+  .stat-box .val {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: 0.2rem;
+  }
+
+  canvas {
+    width: 100%;
+    background: #080e1c;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: block;
+  }
+
+  #labCanvas {
+    cursor: crosshair;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+    margin-top: 1rem;
+  }
+
+  button.action {
+    background: var(--secondary);
+    color: #052536;
+    border: none;
+    padding: 0.56rem 1.05rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  button.action:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  button.action.emerald { background: var(--primary); color: #05261c; }
+  button.action.warn { background: var(--accent); color: #2b1700; }
+  button.action.purple { background: var(--purple); color: #ffffff; }
+  button.action.pink { background: var(--pink); color: #ffffff; }
+  button.action.ghost {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .slider-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .slider-group label {
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  select {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.56rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.93rem;
+  }
+
+  /* Formulas Grid */
+  .formula-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--secondary);
+    border-radius: 14px;
+    padding: 1.05rem;
+  }
+
+  .formula-card .f-title {
+    font-weight: 800;
+    color: #67e8f9;
+    font-size: 0.98rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .formula-box {
+    background: #080e1c;
+    border: 1px dashed #334155;
+    border-radius: 10px;
+    padding: 0.65rem 0.8rem;
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    font-size: 1.02rem;
+    color: #fde68a;
+    margin: 0.45rem 0;
+    direction: ltr;
+    text-align: center;
+  }
+
+  .formula-note {
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  /* Summaries & Lectures Accordion/Cards */
+  .lecture-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.1rem;
+  }
+
+  .lecture-card .lec-num {
+    display: inline-block;
+    background: rgba(139, 92, 246, 0.2);
+    color: #c4b5fd;
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    padding: 0.15rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .lecture-card ul {
+    padding-inline-start: 1.15rem;
+    font-size: 0.91rem;
+    color: #cbd5e1;
+  }
+
+  .lecture-card li {
+    margin-bottom: 0.3rem;
+  }
+
+  /* MCQ Worksheet Styling */
+  .mcq-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .question-box {
+    background: #080e1c;
+    border-inline-start: 4px solid var(--accent);
+    padding: 1.2rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+  }
+
+  .q-lecture-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fbbf24;
+    margin-bottom: 0.35rem;
+  }
+
+  .q-stem {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .opt-btn {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    text-align: start;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .opt-btn:hover {
+    border-color: var(--secondary);
+    background: var(--surface-3);
+  }
+
+  .opt-btn.selected {
+    border-color: var(--secondary);
+    background: rgba(6, 182, 212, 0.18);
+  }
+
+  .opt-btn.correct {
+    border-color: var(--primary);
+    background: rgba(16, 185, 129, 0.22);
+    color: #a7f3d0;
+  }
+
+  .opt-btn.wrong {
+    border-color: var(--pink);
+    background: rgba(236, 72, 153, 0.2);
+    color: #fbcfe8;
+  }
+
+  .solution-box {
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid var(--purple);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-top: 0.9rem;
+    display: none;
+  }
+
+  /* Games */
+  .game-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.15rem;
+  }
+
+  .quest-banner {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(236, 72, 153, 0.14));
+    border: 1px solid rgba(139, 92, 246, 0.5);
+    border-radius: 14px;
+    padding: 1.1rem 1.25rem;
+    margin-top: 1.1rem;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 2rem 1rem;
+    font-size: 0.88rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .horizontal-stepper {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <div class="brand-row">
+      <h1>Stat<span class="grad">Sphere</span></h1>
+      <span class="badge" id="topBadge">Interactive Statistics Hub • Formulas, Summaries, Worksheets, Labs &amp; Games</span>
+    </div>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">العربية / English</button>
+  </div>
+
+  <!-- Horizontal Progression Bar (5 Stages) -->
+  <div class="horizontal-stepper" role="tablist">
+    <button class="step-pill active" id="step-formulas" onclick="goStep('formulas', 1, this)">① <span data-i18n="sFormulas">Formulas</span></button>
+    <button class="step-pill" id="step-summaries" onclick="goStep('summaries', 2, this)">② <span data-i18n="sSummaries">Summaries</span></button>
+    <button class="step-pill" id="step-worksheets" onclick="goStep('worksheets', 3, this)">③ <span data-i18n="sWorksheets">Worksheets (MCQ)</span></button>
+    <button class="step-pill" id="step-labs" onclick="goStep('labs', 4, this)">④ <span data-i18n="sLabs">Interactive Labs</span></button>
+    <button class="step-pill" id="step-games" onclick="goStep('games', 5, this)">⑤ <span data-i18n="sGames">Stat Games</span></button>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressBar"></div>
+  </div>
+</header>
+
+<main>
+  <!-- STAGE 1: FORMULAS REFERENCE -->
+  <section id="tab-formulas" class="panel active">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2 data-i18n="fTitle">Statistics Formula Reference (Lectures 1–8)</h2>
+          <p class="sub" data-i18n="fSub">All essential formulas for raw data, percentiles &amp; IQR, grouped data, skewness &amp; outliers, linear transformations, and the empirical rule.</p>
+        </div>
+        <span class="pill-tag" style="color:#67e8f9; border-color:#06b6d4; background:rgba(6,182,212,0.12);">Formula Sheet</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="formula-card">
+          <div class="f-title" data-i18n="f1Title">Raw Mean, Range &amp; Variance</div>
+          <div class="formula-box">x̄ = (Σx) / n &nbsp;&nbsp;|&nbsp;&nbsp; R = Max − Min</div>
+          <div class="formula-box">s² = Σ(x − x̄)² / (n − 1) &nbsp;|&nbsp;&nbsp; σ² = Σ(x − μ)² / N</div>
+          <p class="formula-note" data-i18n="f1Note">Sample variance divides by n − 1; population variance divides by N. Standard deviation is the square root of variance.</p>
+        </div>
+
+        <div class="formula-card">
+          <div class="f-title" data-i18n="f2Title">Percentiles, Quartiles &amp; IQR</div>
+          <div class="formula-box">i = (P / 100) × n &nbsp;&nbsp;(sorted ascending)</div>
+          <div class="formula-box">IQR = Q₃ − Q₁ &nbsp;&nbsp;(Q₁ = P₂₅, Q₃ = P₇₅)</div>
+          <p class="formula-note" data-i18n="f2Note">If i is an integer, average the i-th and (i+1)-th values; if not an integer, round up to the next integer position.</p>
+        </div>
+
+        <div class="formula-card">
+          <div class="f-title" data-i18n="f3Title">Grouped Mean, Median &amp; Mode</div>
+          <div class="formula-box">x̄ = (Σ f·x) / N &nbsp;&nbsp;|&nbsp;&nbsp; σ² = (Σ f·x²) / N − μ²</div>
+          <div class="formula-box">Median = L + [(N/2 − cf_prev) / f_m] × h</div>
+          <p class="formula-note" data-i18n="f3Note">Convert gapped classes to real boundaries first. Mode ≈ L + [d₁ / (d₁ + d₂)] × h where d₁ = f_m − f_prev and d₂ = f_m − f_next.</p>
+        </div>
+
+        <div class="formula-card">
+          <div class="f-title" data-i18n="f4Title">Outlier Fences &amp; Skewness</div>
+          <div class="formula-box">Lower = Q₁ − 1.5 × IQR</div>
+          <div class="formula-box">Upper = Q₃ + 1.5 × IQR</div>
+          <p class="formula-note" data-i18n="f4Note">Points outside the fences are outliers. Right-skewed: Mean &gt; Median; Left-skewed: Mean &lt; Median.</p>
+        </div>
+
+        <div class="formula-card">
+          <div class="f-title" data-i18n="f5Title">Linear Transformation (Y = aX + b)</div>
+          <div class="formula-box">Mean(Y) = a·Mean(X) + b &nbsp;|&nbsp; Median(Y) = a·Median(X) + b</div>
+          <div class="formula-box">SD(Y) = |a|·SD(X) &nbsp;|&nbsp; Var(Y) = a²·Var(X)</div>
+          <p class="formula-note" data-i18n="f5Note">Shift b affects center &amp; percentiles, never spread (SD, IQR, Range, Variance). For negative a, IQR(Y) = |a|·IQR(X).</p>
+        </div>
+
+        <div class="formula-card">
+          <div class="f-title" data-i18n="f6Title">Empirical Rule (Bell-Shaped Data)</div>
+          <div class="formula-box">μ ± 1σ ≈ 68% &nbsp;|&nbsp; μ ± 2σ ≈ 95% &nbsp;|&nbsp; μ ± 3σ ≈ 99.7%</div>
+          <div class="formula-box">One Tail = (100% − Full%) / 2</div>
+          <p class="formula-note" data-i18n="f6Note">Half-bell (mean to ±kσ) is half of the symmetric interval: 34%, 47.5%, and 49.85%. Above μ + 2σ is 2.5%.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 2: LECTURE SUMMARIES -->
+  <section id="tab-summaries" class="panel">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2 data-i18n="sumTitle">Lecture Summaries (Lectures 1–8)</h2>
+          <p class="sub" data-i18n="sumSub">Concise study summaries covering every lecture in the midterm worksheet curriculum.</p>
+        </div>
+        <span class="pill-tag" style="color:#c4b5fd; border-color:#8b5cf6; background:rgba(139,92,246,0.12);">8 Lectures</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="lecture-card">
+          <span class="lec-num">Lecture 1</span>
+          <h3>Introduction to Statistics</h3>
+          <ul>
+            <li><strong>Population vs. Sample:</strong> Population (N) is the entire group; Sample (n) is a subset selected for study.</li>
+            <li><strong>Data Types:</strong> Qualitative (categorical, non-numerical like blood type/color) vs. Quantitative (numerical: discrete countable vs. continuous measurable).</li>
+            <li><strong>Observation Indexing:</strong> xᵢ denotes the i-th observation in the dataset.</li>
+          </ul>
+        </div>
+
+        <div class="lecture-card">
+          <span class="lec-num">Lecture 2</span>
+          <h3>Raw Data: Centre and Spread</h3>
+          <ul>
+            <li><strong>Centre:</strong> Mean (sensitive to outliers), Median (middle sorted value, resistant), Mode (most frequent).</li>
+            <li><strong>Spread:</strong> Range = Max − Min; Variance (s² or σ²) and Standard Deviation (s or σ) measure dispersion around the mean.</li>
+          </ul>
+        </div>
+
+        <div class="lecture-card">
+          <span class="lec-num">Lecture 3</span>
+          <h3>Percentiles, Quartiles and IQR</h3>
+          <ul>
+            <li>Sort data ascending first, then compute i = (P / 100) × n.</li>
+            <li>Q₁ = 25th percentile, Median = 50th percentile, Q₃ = 75th percentile, and IQR = Q₃ − Q₁.</li>
+          </ul>
+        </div>
+
+        <div class="lecture-card">
+          <span class="lec-num">Lecture 4</span>
+          <h3>Grouped Data: Mean, Variance and SD</h3>
+          <ul>
+            <li>Use class midpoints x = (Lower + Upper) / 2 weighted by frequencies f.</li>
+            <li>Smaller standard deviation indicates greater consistency around the mean.</li>
+          </ul>
+        </div>
+
+        <div class="lecture-card">
+          <span class="lec-num">Lecture 5</span>
+          <h3>Grouped Data: Median and Mode</h3>
+          <ul>
+            <li>Locate the median class using cumulative frequency cf ≥ N / 2.</li>
+            <li>Convert gapped classes (e.g., 6–10) to real class boundaries (5.5–10.5) before applying interpolation formulas.</li>
+          </ul>
+        </div>
+
+        <div class="lecture-card">
+          <span class="lec-num">Lecture 6</span>
+          <h3>Skewness and Outliers</h3>
+          <ul>
+            <li>Skewness direction follows the longer tail; the mean is pulled toward the tail.</li>
+            <li>Outliers lie below Q₁ − 1.5·IQR or above Q₃ + 1.5·IQR.</li>
+          </ul>
+        </div>
+
+        <div class="lecture-card">
+          <span class="lec-num">Lecture 7</span>
+          <h3>Linear Transformation</h3>
+          <ul>
+            <li>For Y = aX + b, mean and median scale by a and shift by b.</li>
+            <li>Spread measures (SD, IQR) scale by |a| and ignore b; variance scales by a².</li>
+          </ul>
+        </div>
+
+        <div class="lecture-card">
+          <span class="lec-num">Lecture 8</span>
+          <h3>The Empirical Rule</h3>
+          <ul>
+            <li>For bell-shaped distributions: ~68% within 1 SD, ~95% within 2 SD, ~99.7% within 3 SD.</li>
+            <li>Use symmetry to find half-intervals and single-tail areas.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 3: WORKSHEETS (MULTIPLE CHOICE ONLY) -->
+  <section id="tab-worksheets" class="panel">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2 data-i18n="wsTitle">Multiple-Choice Worksheet (Circle / Select One Answer)</h2>
+          <p class="sub" data-i18n="wsSub">All questions are strictly multiple-choice (A, B, C, D) based on Lectures 1–8 with instant checking and step-by-step solutions.</p>
+        </div>
+        <span class="pill-tag" style="color:#6ee7b7; border-color:#10b981; background:rgba(16,185,129,0.12);">Multiple Choice (MCQ)</span>
+      </div>
+
+      <div class="mcq-meta-bar">
+        <div class="controls" style="margin-top:0;">
+          <label for="lectureFilter" style="font-weight:700; font-size:0.9rem;">Lecture:</label>
+          <select id="lectureFilter" onchange="applyLectureFilter()">
+            <option value="all">All Lectures (1–8)</option>
+            <option value="1">Lecture 1: Intro &amp; Data Types</option>
+            <option value="2">Lecture 2: Raw Centre &amp; Spread</option>
+            <option value="3">Lecture 3: Percentiles &amp; IQR</option>
+            <option value="4">Lecture 4: Grouped Mean &amp; SD</option>
+            <option value="5">Lecture 5: Grouped Median &amp; Mode</option>
+            <option value="6">Lecture 6: Skewness &amp; Outliers</option>
+            <option value="7">Lecture 7: Linear Transformation</option>
+            <option value="8">Lecture 8: Empirical Rule</option>
+          </select>
+        </div>
+        <div style="font-weight:800; color:#67e8f9;" id="wsProgressLabel">Question 1 of 16</div>
+        <div style="font-weight:800; color:#34d399;" id="wsScoreLabel">Score: 0 / 0</div>
+      </div>
+
+      <div class="question-box">
+        <div class="q-lecture-tag" id="mcqLectureTag">Lecture 1</div>
+        <div class="q-stem" id="mcqStem">Loading question...</div>
+      </div>
+
+      <div class="options-grid" id="mcqOptions"></div>
+
+      <div class="controls">
+        <button class="action emerald" onclick="checkMcqAnswer()">Check Answer</button>
+        <button class="action purple" onclick="toggleMcqSolution()">Show / Hide Solution</button>
+        <button class="action" onclick="nextMcqQuestion()">Next MCQ →</button>
+        <button class="action ghost" onclick="prevMcqQuestion()">← Previous</button>
+      </div>
+
+      <div id="mcqFeedback" style="margin-top:0.85rem; font-weight:700;"></div>
+      <div class="solution-box" id="mcqSolutionBox"></div>
+    </div>
+  </section>
+
+  <!-- STAGE 4: INTERACTIVE LABS -->
+  <section id="tab-labs" class="panel">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2>Interactive Data Shaping Lab (Stats Lab)</h2>
+          <p class="sub">Drag points along the number line, click to add points, or double-click a point to remove it. Watch Mean (x̄), Median (x̃), IQR, and SD (s) update live.</p>
+        </div>
+        <span class="pill-tag" style="color:#6ee7b7; border-color:#10b981; background:rgba(16,185,129,0.12);">Live Boxplot + ±1s</span>
+      </div>
+
+      <canvas id="labCanvas" width="1100" height="270"></canvas>
+
+      <div class="controls">
+        <button class="action emerald" onclick="resetLab()">Reset Sample</button>
+        <button class="action warn" onclick="addOutlier()">+ Right Outlier</button>
+        <button class="action pink" onclick="addLeftOutlier()">+ Left Outlier</button>
+        <button class="action purple" onclick="generateSymmetric()">Symmetric Set</button>
+        <button class="action ghost" onclick="addRandomPoint()">+ Random Point</button>
+        <span id="skewBadge" style="margin-inline-start:auto; font-weight:800; color:#fbbf24;">Shape: Nearly Symmetric</span>
+      </div>
+
+      <div class="grid-4" style="margin-top:1.15rem;">
+        <div class="stat-box"><div class="lbl">Sample Size (n)</div><div class="val" id="statN">8</div></div>
+        <div class="stat-box"><div class="lbl">Mean (x̄)</div><div class="val" id="statMean" style="color:var(--secondary);">50.0</div></div>
+        <div class="stat-box"><div class="lbl">Median (x̃)</div><div class="val" id="statMedian" style="color:var(--accent);">50.0</div></div>
+        <div class="stat-box"><div class="lbl">SD (s) / IQR</div><div class="val" id="statSD" style="color:var(--pink); font-size:1.35rem;">14.1 / 21.0</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2>Sampling Distribution Lab (Central Limit Intuition)</h2>
+          <p class="sub">Draw repeated random samples of size n from a right-skewed population and inspect the distribution of sample means (x̄).</p>
+        </div>
+        <span class="pill-tag" style="color:#67e8f9; border-color:#06b6d4; background:rgba(6,182,212,0.12);">CLT Lab</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <div class="slider-group">
+          <label><span>Sample Size (n)</span><strong id="sampleNVal">15</strong></label>
+          <input type="range" id="sampleNSlider" min="2" max="50" value="15" oninput="updateSampleNLabel()">
+        </div>
+        <div class="controls" style="margin-top:0;">
+          <button class="action emerald" onclick="drawSamples(25)">Draw 25 Samples</button>
+          <button class="action" onclick="drawSamples(100)">Draw 100 Samples</button>
+          <button class="action ghost" onclick="clearSamples()">Clear</button>
+        </div>
+      </div>
+
+      <canvas id="sampCanvas" width="1100" height="200"></canvas>
+
+      <div class="grid-3" style="margin-top:1rem;">
+        <div class="stat-box"><div class="lbl">Samples Drawn</div><div class="val" id="sampCount">0</div></div>
+        <div class="stat-box"><div class="lbl">Mean of x̄</div><div class="val" id="sampGrandMean" style="color:var(--secondary);">—</div></div>
+        <div class="stat-box"><div class="lbl">Std. Error (SE)</div><div class="val" id="sampSE" style="color:var(--accent);">—</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 5: STATISTICAL GAMES -->
+  <section id="tab-games" class="panel">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2 data-i18n="gTitle">Interactive Statistics Games</h2>
+          <p class="sub" data-i18n="gSub">Play two interactive statistical games: Bell Curve Target Quest and Data Type &amp; Outlier Speed Challenge.</p>
+        </div>
+        <span class="pill-tag" style="color:#f9a8d4; border-color:#ec4899; background:rgba(236,72,153,0.12);">2 Mini-Games</span>
+      </div>
+
+      <!-- Game 1: Bell Curve Quest -->
+      <div class="game-card" style="margin-bottom:1.25rem;">
+        <h3>Game 1: Bell Curve Probability Quest</h3>
+        <p class="sub" style="margin-bottom:0.8rem;">Adjust μ, σ, X₁, and X₂ to match the target probability area under the normal curve.</p>
+
+        <canvas id="bellCanvas" width="1100" height="260"></canvas>
+
+        <div class="grid-4" style="margin-top:1rem;">
+          <div class="slider-group">
+            <label><span>Mean (μ)</span><strong id="muVal">100</strong></label>
+            <input type="range" id="muSlider" min="50" max="150" value="100" oninput="drawBell()">
+          </div>
+          <div class="slider-group">
+            <label><span>Std. Dev (σ)</span><strong id="sdVal">15</strong></label>
+            <input type="range" id="sdSlider" min="5" max="30" value="15" oninput="drawBell()">
+          </div>
+          <div class="slider-group">
+            <label><span>Lower (X₁)</span><strong id="x1Val">85</strong></label>
+            <input type="range" id="x1Slider" min="20" max="180" value="85" oninput="drawBell()">
+          </div>
+          <div class="slider-group">
+            <label><span>Upper (X₂)</span><strong id="x2Val">115</strong></label>
+            <input type="range" id="x2Slider" min="20" max="180" value="115" oninput="drawBell()">
+          </div>
+        </div>
+
+        <div class="quest-banner">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+            <div>
+              <strong style="color:#c4b5fd;" id="questTargetLabel">Target Area: ~95.45% (±2σ)</strong>
+              <p id="questPrompt" style="font-size:0.93rem; margin-top:0.2rem;">Set X₁ and X₂ so shaded probability is close to 95.45%, then check.</p>
+            </div>
+            <div class="controls" style="margin-top:0;">
+              <span class="badge" id="probVal">68.27%</span>
+              <button class="action purple" onclick="checkQuest()">Check Quest</button>
+              <button class="action ghost" onclick="newQuestChallenge()">New Target</button>
+            </div>
+          </div>
+          <div id="questStatus" style="margin-top:0.6rem; font-weight:700; font-size:0.92rem;"></div>
+        </div>
+      </div>
+
+      <!-- Game 2: Rapid Classification & Outlier Blitz -->
+      <div class="game-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+          <h3>Game 2: Rapid Classification &amp; Skewness Blitz</h3>
+          <span class="badge" id="blitzScoreBadge">Game Score: 0</span>
+        </div>
+        <p id="blitzPrompt" style="font-size:1.02rem; font-weight:700; margin-bottom:0.85rem;">Loading blitz round...</p>
+        <div class="controls" id="blitzChoices" style="margin-top:0;"></div>
+        <div id="blitzFeedback" style="margin-top:0.75rem; font-weight:700;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="footerText">StatSphere • Interactive Statistics Hub — Dr. Islam Waleed Alsaraireh, Aqaba University of Technology</span>
+</footer>
+
+<script>
+// --- LANGUAGE & HORIZONTAL PROGRESSION ---
+let lang = 'en';
+
+const i18n = {
+  en: {
+    topBadge: 'Interactive Statistics Hub • Formulas, Summaries, Worksheets, Labs & Games',
+    sFormulas: 'Formulas',
+    sSummaries: 'Summaries',
+    sWorksheets: 'Worksheets (MCQ)',
+    sLabs: 'Interactive Labs',
+    sGames: 'Stat Games',
+    fTitle: 'Statistics Formula Reference (Lectures 1–8)',
+    fSub: 'All essential formulas for raw data, percentiles & IQR, grouped data, skewness & outliers, linear transformations, and the empirical rule.',
+    f1Title: 'Raw Mean, Range & Variance',
+    f1Note: 'Sample variance divides by n − 1; population variance divides by N. Standard deviation is the square root of variance.',
+    f2Title: 'Percentiles, Quartiles & IQR',
+    f2Note: 'If i is an integer, average the i-th and (i+1)-th values; if not an integer, round up to the next integer position.',
+    f3Title: 'Grouped Mean, Median & Mode',
+    f3Note: 'Convert gapped classes to real boundaries first. Mode ≈ L + [d₁ / (d₁ + d₂)] × h where d₁ = f_m − f_prev and d₂ = f_m − f_next.',
+    f4Title: 'Outlier Fences & Skewness',
+    f4Note: 'Points outside the fences are outliers. Right-skewed: Mean > Median; Left-skewed: Mean < Median.',
+    f5Title: 'Linear Transformation (Y = aX + b)',
+    f5Note: 'Shift b affects center & percentiles, never spread (SD, IQR, Range, Variance). For negative a, IQR(Y) = |a|·IQR(X).',
+    f6Title: 'Empirical Rule (Bell-Shaped Data)',
+    f6Note: 'Half-bell (mean to ±kσ) is half of the symmetric interval: 34%, 47.5%, and 49.85%. Above μ + 2σ is 2.5%.',
+    sumTitle: 'Lecture Summaries (Lectures 1–8)',
+    sumSub: 'Concise study summaries covering every lecture in the midterm worksheet curriculum.',
+    wsTitle: 'Multiple-Choice Worksheet (Circle / Select One Answer)',
+    wsSub: 'All questions are strictly multiple-choice (A, B, C, D) based on Lectures 1–8 with instant checking and step-by-step solutions.',
+    gTitle: 'Interactive Statistics Games',
+    gSub: 'Play two interactive statistical games: Bell Curve Target Quest and Data Type & Outlier Speed Challenge.',
+    footerText: 'StatSphere • Interactive Statistics Hub — Dr. Islam Waleed Alsaraireh, Aqaba University of Technology'
+  },
+  ar: {
+    topBadge: 'منصة الإحصاء التفاعلية • القوانين، الملخصات، أوراق العمل، المختبرات والألعاب',
+    sFormulas: 'القوانين',
+    sSummaries: 'الملخصات',
+    sWorksheets: 'أوراق العمل (اختيار من متعدد)',
+    sLabs: 'المختبرات التفاعلية',
+    sGames: 'الألعاب الإحصائية',
+    fTitle: 'مرجع قوانين الإحصاء (المحاضرات 1–8)',
+    fSub: 'القوانين الأساسية للبيانات الخام، والمئينات والمدى الربيعي، والبيانات المبوبة، والالتواء والقيم المتطرفة، والتحويل الخطي، والقاعدة التجريبية.',
+    f1Title: 'الوسط الخام والمدى والتباين',
+    f1Note: 'تباين العينة يقسم على n − 1 وتباين المجتمع على N. الانحراف المعياري هو الجذر التربيعي للتباين.',
+    f2Title: 'المئينات والربيعيات والمدى الربيعي IQR',
+    f2Note: 'رتّب البيانات تصاعدياً واحسب i = (P / 100) × n. إذا كان i عدداً صحيحاً نأخذ متوسط الرتبتين i و i+1، وإلا نرفع لأقرب عدد صحيح أعلى.',
+    f3Title: 'الوسط والوسيط والمنوال للبيانات المبوبة',
+    f3Note: 'حوّل الفئات ذات الفجوات إلى حدود فعلية أولاً قبل تطبيق صيغ الوسيط والمنوال للفئات.',
+    f4Title: 'حدود القيم المتطرفة والالتواء',
+    f4Note: 'القيم خارج الحدود تُعد متطرفة. الالتواء الموجب (اليميني): الوسط > الوسيط؛ والالتواء السالب (اليساري): الوسط < الوسيط.',
+    f5Title: 'التحويل الخطي (Y = aX + b)',
+    f5Note: 'الإزاحة b تؤثر في المركز والمئينات ولا تغيّر التشتت (SD, IQR, Range, Variance). ولـ a السالبة نستخدم |a|.',
+    f6Title: 'القاعدة التجريبية (التوزيع الجرسي)',
+    f6Note: 'النسب التقريبية: 68% ضمن ±1σ، 95% ضمن ±2σ، 99.7% ضمن ±3σ. ونصف الجرس من الوسط إلى أحد الطرفين يساوي نصف النسبة.',
+    sumTitle: 'ملخصات المحاضرات (المحاضرات 1–8)',
+    sumSub: 'ملخصات مركزة تغطي محاور المحاضرات الثماني في أوراق العمل.',
+    wsTitle: 'أوراق عمل ضع دائرة (اختيار من متعدد)',
+    wsSub: 'جميع الأسئلة بنظام الاختيار من متعدد (A, B, C, D) مع تحقق فوري وشرح خطوة بخطوة.',
+    gTitle: 'الألعاب الإحصائية التفاعلية',
+    gSub: 'لعبتان تفاعليتان: تحدي منحنى الجرس الاحتمالي وتحدي التصنيف والالتواء السريع.',
+    footerText: 'StatSphere • منصة الإحصاء التفاعلية — د. إسلام وليد الصرايرة، جامعة العقبة للتكنولوجيا'
+  }
+};
+
+function toggleLang() {
+  lang = lang === 'en' ? 'ar' : 'en';
+  document.body.classList.toggle('rtl', lang === 'ar');
+  const dict = i18n[lang];
+  Object.keys(dict).forEach(k => {
+    const el = document.getElementById(k);
+    if (el) el.textContent = dict[k];
+  });
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+  renderMcqQuestion();
+  drawLab();
+  drawBell();
+  drawSamplesCanvas();
+}
+
+function goStep(tabId, stepNum, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.step-pill').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  if (btn) btn.classList.add('active');
+  document.getElementById('progressBar').style.width = (stepNum * 20) + '%';
+  if (tabId === 'labs') { drawLab(); drawSamplesCanvas(); }
+  if (tabId === 'games') { drawBell(); }
+}
+
+// --- STAGE 3: MCQ WORKSHEET BANK (16 Curated Multiple-Choice Questions Across Lectures 1-8) ---
+const mcqBank = [
+  {
+    lec: 1,
+    en: 'Q1. Which of the following is discrete quantitative data?',
+    ar: 'س1. أي مما يلي يُعد بيانات كمية منفصلة (Discrete Quantitative)؟',
+    options: ['A) Height of a student', 'B) Weight of a bag', 'C) Colour of a car', 'D) Number of students in a class'],
+    ans: 3,
+    sol: 'Discrete quantitative data consists of countable whole numbers (such as number of students in a class = 35).'
+  },
+  {
+    lec: 1,
+    en: 'Q2. A researcher selects 200 students out of 5,000 university students. What is the group of 200 students?',
+    ar: 'س2. اختار باحث 200 طالب من أصل 5000 طالب في الجامعة. ماذا نسمي مجموعة الـ 200 طالب؟',
+    options: ['A) A sample', 'B) The population', 'C) A parameter', 'D) A frequency'],
+    ans: 0,
+    sol: 'A subset selected from a larger population (5,000) is a sample (n = 200).'
+  },
+  {
+    lec: 2,
+    en: 'Q3. What is the median of the raw data: 14, 2, 11, 6, 9?',
+    ar: 'س3. ما قيمة الوسيط للبيانات الخام التالية: 14, 2, 11, 6, 9؟',
+    options: ['A) 8.4', 'B) 6', 'C) 11', 'D) 9'],
+    ans: 3,
+    sol: 'Sort ascending first: 2, 6, 9, 11, 14 (n = 5). The middle (3rd) value is 9.'
+  },
+  {
+    lec: 2,
+    en: 'Q4. When computing sample variance for raw data, we divide Σ(x − x̄)² by:',
+    ar: 'س4. عند حساب تباين العينة للبيانات الخام، نقسم مجموع مربعات الانحرافات Σ(x − x̄)² على:',
+    options: ['A) n', 'B) n + 1', 'C) n − 1', 'D) n²'],
+    ans: 2,
+    sol: 'Unbiased sample variance divides by degrees of freedom n − 1.'
+  },
+  {
+    lec: 3,
+    en: 'Q5. For sorted data (n = 10): 3, 5, 7, 9, 10, 12, 15, 18, 22, 25, find Q1 (25th percentile) using i = (P/100)·n.',
+    ar: 'س5. للبيانات المرتبة (n = 10): 3, 5, 7, 9, 10, 12, 15, 18, 22, 25، أوجد الربيع الأول Q1 باستخدام i = (P/100)·n.',
+    options: ['A) 5', 'B) 6', 'C) 9', 'D) 7'],
+    ans: 3,
+    sol: 'i = 0.25 × 10 = 2.5 (not whole), so round up to the 3rd value, which is 7.'
+  },
+  {
+    lec: 3,
+    en: 'Q6. Using the same sorted data (Q1 = 7, Q3 = 18), what is the interquartile range (IQR)?',
+    ar: 'س6. بالاعتماد على البيانات نفسها حيث Q1 = 7 و Q3 = 18، ما قيمة المدى الربيعي IQR؟',
+    options: ['A) 8', 'B) 12', 'C) 15', 'D) 11'],
+    ans: 3,
+    sol: 'IQR = Q3 − Q1 = 18 − 7 = 11.'
+  },
+  {
+    lec: 4,
+    en: 'Q7. What is the midpoint of the grouped class 20 − 30?',
+    ar: 'س7. ما مركز الفئة (Midpoint) للفئة 20 − 30؟',
+    options: ['A) 25', 'B) 20', 'C) 30', 'D) 50'],
+    ans: 0,
+    sol: 'Midpoint = (20 + 30) / 2 = 25.'
+  },
+  {
+    lec: 4,
+    en: 'Q8. Class A has SD = 3.2 and Class B has SD = 6.1 on the same exam. Which class has more consistent scores?',
+    ar: 'س8. انحراف الشعبة A يساوي 3.2 وانحراف الشعبة B يساوي 6.1 في الاختبار نفسه. أي شعبة أكثر تجانساً في الدرجات؟',
+    options: ['A) Class B (larger SD)', 'B) Class A (smaller SD)', 'C) Both equally consistent', 'D) Cannot be determined'],
+    ans: 1,
+    sol: 'A smaller standard deviation indicates scores are closer together (more consistent).'
+  },
+  {
+    lec: 5,
+    en: 'Q9. Classes have gaps: 1−5, 6−10, 11−15, 16−20. For class 6−10, what are the real lower boundary L and class width h?',
+    ar: 'س9. فئات ذات فجوات: 1−5, 6−10, 11−15, 16−20. للفئة 6−10، ما الحد الأدنى الفعلي L وطول الفئة h؟',
+    options: ['A) L = 5.5, h = 5', 'B) L = 6, h = 4', 'C) L = 5.5, h = 4', 'D) L = 6, h = 5'],
+    ans: 0,
+    sol: 'Real boundaries for 6−10 are 5.5 to 10.5, so L = 5.5 and h = 10.5 − 5.5 = 5.'
+  },
+  {
+    lec: 5,
+    en: 'Q10. In a grouped distribution (N = 30) with cumulative frequencies cf: 2, 7, 18, 26, 30, which class is the median class?',
+    ar: 'س10. في توزيع تكراري (N = 30) بتكرارات متجمعة cf: 2, 7, 18, 26, 30، ما هي فئة الوسيط؟',
+    options: ['A) 3rd class (cf = 18)', 'B) 2nd class (cf = 7)', 'C) 4th class (cf = 26)', 'D) 5th class (cf = 30)'],
+    ans: 0,
+    sol: 'N / 2 = 15; the first cumulative frequency ≥ 15 is 18 (the 3rd class).'
+  },
+  {
+    lec: 6,
+    en: 'Q11. A dataset has Mean = 45 and Median = 50. What is the shape of the distribution?',
+    ar: 'س11. بيانات وسطها الحسابي 45 ووسيطها 50. ما شكل التوزيع؟',
+    options: ['A) Right-skewed', 'B) Left-skewed', 'C) Symmetric', 'D) Uniform'],
+    ans: 1,
+    sol: 'Mean (45) < Median (50), meaning the tail pulls toward the left (left-skewed).'
+  },
+  {
+    lec: 6,
+    en: 'Q12. In the 1.5 × IQR outlier rule, fences are computed from:',
+    ar: 'س12. في قاعدة (1.5 × IQR) للكشف عن القيم المتطرفة، تُحسب الحدود من:',
+    options: ['A) The mean', 'B) Q1 and Q3', 'C) The median', 'D) Min and Max'],
+    ans: 1,
+    sol: 'Lower fence = Q1 − 1.5·IQR and Upper fence = Q3 + 1.5·IQR.'
+  },
+  {
+    lec: 7,
+    en: 'Q13. Sample X has mean 10. If Y = 2X + 5, what is the mean of Y?',
+    ar: 'س13. إذا كان وسط X يساوي 10، وكانت Y = 2X + 5، فما وسط Y؟',
+    options: ['A) 30', 'B) 25', 'C) 20', 'D) 15'],
+    ans: 1,
+    sol: 'Mean(Y) = 2(10) + 5 = 25.'
+  },
+  {
+    lec: 7,
+    en: 'Q14. Standard deviation of X is 4. If Y = −3X + 4, what is the standard deviation of Y?',
+    ar: 'س14. إذا كان الانحراف المعياري لـ X يساوي 4، وكانت Y = −3X + 4، فما الانحراف المعياري لـ Y؟',
+    options: ['A) −12', 'B) 16', 'C) 12', 'D) 8'],
+    ans: 2,
+    sol: 'SD(Y) = |−3| × 4 = 12 (standard deviation is always non-negative).'
+  },
+  {
+    lec: 8,
+    en: 'Q15. For a bell-shaped distribution with mean 50 and SD 5, about what percentage lies between 40 and 60?',
+    ar: 'س15. لتوزيع جرسي وسطه 50 وانحرافه المعياري 5، ما النسبة التقريبية للبيانات بين 40 و 60؟',
+    options: ['A) 47.5%', 'B) 68%', 'C) 95%', 'D) 99.7%'],
+    ans: 2,
+    sol: '40 and 60 equal 50 ± 10 = μ ± 2σ, which covers about 95% by the Empirical Rule.'
+  },
+  {
+    lec: 8,
+    en: 'Q16. For the same bell-shaped distribution (mean = 50, SD = 5), about what percentage lies above 60?',
+    ar: 'س16. للتوزيع الجرسي نفسه (الوسط = 50 والانحراف = 5)، ما النسبة التقريبية للقيم الأكبر من 60؟',
+    options: ['A) 2.5%', 'B) 5%', 'C) 16%', 'D) 34%'],
+    ans: 0,
+    sol: '60 is μ + 2σ. Outside ±2σ is 5%, split across two tails → 2.5% above 60.'
+  }
+];
+
+let filteredMcqs = [...mcqBank];
+let mcqIdx = 0;
+let selectedOpt = null;
+let mcqAttemptedIds = new Set();
+let mcqCorrectIds = new Set();
+
+function applyLectureFilter() {
+  const val = document.getElementById('lectureFilter').value;
+  filteredMcqs = val === 'all' ? [...mcqBank] : mcqBank.filter(q => String(q.lec) === val);
+  mcqIdx = 0;
+  selectedOpt = null;
+  renderMcqQuestion();
+}
+
+function renderMcqQuestion() {
+  const q = filteredMcqs[mcqIdx];
+  if (!q) return;
+  selectedOpt = null;
+  document.getElementById('mcqFeedback').textContent = '';
+  document.getElementById('mcqSolutionBox').style.display = 'none';
+  document.getElementById('mcqSolutionBox').textContent = q.sol;
+
+  document.getElementById('wsProgressLabel').textContent =
+    lang === 'ar'
+      ? `سؤال ${mcqIdx + 1} من ${filteredMcqs.length}`
+      : `Question ${mcqIdx + 1} of ${filteredMcqs.length}`;
+
+  document.getElementById('wsScoreLabel').textContent =
+    lang === 'ar'
+      ? `النتيجة: ${mcqCorrectIds.size} / ${mcqAttemptedIds.size}`
+      : `Score: ${mcqCorrectIds.size} / ${mcqAttemptedIds.size}`;
+
+  document.getElementById('mcqLectureTag').textContent =
+    lang === 'ar' ? `المحاضرة ${q.lec} • اختيار من متعدد` : `Lecture ${q.lec} • Multiple Choice`;
+
+  document.getElementById('mcqStem').textContent = lang === 'ar' ? q.ar : q.en;
+
+  const optContainer = document.getElementById('mcqOptions');
+  optContainer.innerHTML = '';
+  q.options.forEach((optText, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = optText;
+    btn.onclick = () => {
+      document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedOpt = i;
+    };
+    optContainer.appendChild(btn);
+  });
+}
+
+function checkMcqAnswer() {
+  const q = filteredMcqs[mcqIdx];
+  const fb = document.getElementById('mcqFeedback');
+  if (selectedOpt === null) {
+    fb.textContent = lang === 'ar' ? 'يرجى اختيار أحد الخيارات أولاً.' : 'Please select an option first.';
+    fb.style.color = '#fbbf24';
+    return;
+  }
+  mcqAttemptedIds.add(q.en);
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach((b, i) => {
+    b.classList.remove('correct', 'wrong');
+    if (i === q.ans) b.classList.add('correct');
+    else if (i === selectedOpt) b.classList.add('wrong');
+  });
+
+  if (selectedOpt === q.ans) {
+    mcqCorrectIds.add(q.en);
+    fb.textContent = lang === 'ar' ? 'إجابة صحيحة!' : 'Correct choice!';
+    fb.style.color = '#34d399';
+  } else {
+    mcqCorrectIds.delete(q.en);
+    fb.textContent = lang === 'ar' ? 'إجابة غير دقيقة — راجع الشرح أدناه.' : 'Not quite — review the solution below.';
+    fb.style.color = '#f472b6';
+    document.getElementById('mcqSolutionBox').style.display = 'block';
+  }
+
+  document.getElementById('wsScoreLabel').textContent =
+    lang === 'ar'
+      ? `النتيجة: ${mcqCorrectIds.size} / ${mcqAttemptedIds.size}`
+      : `Score: ${mcqCorrectIds.size} / ${mcqAttemptedIds.size}`;
+}
+
+function toggleMcqSolution() {
+  const box = document.getElementById('mcqSolutionBox');
+  box.style.display = box.style.display === 'block' ? 'none' : 'block';
+}
+
+function nextMcqQuestion() {
+  mcqIdx = (mcqIdx + 1) % filteredMcqs.length;
+  renderMcqQuestion();
+}
+
+function prevMcqQuestion() {
+  mcqIdx = (mcqIdx - 1 + filteredMcqs.length) % filteredMcqs.length;
+  renderMcqQuestion();
+}
+
+// --- STAGE 4: DATA LAB + SAMPLING LAB ---
+const labCanvas = document.getElementById('labCanvas');
+const lctx = labCanvas.getContext('2d');
+let points = [25, 38, 44, 48, 52, 56, 62, 75];
+let dragIndex = -1;
+const pad = 65;
+
+function valToX(v) { return pad + (v / 100) * (labCanvas.width - 2 * pad); }
+function xToVal(x) { return Math.max(0, Math.min(100, ((x - pad) / (labCanvas.width - 2 * pad)) * 100)); }
+
+function percentile(sortedArr, p) {
+  const idx = (sortedArr.length - 1) * p;
+  const lo = Math.floor(idx), hi = Math.ceil(idx);
+  return lo === hi ? sortedArr[lo] : sortedArr[lo] + (sortedArr[hi] - sortedArr[lo]) * (idx - lo);
+}
+
+function computeStats(arr) {
+  const s = [...arr].sort((a, b) => a - b);
+  const n = s.length;
+  const mean = s.reduce((a, b) => a + b, 0) / n;
+  const median = percentile(s, 0.5);
+  const sd = Math.sqrt(n > 1 ? s.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / (n - 1) : 0);
+  const iqr = percentile(s, 0.75) - percentile(s, 0.25);
+  return { s, n, mean, median, sd, iqr, q1: percentile(s, 0.25), q3: percentile(s, 0.75), min: s[0], max: s[n - 1] };
+}
+
+function drawLab() {
+  lctx.clearRect(0, 0, labCanvas.width, labCanvas.height);
+  const st = computeStats(points);
+  const axisY = 195;
+
+  lctx.fillStyle = 'rgba(139, 92, 246, 0.14)';
+  lctx.fillRect(valToX(Math.max(0, st.mean - st.sd)), 35, Math.max(2, valToX(Math.min(100, st.mean + st.sd)) - valToX(Math.max(0, st.mean - st.sd))), axisY - 35);
+
+  lctx.strokeStyle = '#475569';
+  lctx.lineWidth = 2;
+  lctx.beginPath();
+  lctx.moveTo(pad, axisY);
+  lctx.lineTo(labCanvas.width - pad, axisY);
+  lctx.stroke();
+
+  for (let t = 0; t <= 100; t += 10) {
+    const x = valToX(t);
+    lctx.beginPath(); lctx.moveTo(x, axisY - 6); lctx.lineTo(x, axisY + 6); lctx.stroke();
+    lctx.fillStyle = '#94a3b8'; lctx.font = '12px sans-serif'; lctx.textAlign = 'center';
+    lctx.fillText(t, x, axisY + 22);
+  }
+
+  const boxY = 62, boxH = 34;
+  lctx.fillStyle = 'rgba(6, 182, 212, 0.24)';
+  lctx.strokeStyle = '#06b6d4';
+  lctx.fillRect(valToX(st.q1), boxY, Math.max(4, valToX(st.q3) - valToX(st.q1)), boxH);
+  lctx.strokeRect(valToX(st.q1), boxY, Math.max(4, valToX(st.q3) - valToX(st.q1)), boxH);
+
+  lctx.strokeStyle = '#f59e0b';
+  lctx.lineWidth = 3;
+  lctx.beginPath(); lctx.moveTo(valToX(st.median), boxY - 4); lctx.lineTo(valToX(st.median), boxY + boxH + 4); lctx.stroke();
+
+  points.forEach((v, idx) => {
+    lctx.beginPath();
+    lctx.arc(valToX(v), axisY, 10, 0, Math.PI * 2);
+    lctx.fillStyle = idx === dragIndex ? '#ec4899' : '#10b981';
+    lctx.fill();
+    lctx.lineWidth = 2; lctx.strokeStyle = '#f8fafc'; lctx.stroke();
+  });
+
+  document.getElementById('statN').textContent = st.n;
+  document.getElementById('statMean').textContent = st.mean.toFixed(1);
+  document.getElementById('statMedian').textContent = st.median.toFixed(1);
+  document.getElementById('statSD').textContent = `${st.sd.toFixed(1)} / ${st.iqr.toFixed(1)}`;
+
+  const diff = st.mean - st.median;
+  const badge = document.getElementById('skewBadge');
+  if (Math.abs(diff) < 1.5) badge.textContent = 'Shape: Nearly Symmetric';
+  else if (diff > 0) badge.textContent = 'Shape: Right-Skewed (Mean > Median)';
+  else badge.textContent = 'Shape: Left-Skewed (Mean < Median)';
+}
+
+labCanvas.addEventListener('mousedown', e => {
+  const r = labCanvas.getBoundingClientRect();
+  const mx = (e.clientX - r.left) * (labCanvas.width / r.width);
+  const my = (e.clientY - r.top) * (labCanvas.height / r.height);
+  for (let i = 0; i < points.length; i++) {
+    if (Math.hypot(mx - valToX(points[i]), my - 195) < 16) { dragIndex = i; return; }
+  }
+  if (Math.abs(my - 195) < 35 && points.length < 24) { points.push(Math.round(xToVal(mx))); drawLab(); }
+});
+labCanvas.addEventListener('mousemove', e => {
+  if (dragIndex === -1) return;
+  const r = labCanvas.getBoundingClientRect();
+  points[dragIndex] = Math.round(xToVal((e.clientX - r.left) * (labCanvas.width / r.width)) * 10) / 10;
+  drawLab();
+});
+window.addEventListener('mouseup', () => { dragIndex = -1; });
+labCanvas.addEventListener('dblclick', e => {
+  if (points.length <= 3) return;
+  const r = labCanvas.getBoundingClientRect();
+  const mx = (e.clientX - r.left) * (labCanvas.width / r.width);
+  for (let i = 0; i < points.length; i++) {
+    if (Math.abs(mx - valToX(points[i])) < 16) { points.splice(i, 1); drawLab(); return; }
+  }
+});
+function resetLab() { points = [25, 38, 44, 48, 52, 56, 62, 75]; drawLab(); }
+function addOutlier() { if (points.length < 24) { points.push(98); drawLab(); } }
+function addLeftOutlier() { if (points.length < 24) { points.push(4); drawLab(); } }
+function generateSymmetric() { points = [20, 30, 40, 45, 55, 60, 70, 80]; drawLab(); }
+function addRandomPoint() { if (points.length < 24) { points.push(Math.floor(Math.random() * 96) + 2); drawLab(); } }
+
+const sampCanvas = document.getElementById('sampCanvas');
+const sctx = sampCanvas.getContext('2d');
+let sampleMeans = [];
+function updateSampleNLabel() { document.getElementById('sampleNVal').textContent = document.getElementById('sampleNSlider').value; }
+function drawSamples(count) {
+  const n = parseInt(document.getElementById('sampleNSlider').value, 10);
+  for (let k = 0; k < count; k++) {
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += 10 + 80 * Math.pow(Math.random(), 2.2);
+    sampleMeans.push(sum / n);
+  }
+  drawSamplesCanvas();
+}
+function clearSamples() { sampleMeans = []; drawSamplesCanvas(); }
+function drawSamplesCanvas() {
+  sctx.clearRect(0, 0, sampCanvas.width, sampCanvas.height);
+  const bins = 24, counts = new Array(bins).fill(0);
+  sampleMeans.forEach(m => {
+    const idx = Math.min(bins - 1, Math.max(0, Math.floor(((m - 10) / 80) * bins)));
+    counts[idx]++;
+  });
+  const maxC = Math.max(1, ...counts), bw = (sampCanvas.width - 100) / bins;
+  counts.forEach((c, i) => {
+    const h = (c / maxC) * 130;
+    sctx.fillStyle = i % 2 === 0 ? '#06b6d4' : '#8b5cf6';
+    sctx.fillRect(50 + i * bw + 2, 165 - h, Math.max(4, bw - 4), h);
+  });
+  document.getElementById('sampCount').textContent = sampleMeans.length;
+  if (sampleMeans.length > 0) {
+    const gm = sampleMeans.reduce((a, b) => a + b, 0) / sampleMeans.length;
+    const v = sampleMeans.length > 1 ? sampleMeans.reduce((acc, x) => acc + Math.pow(x - gm, 2), 0) / (sampleMeans.length - 1) : 0;
+    document.getElementById('sampGrandMean').textContent = gm.toFixed(1);
+    document.getElementById('sampSE').textContent = Math.sqrt(v).toFixed(2);
+  } else {
+    document.getElementById('sampGrandMean').textContent = '—';
+    document.getElementById('sampSE').textContent = '—';
+  }
+}
+
+// --- STAGE 5: GAMES (BELL QUEST + BLITZ) ---
+const bellCanvas = document.getElementById('bellCanvas');
+const bctx = bellCanvas.getContext('2d');
+let questTarget = 95.45;
+
+function normalPDF(x, mu, sd) { return (1 / (sd * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mu) / sd, 2)); }
+function erf(x) {
+  const sign = x >= 0 ? 1 : -1; x = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return sign * y;
+}
+function normalCDF(x, mu, sd) { return 0.5 * (1 + erf((x - mu) / (sd * Math.sqrt(2)))); }
+
+function drawBell() {
+  const mu = parseFloat(document.getElementById('muSlider').value);
+  const sd = parseFloat(document.getElementById('sdSlider').value);
+  let x1 = parseFloat(document.getElementById('x1Slider').value);
+  let x2 = parseFloat(document.getElementById('x2Slider').value);
+  if (x1 > x2) [x1, x2] = [x2, x1];
+
+  document.getElementById('muVal').textContent = mu;
+  document.getElementById('sdVal').textContent = sd;
+  document.getElementById('x1Val').textContent = x1;
+  document.getElementById('x2Val').textContent = x2;
+
+  bctx.clearRect(0, 0, bellCanvas.width, bellCanvas.height);
+  const minX = 10, maxX = 190, baseY = 225, peakH = 175, maxP = normalPDF(mu, mu, sd);
+  const mx = v => 55 + ((v - minX) / (maxX - minX)) * (bellCanvas.width - 110);
+  const my = y => baseY - (y / maxP) * peakH;
+
+  bctx.fillStyle = 'rgba(16, 185, 129, 0.34)';
+  bctx.beginPath();
+  bctx.moveTo(mx(x1), baseY);
+  for (let v = x1; v <= x2; v += 0.5) bctx.lineTo(mx(v), my(normalPDF(v, mu, sd)));
+  bctx.lineTo(mx(x2), baseY);
+  bctx.closePath(); bctx.fill();
+
+  bctx.strokeStyle = '#06b6d4'; bctx.lineWidth = 3; bctx.beginPath();
+  for (let v = minX; v <= maxX; v += 0.5) {
+    const px = mx(v), py = my(normalPDF(v, mu, sd));
+    if (v === minX) bctx.moveTo(px, py); else bctx.lineTo(px, py);
+  }
+  bctx.stroke();
+
+  const prob = (normalCDF(x2, mu, sd) - normalCDF(x1, mu, sd)) * 100;
+  document.getElementById('probVal').textContent = prob.toFixed(2) + '%';
+}
+
+const questList = [95.45, 68.27, 99.73, 50.0];
+let qPointer = 0;
+function newQuestChallenge() {
+  qPointer = (qPointer + 1) % questList.length;
+  questTarget = questList[qPointer];
+  document.getElementById('questTargetLabel').textContent = `Target Area: ~${questTarget}%`;
+  document.getElementById('questPrompt').textContent = `Adjust X₁ and X₂ so shaded probability is close to ${questTarget}%, then click Check Quest.`;
+  document.getElementById('questStatus').textContent = '';
+}
+function checkQuest() {
+  const cur = parseFloat(document.getElementById('probVal').textContent);
+  const st = document.getElementById('questStatus');
+  if (Math.abs(cur - questTarget) <= 2.0) {
+    st.textContent = `Target matched! Shaded probability is ${cur}% (Target: ${questTarget}%).`;
+    st.style.color = '#34d399';
+  } else {
+    st.textContent = `Current shaded probability is ${cur}%, target is ${questTarget}%. Keep adjusting!`;
+    st.style.color = '#fbbf24';
+  }
+}
+
+// Blitz Game
+const blitzRounds = [
+  { q: 'Data has Mean = 62 and Median = 51. Shape?', opts: ['Right-Skewed', 'Left-Skewed', 'Symmetric'], ans: 0 },
+  { q: 'Variable: "Number of courses taken this semester"', opts: ['Qualitative', 'Discrete Quantitative', 'Continuous Quantitative'], ans: 1 },
+  { q: 'Variable: "Exact body weight in kg"', opts: ['Qualitative', 'Discrete Quantitative', 'Continuous Quantitative'], ans: 2 },
+  { q: 'Data has Mean = 28 and Median = 35. Shape?', opts: ['Right-Skewed', 'Left-Skewed', 'Symmetric'], ans: 1 }
+];
+let bIdx = 0, blitzScore = 0;
+function renderBlitz() {
+  const r = blitzRounds[bIdx % blitzRounds.length];
+  document.getElementById('blitzPrompt').textContent = r.q;
+  document.getElementById('blitzFeedback').textContent = '';
+  const box = document.getElementById('blitzChoices');
+  box.innerHTML = '';
+  r.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'action ghost';
+    btn.textContent = o;
+    btn.onclick = () => {
+      const fb = document.getElementById('blitzFeedback');
+      if (i === r.ans) {
+        blitzScore += 10;
+        document.getElementById('blitzScoreBadge').textContent = `Game Score: ${blitzScore}`;
+        fb.textContent = '+10 pts! Correct!';
+        fb.style.color = '#34d399';
+        setTimeout(() => { bIdx++; renderBlitz(); }, 650);
+      } else {
+        fb.textContent = 'Try another choice!';
+        fb.style.color = '#f472b6';
+      }
+    };
+    box.appendChild(btn);
+  });
+}
+
+// Init
+renderMcqQuestion();
+drawLab();
+drawSamplesCanvas();
+drawBell();
+renderBlitz();
+</script>
+</body>
+</html>
