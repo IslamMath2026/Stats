@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StatSphere — Interactive Statistics & Educational Research Platform</title>
+<style>
+  :root {
+    --bg: #070d1a;
+    --surface: #111c33;
+    --surface-2: #192847;
+    --surface-3: #22355c;
+    --primary: #10b981;
+    --secondary: #06b6d4;
+    --accent: #f59e0b;
+    --pink: #ec4899;
+    --purple: #8b5cf6;
+    --blue: #3b82f6;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #2b3f66;
+    --shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  body.rtl {
+    direction: rtl;
+  }
+
+  /* Header & Hero */
+  header {
+    background:
+      radial-gradient(circle at 12% 20%, rgba(16, 185, 129, 0.22), transparent 36%),
+      radial-gradient(circle at 88% 15%, rgba(139, 92, 246, 0.24), transparent 38%),
+      radial-gradient(circle at 75% 85%, rgba(236, 72, 153, 0.16), transparent 42%),
+      linear-gradient(135deg, #17153b 0%, #0b1326 55%, #06392c 100%);
+    padding: 2.2rem 1.5rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .top-bar {
+    max-width: 1200px;
+    margin: 0 auto 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(16, 185, 129, 0.14);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    padding: 0.3rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .lang-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--secondary);
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .lang-btn:hover {
+    background: var(--secondary);
+    color: #04202e;
+  }
+
+  .hero-center {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    letter-spacing: -0.6px;
+    margin-bottom: 0.5rem;
+  }
+
+  h1 span.grad {
+    background: linear-gradient(90deg, #10b981, #06b6d4, #8b5cf6, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    color: #cbd5e1;
+    max-width: 820px;
+    margin: 0 auto 1.4rem;
+    font-size: 1rem;
+  }
+
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .tab-btn {
+    background: rgba(25, 40, 71, 0.88);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.7rem 1.15rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: all 0.2s ease;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--secondary);
+    transform: translateY(-1px);
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(135deg, #10b981, #06b6d4);
+    color: #052019;
+    border-color: transparent;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+  }
+
+  main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
+  }
+
+  .panel {
+    display: none;
+    animation: fadeIn 0.28s ease;
+  }
+
+  .panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.6rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .card-header-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .card h2 {
+    font-size: 1.4rem;
+    color: #67e8f9;
+    margin-bottom: 0.25rem;
+  }
+
+  .card p.sub {
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+
+  .pill-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.1rem;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 1rem;
+  }
+
+  .stat-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .stat-box .lbl {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-weight: 700;
+  }
+
+  .stat-box .val {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: 0.25rem;
+  }
+
+  canvas {
+    width: 100%;
+    background: #080e1c;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: block;
+  }
+
+  #labCanvas {
+    cursor: crosshair;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    align-items: center;
+    margin-top: 1rem;
+  }
+
+  button.action {
+    background: var(--secondary);
+    color: #052536;
+    border: none;
+    padding: 0.58rem 1.05rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  button.action:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  button.action.emerald { background: var(--primary); color: #05261c; }
+  button.action.warn { background: var(--accent); color: #2b1700; }
+  button.action.purple { background: var(--purple); color: #ffffff; }
+  button.action.pink { background: var(--pink); color: #ffffff; }
+  button.action.ghost {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .slider-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .slider-group label {
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  select, input[type="number"], input[type="text"] {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.58rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+
+  .quest-banner {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(236, 72, 153, 0.14));
+    border: 1px solid rgba(139, 92, 246, 0.5);
+    border-radius: 14px;
+    padding: 1.1rem 1.25rem;
+    margin-top: 1.1rem;
+  }
+
+  .question-box {
+    background: #080e1c;
+    border-left: 4px solid var(--accent);
+    padding: 1.2rem;
+    border-radius: 12px;
+    font-size: 1.06rem;
+    margin-bottom: 1rem;
+  }
+
+  body.rtl .question-box {
+    border-left: none;
+    border-right: 4px solid var(--accent);
+  }
+
+  .hint-box {
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid var(--purple);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-top: 1rem;
+    display: none;
+  }
+
+  .hint-step {
+    margin-bottom: 0.55rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px dashed rgba(139, 92, 246, 0.35);
+    font-size: 0.95rem;
+  }
+
+  .hint-step:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .sub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .sub-tab {
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sub-tab.active {
+    background: var(--purple);
+    color: #fff;
+    border-color: var(--purple);
+  }
+
+  .bar-row {
+    margin-bottom: 0.95rem;
+  }
+
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.92rem;
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+  }
+
+  .bar-track {
+    background: #080e1c;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.55s ease;
+  }
+
+  .quote-card {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.14));
+    border: 1px solid var(--primary);
+    border-radius: 14px;
+    padding: 1.15rem;
+    margin-top: 1rem;
+  }
+
+  .mini-note {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-top: 0.65rem;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 2rem 1rem;
+    font-size: 0.88rem;
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <div class="badge" id="topBadge">StatSphere • Interactive Statistics & Research Ecosystem</div>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">العربية / English</button>
+  </div>
+  <div class="hero-center">
+    <h1 id="heroTitle">Stat<span class="grad">Sphere</span></h1>
+    <p class="hero-sub" id="heroSub">
+      An interactive learning and research platform combining live data manipulation labs, normal distribution probability &amp; quest simulations, step-by-step scaffolded question generators, and empirical findings (n = 32).
+    </p>
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="btn-lab" onclick="switchTab('lab', this)">1. Stats Lab &amp; Sampling</button>
+      <button class="tab-btn" id="btn-bell" onclick="switchTab('bell', this)">2. Bell Curve Lab &amp; Quest</button>
+      <button class="tab-btn" id="btn-gen" onclick="switchTab('gen', this)">3. Smart Generators &amp; AI Tutor</button>
+      <button class="tab-btn" id="btn-study" onclick="switchTab('study', this)">4. Research Analytics (n = 32)</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: STATS LAB + SAMPLING SIMULATOR -->
+  <section id="tab-lab" class="panel active">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2 id="labTitle">Interactive Data Shaping Lab (Stats Lab)</h2>
+          <p class="sub" id="labSub">Drag points along the number line, click to add points, or double-click a point to remove it. Observe real-time shifts in Mean (x̄), Median (x̃), IQR, SD (s), and ±1s spread.</p>
+        </div>
+        <span class="pill-tag" style="color:#6ee7b7; border-color:#10b981; background:rgba(16,185,129,0.12);" id="labTag">Live Boxplot + ±1s</span>
+      </div>
+
+      <canvas id="labCanvas" width="1100" height="280"></canvas>
+
+      <div class="controls">
+        <button class="action emerald" id="btnResetLab" onclick="resetLab()">Reset Sample</button>
+        <button class="action warn" id="btnOutlier" onclick="addOutlier()">+ Right Outlier</button>
+        <button class="action pink" id="btnLeftOutlier" onclick="addLeftOutlier()">+ Left Outlier</button>
+        <button class="action purple" id="btnSym" onclick="generateSymmetric()">Symmetric Set</button>
+        <button class="action ghost" id="btnCustomAdd" onclick="addRandomPoint()">+ Random Point</button>
+        <span id="skewBadge" style="margin-left:auto; font-weight:800; color:#fbbf24;">Shape: Nearly Symmetric</span>
+      </div>
+
+      <div class="grid-4" style="margin-top:1.25rem;">
+        <div class="stat-box"><div class="lbl" id="lblN">Sample Size (n)</div><div class="val" id="statN">8</div></div>
+        <div class="stat-box"><div class="lbl" id="lblMean">Mean (x̄)</div><div class="val" id="statMean" style="color:var(--secondary);">50.0</div></div>
+        <div class="stat-box"><div class="lbl" id="lblMedian">Median (x̃)</div><div class="val" id="statMedian" style="color:var(--accent);">50.0</div></div>
+        <div class="stat-box"><div class="lbl" id="lblSD">Std. Dev (s) / IQR</div><div class="val" id="statSD" style="color:var(--pink); font-size:1.35rem;">14.1 / 21.0</div></div>
+      </div>
+
+      <div class="mini-note" id="labInsight">
+        Notice how an extreme outlier pulls the Mean (x̄) much more strongly than the Median (x̃), while widening the shaded ±1s interval.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2 id="sampTitle">Sampling Distribution &amp; Central Limit Intuition</h2>
+          <p class="sub" id="sampSub">Draw repeated random samples of size n from a skewed population and watch the distribution of sample means (x̄) concentrate around μ.</p>
+        </div>
+        <span class="pill-tag" style="color:#67e8f9; border-color:#06b6d4; background:rgba(6,182,212,0.12);" id="sampTag">CLT Explorer</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <div class="slider-group">
+          <label><span id="lblSampleN">Sample Size per Draw (n)</span><strong id="sampleNVal">15</strong></label>
+          <input type="range" id="sampleNSlider" min="2" max="50" value="15" oninput="updateSampleNLabel()">
+        </div>
+        <div class="controls" style="margin-top:0; justify-content:flex-start;">
+          <button class="action emerald" onclick="drawSamples(25)">Draw 25 Samples</button>
+          <button class="action" onclick="drawSamples(100)">Draw 100 Samples</button>
+          <button class="action ghost" onclick="clearSamples()">Clear Samples</button>
+        </div>
+      </div>
+
+      <canvas id="sampCanvas" width="1100" height="210"></canvas>
+
+      <div class="grid-4" style="margin-top:1rem;">
+        <div class="stat-box"><div class="lbl" id="lblDraws">Samples Drawn</div><div class="val" id="sampCount">0</div></div>
+        <div class="stat-box"><div class="lbl" id="lblGrandMean">Mean of x̄</div><div class="val" id="sampGrandMean" style="color:var(--secondary);">—</div></div>
+        <div class="stat-box"><div class="lbl" id="lblSE">Std. Error (SE)</div><div class="val" id="sampSE" style="color:var(--accent);">—</div></div>
+        <div class="stat-box"><div class="lbl" id="lblPopSkew">Source Population</div><div class="val" id="sampPopType" style="font-size:1.15rem; color:var(--purple);">Right-Skewed</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: BELL CURVE SIMULATOR + QUEST -->
+  <section id="tab-bell" class="panel">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2 id="bellTitle">Bell Curve Lab &amp; Interactive Probability Quest</h2>
+          <p class="sub" id="bellSub">Explore normal curves, Z-scores, and shaded probabilities—or switch to Quest Mode to test your intuition against probability targets.</p>
+        </div>
+        <span class="pill-tag" style="color:#fcd34d; border-color:#f59e0b; background:rgba(245,158,11,0.12);" id="bellTag">PDF + Z-Score + Quest</span>
+      </div>
+
+      <canvas id="bellCanvas" width="1100" height="295"></canvas>
+
+      <div class="grid-4" style="margin-top:1.2rem;">
+        <div class="slider-group">
+          <label><span>Mean (μ)</span><strong id="muVal">100</strong></label>
+          <input type="range" id="muSlider" min="50" max="150" value="100" oninput="drawBell()">
+        </div>
+        <div class="slider-group">
+          <label><span>Std. Dev (σ)</span><strong id="sdVal">15</strong></label>
+          <input type="range" id="sdSlider" min="5" max="30" value="15" oninput="drawBell()">
+        </div>
+        <div class="slider-group">
+          <label><span>Lower (X₁)</span><strong id="x1Val">85</strong></label>
+          <input type="range" id="x1Slider" min="20" max="180" value="85" oninput="drawBell()">
+        </div>
+        <div class="slider-group">
+          <label><span>Upper (X₂)</span><strong id="x2Val">115</strong></label>
+          <input type="range" id="x2Slider" min="20" max="180" value="115" oninput="drawBell()">
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="action ghost" onclick="presetEmpirical(1)">Preset ±1σ (68.27%)</button>
+        <button class="action ghost" onclick="presetEmpirical(2)">Preset ±2σ (95.45%)</button>
+        <button class="action ghost" onclick="presetEmpirical(3)">Preset ±3σ (99.73%)</button>
+      </div>
+
+      <div class="grid-4" style="margin-top:1.1rem;">
+        <div class="stat-box"><div class="lbl" id="lblProb">Shaded Probability</div><div class="val" id="probVal">68.27%</div></div>
+        <div class="stat-box"><div class="lbl">Z₁ Score</div><div class="val" id="z1Val" style="color:var(--secondary);">-1.00</div></div>
+        <div class="stat-box"><div class="lbl">Z₂ Score</div><div class="val" id="z2Val" style="color:var(--accent);">+1.00</div></div>
+        <div class="stat-box"><div class="lbl" id="lblEmp">Empirical Match</div><div class="val" id="empVal" style="font-size:1.1rem; color:var(--purple);">Within ±1σ (~68%)</div></div>
+      </div>
+
+      <div class="quest-banner">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+          <div>
+            <strong style="color:#c4b5fd; font-size:1.05rem;" id="questHeading">Bell Curve Quest Challenge</strong>
+            <p id="questPrompt" style="font-size:0.95rem; margin-top:0.25rem;">Adjust X₁ and X₂ so the shaded area is approximately 95.45% (around μ = 100, σ = 15), then click Check Target.</p>
+          </div>
+          <div class="controls" style="margin-top:0;">
+            <button class="action purple" onclick="checkQuest()">Check Target</button>
+            <button class="action ghost" onclick="newQuestChallenge()">New Quest</button>
+          </div>
+        </div>
+        <div id="questStatus" style="margin-top:0.65rem; font-weight:700; font-size:0.93rem;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SMART GENERATORS + STEP-BY-STEP SCAFFOLDING + AI PROMPT BUILDER -->
+  <section id="tab-gen" class="panel">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2 id="genTitle">Smart Question Generators &amp; Step-by-Step Scaffolding</h2>
+          <p class="sub" id="genSub">Practice across Homework, Midterm, and Stats Pro tiers. Wrong answers unlock progressive step-by-step hints instead of abrupt answer reveals, lowering statistics anxiety.</p>
+        </div>
+        <span class="pill-tag" style="color:#f9a8d4; border-color:#ec4899; background:rgba(236,72,153,0.12);" id="genTag">3-Step Error Scaffolding</span>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-tier="homework" onclick="selectTier('homework', this)">Homework Generator</button>
+        <button class="sub-tab" data-tier="midterm" onclick="selectTier('midterm', this)">Midterm Practice</button>
+        <button class="sub-tab" data-tier="pro" onclick="selectTier('pro', this)">Stats Pro</button>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:1rem;">
+        <div class="stat-box"><div class="lbl" id="lblAttempted">Attempted</div><div class="val" id="qAttempted">0</div></div>
+        <div class="stat-box"><div class="lbl" id="lblCorrect">Solved Correctly</div><div class="val" id="qCorrect" style="color:var(--secondary);">0</div></div>
+        <div class="stat-box"><div class="lbl" id="lblStreak">Current Streak</div><div class="val" id="qStreak" style="color:var(--accent);">0</div></div>
+        <div class="stat-box"><div class="lbl" id="lblHintsUsed">Hints Revealed</div><div class="val" id="qHintsUsed" style="color:var(--purple);">0</div></div>
+      </div>
+
+      <div class="question-box" id="questionText">Loading problem...</div>
+
+      <div class="controls">
+        <input type="number" step="any" id="userAnswer" placeholder="Enter numeric answer...">
+        <button class="action emerald" onclick="checkAnswer()">Submit Answer</button>
+        <button class="action purple" onclick="showNextHint()">Reveal Next Step Hint</button>
+        <button class="action" onclick="newQuestion()">Next Problem</button>
+      </div>
+
+      <div id="feedbackMsg" style="margin-top:0.85rem; font-weight:700;"></div>
+      <div class="hint-box" id="hintBox"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2 id="aiPromptTitle">Guided AI Tutor Prompt Builder (Gemini Companion)</h2>
+          <p class="sub" id="aiPromptSub">Generate a structured tutor prompt that instructs an AI assistant to translate, explain concepts simply, and guide step-by-step without giving away final answers prematurely.</p>
+        </div>
+        <span class="pill-tag" style="color:#c4b5fd; border-color:#8b5cf6; background:rgba(139,92,246,0.12);" id="aiTag">Anxiety-Safe Tutor</span>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label style="display:block; font-size:0.85rem; color:var(--muted); margin-bottom:0.35rem;" id="lblTopic">Topic / Question Context</label>
+          <input type="text" id="aiTopicInput" style="width:100%;" value="Finding Z-scores and normal distribution probabilities for undergraduate students">
+        </div>
+        <div>
+          <label style="display:block; font-size:0.85rem; color:var(--muted); margin-bottom:0.35rem;" id="lblLangMode">Explanation Language Style</label>
+          <select id="aiLangSelect" style="width:100%;" onchange="buildTutorPrompt()">
+            <option value="bilingual">Bilingual (Clear English + Simple Arabic Explanation)</option>
+            <option value="en">Clear Step-by-Step English</option>
+            <option value="ar">تبسيط عربي واضح خطوة بخطوة</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="question-box" id="aiPromptOutput" style="margin-top:1rem; font-size:0.95rem; border-left-color:var(--purple);"></div>
+      <div class="controls">
+        <button class="action purple" onclick="buildTutorPrompt()">Refresh Prompt</button>
+        <button class="action" onclick="copyTutorPrompt()">Copy Prompt</button>
+        <span id="copyStatus" style="font-weight:700; color:var(--primary);"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: RESEARCH ANALYTICS (n = 32) -->
+  <section id="tab-study" class="panel">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2 id="studyTitle">Empirical Pilot Study Analytics (n = 32 Student Responses)</h2>
+          <p class="sub" id="studySub">Filter results by analytical view to inspect tool preference, device access, usage frequency, and qualitative student themes.</p>
+        </div>
+        <span class="pill-tag" style="color:#6ee7b7; border-color:#10b981; background:rgba(16,185,129,0.12);" id="studyTag">Sample n = 32</span>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:1.35rem;">
+        <div class="stat-box"><div class="lbl">Survey Responses</div><div class="val">n = 32</div></div>
+        <div class="stat-box"><div class="lbl">Smartphone Access</div><div class="val" style="color:var(--secondary);">81.3%</div></div>
+        <div class="stat-box"><div class="lbl">Used ≥ 2 Times</div><div class="val" style="color:var(--accent);">75.0%</div></div>
+        <div class="stat-box"><div class="lbl">Top Tool (Homework)</div><div class="val" style="color:var(--purple);">56.3%</div></div>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" onclick="renderResearchView('tools', this)">Tool Usefulness (Q10)</button>
+        <button class="sub-tab" onclick="renderResearchView('devices', this)">Device Access (Q1)</button>
+        <button class="sub-tab" onclick="renderResearchView('frequency', this)">Usage Frequency (Q2)</button>
+      </div>
+
+      <h3 id="chartHeading" style="margin-bottom:0.85rem; font-size:1.08rem;">Most Useful Tools Reported by Students (Multi-Select, n = 32)</h3>
+      <div id="barsContainer"></div>
+
+      <div class="quote-card">
+        <strong style="color:#6ee7b7; display:block; margin-bottom:0.35rem;" id="qualTitle">Qualitative Themes — Anxiety Reduction, Rapid Error Correction &amp; Scaffolding</strong>
+        <p id="qualBody" style="font-size:0.94rem;">
+          Students emphasized that question translation and step-by-step guidance upon error—rather than giving only the final answer—give space to think, help spot and correct mistakes quickly, and lower fear and statistics anxiety. Respondents also recommended expanding question variety, difficulty tiers, and simplified explanations for incorrect choices.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="footerText">StatSphere • Interactive Statistics Learning &amp; Research Platform — Dr. Islam Waleed Alsaraireh, Aqaba University of Technology</span>
+</footer>
+
+<script>
+// --- BILINGUAL UI DICTIONARY ---
+let currentLang = 'en';
+
+const uiText = {
+  en: {
+    topBadge: 'StatSphere • Interactive Statistics & Research Ecosystem',
+    heroSub: 'An interactive learning and research platform combining live data manipulation labs, normal distribution probability & quest simulations, step-by-step scaffolded question generators, and empirical findings (n = 32).',
+    btnLab: '1. Stats Lab & Sampling',
+    btnBell: '2. Bell Curve Lab & Quest',
+    btnGen: '3. Smart Generators & AI Tutor',
+    btnStudy: '4. Research Analytics (n = 32)',
+    labTitle: 'Interactive Data Shaping Lab (Stats Lab)',
+    labSub: 'Drag points along the number line, click to add points, or double-click a point to remove it. Observe real-time shifts in Mean (x̄), Median (x̃), IQR, SD (s), and ±1s spread.',
+    sampTitle: 'Sampling Distribution & Central Limit Intuition',
+    sampSub: 'Draw repeated random samples of size n from a skewed population and watch the distribution of sample means (x̄) concentrate around μ.',
+    bellTitle: 'Bell Curve Lab & Interactive Probability Quest',
+    bellSub: 'Explore normal curves, Z-scores, and shaded probabilities—or switch to Quest Mode to test your intuition against probability targets.',
+    genTitle: 'Smart Question Generators & Step-by-Step Scaffolding',
+    genSub: 'Practice across Homework, Midterm, and Stats Pro tiers. Wrong answers unlock progressive step-by-step hints instead of abrupt answer reveals, lowering statistics anxiety.',
+    aiPromptTitle: 'Guided AI Tutor Prompt Builder (Gemini Companion)',
+    aiPromptSub: 'Generate a structured tutor prompt that instructs an AI assistant to translate, explain concepts simply, and guide step-by-step without giving away final answers prematurely.',
+    studyTitle: 'Empirical Pilot Study Analytics (n = 32 Student Responses)',
+    studySub: 'Filter results by analytical view to inspect tool preference, device access, usage frequency, and qualitative student themes.',
+    footerText: 'StatSphere • Interactive Statistics Learning & Research Platform — Dr. Islam Waleed Alsaraireh, Aqaba University of Technology'
+  },
+  ar: {
+    topBadge: 'StatSphere • منظومة الإحصاء التفاعلي والبحث التعليمي',
+    heroSub: 'منصة تفاعلية متكاملة تجمع بين مختبر تشكيل البيانات والمحاكاة العينية، ومختبر وتحدي منحنى الجرس، ومولدات الأسئلة ذات الشرح التدريجي عند الخطأ، ونتائج الدراسة الميدانية (n = 32).',
+    btnLab: '1. مختبر البيانات والعينات',
+    btnBell: '2. منحنى الجرس والتحدي',
+    btnGen: '3. المولدات الذكية ومساعد AI',
+    btnStudy: '4. مؤشرات الدراسة (n = 32)',
+    labTitle: 'مختبر تشكيل البيانات التفاعلي (Stats Lab)',
+    labSub: 'اسحب النقاط على خط الأعداد، أو انقر لإضافة نقطة جديدة، أو انقر نقراً مزدوجاً لحذف نقطة، وراقب تغير الوسط (x̄) والوسيط (x̃) والمدى الربيعي والانحراف المعياري لحظياً.',
+    sampTitle: 'توزيع المعاينة وحدس النهاية المركزية',
+    sampSub: 'اسحب عينات عشوائية متكررة بحجم n من مجتمع ملتوٍ ولاحظ كيف يتمركز توزيع الأوساط الحسابية (x̄) حول الوسط الحقيقي.',
+    bellTitle: 'مختبر منحنى الجرس وتحدي الاحتمالات التفاعلي',
+    bellSub: 'تحكم بالوسط (μ) والانحراف المعياري (σ) وحدود التظليل لاستكشاف المساحات الاحتمالية وقيم Z، أو اختبر نفسك في وضع التحدي.',
+    genTitle: 'مولدات الأسئلة الذكية والشرح التدريجي عند الخطأ',
+    genSub: 'تدرّب عبر مستويات الواجبات والاختبار النصفي والمستوى المتقدم مع تلميحات متدرجة خطوة بخطوة عند الخطأ لكسر رهبة المادة والقلق الإحصائي.',
+    aiPromptTitle: 'مُنشئ موجّهات المساعد الذكي التربوي (Gemini Companion)',
+    aiPromptSub: 'صِغ موجّهاً تربوياً منظماً يوجّه الذكاء الاصطناعي لشرح المفهوم ببساطة وتقديم تلميحات خطوة بخطوة دون حرق الإجابة النهائية مباشرة.',
+    studyTitle: 'تحليلات الدراسة الاستطلاعية الميدانية (n = 32 استجابة)',
+    studySub: 'بدّل بين العروض الإحصائية لاستعراض تفضيل الأدوات، والأجهزة المستخدمة، ومعدل الاستخدام، والمحاور النوعية للطلبة.',
+    footerText: 'StatSphere • منصة الإحصاء التفاعلي والبحث التعليمي — د. إسلام وليد الصرايرة، جامعة العقبة للتكنولوجيا'
+  }
+};
+
+function toggleLang() {
+  currentLang = currentLang === 'en' ? 'ar' : 'en';
+  document.body.classList.toggle('rtl', currentLang === 'ar');
+  const t = uiText[currentLang];
+  Object.keys(t).forEach(k => {
+    const el = document.getElementById(k);
+    if (el) el.textContent = t[k];
+  });
+  buildTutorPrompt();
+  drawLab();
+  drawBell();
+  drawSamplesCanvas();
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'lab') { drawLab(); drawSamplesCanvas(); }
+  if (id === 'bell') { drawBell(); }
+}
+
+// --- TAB 1A: INTERACTIVE STATS LAB ---
+const labCanvas = document.getElementById('labCanvas');
+const lctx = labCanvas.getContext('2d');
+let points = [25, 38, 44, 48, 52, 56, 62, 75];
+let dragIndex = -1;
+const pad = 65;
+
+function valToX(v) { return pad + (v / 100) * (labCanvas.width - 2 * pad); }
+function xToVal(x) { return Math.max(0, Math.min(100, ((x - pad) / (labCanvas.width - 2 * pad)) * 100)); }
+
+function percentile(sortedArr, p) {
+  if (!sortedArr.length) return 0;
+  const idx = (sortedArr.length - 1) * p;
+  const lo = Math.floor(idx);
+  const hi = Math.ceil(idx);
+  if (lo === hi) return sortedArr[lo];
+  return sortedArr[lo] + (sortedArr[hi] - sortedArr[lo]) * (idx - lo);
+}
+
+function computeStats(arr) {
+  const s = [...arr].sort((a, b) => a - b);
+  const n = s.length;
+  const mean = s.reduce((a, b) => a + b, 0) / n;
+  const median = percentile(s, 0.5);
+  const variance = n > 1 ? s.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / (n - 1) : 0;
+  const sd = Math.sqrt(variance);
+  const q1 = percentile(s, 0.25);
+  const q3 = percentile(s, 0.75);
+  const iqr = q3 - q1;
+  return { s, n, mean, median, sd, q1, q3, iqr, min: s[0], max: s[n - 1] };
+}
+
+function drawLab() {
+  lctx.clearRect(0, 0, labCanvas.width, labCanvas.height);
+  const st = computeStats(points);
+  const axisY = 205;
+
+  // Shaded +/- 1 SD band
+  const sdLow = Math.max(0, st.mean - st.sd);
+  const sdHigh = Math.min(100, st.mean + st.sd);
+  lctx.fillStyle = 'rgba(139, 92, 246, 0.14)';
+  lctx.fillRect(valToX(sdLow), 38, Math.max(2, valToX(sdHigh) - valToX(sdLow)), axisY - 38);
+
+  // Number line
+  lctx.strokeStyle = '#475569';
+  lctx.lineWidth = 2;
+  lctx.beginPath();
+  lctx.moveTo(pad, axisY);
+  lctx.lineTo(labCanvas.width - pad, axisY);
+  lctx.stroke();
+
+  for (let t = 0; t <= 100; t += 10) {
+    const x = valToX(t);
+    lctx.beginPath();
+    lctx.moveTo(x, axisY - 6);
+    lctx.lineTo(x, axisY + 6);
+    lctx.stroke();
+    lctx.fillStyle = '#94a3b8';
+    lctx.font = '12px sans-serif';
+    lctx.textAlign = 'center';
+    lctx.fillText(t, x, axisY + 24);
+  }
+
+  // Boxplot
+  const boxY = 66, boxH = 36;
+  const xMin = valToX(st.min), xQ1 = valToX(st.q1), xMed = valToX(st.median), xQ3 = valToX(st.q3), xMax = valToX(st.max);
+  lctx.strokeStyle = '#94a3b8';
+  lctx.lineWidth = 2;
+  lctx.beginPath();
+  lctx.moveTo(xMin, boxY + boxH / 2); lctx.lineTo(xQ1, boxY + boxH / 2);
+  lctx.moveTo(xQ3, boxY + boxH / 2); lctx.lineTo(xMax, boxY + boxH / 2);
+  lctx.moveTo(xMin, boxY + 8); lctx.lineTo(xMin, boxY + boxH - 8);
+  lctx.moveTo(xMax, boxY + 8); lctx.lineTo(xMax, boxY + boxH - 8);
+  lctx.stroke();
+
+  lctx.fillStyle = 'rgba(6, 182, 212, 0.24)';
+  lctx.strokeStyle = '#06b6d4';
+  lctx.fillRect(xQ1, boxY, Math.max(4, xQ3 - xQ1), boxH);
+  lctx.strokeRect(xQ1, boxY, Math.max(4, xQ3 - xQ1), boxH);
+
+  // Median line
+  lctx.strokeStyle = '#f59e0b';
+  lctx.lineWidth = 3;
+  lctx.beginPath();
+  lctx.moveTo(xMed, boxY - 5); lctx.lineTo(xMed, boxY + boxH + 5);
+  lctx.stroke();
+
+  // Mean marker
+  const xMean = valToX(st.mean);
+  lctx.strokeStyle = '#10b981';
+  lctx.setLineDash([5, 4]);
+  lctx.beginPath();
+  lctx.moveTo(xMean, 34); lctx.lineTo(xMean, axisY);
+  lctx.stroke();
+  lctx.setLineDash([]);
+  lctx.fillStyle = '#6ee7b7';
+  lctx.font = 'bold 12px sans-serif';
+  lctx.fillText('Mean: ' + st.mean.toFixed(1), xMean, 22);
+
+  // Points
+  points.forEach((v, idx) => {
+    const px = valToX(v);
+    lctx.beginPath();
+    lctx.arc(px, axisY, 10, 0, Math.PI * 2);
+    lctx.fillStyle = idx === dragIndex ? '#ec4899' : '#10b981';
+    lctx.fill();
+    lctx.lineWidth = 2;
+    lctx.strokeStyle = '#f8fafc';
+    lctx.stroke();
+  });
+
+  document.getElementById('statN').textContent = st.n;
+  document.getElementById('statMean').textContent = st.mean.toFixed(1);
+  document.getElementById('statMedian').textContent = st.median.toFixed(1);
+  document.getElementById('statSD').textContent = `${st.sd.toFixed(1)} / ${st.iqr.toFixed(1)}`;
+
+  const diff = st.mean - st.median;
+  const skewEl = document.getElementById('skewBadge');
+  if (Math.abs(diff) < 1.5) {
+    skewEl.textContent = currentLang === 'ar' ? 'الشكل: شبه متماثل (الوسط ≈ الوسيط)' : 'Shape: Nearly Symmetric (Mean ≈ Median)';
+    skewEl.style.color = '#34d399';
+  } else if (diff > 0) {
+    skewEl.textContent = currentLang === 'ar' ? 'الشكل: التواء موجب نحو اليمين (الوسط > الوسيط)' : 'Shape: Right-Skewed (Mean > Median)';
+    skewEl.style.color = '#fbbf24';
+  } else {
+    skewEl.textContent = currentLang === 'ar' ? 'الشكل: التواء سالب نحو اليسار (الوسط < الوسيط)' : 'Shape: Left-Skewed (Mean < Median)';
+    skewEl.style.color = '#f472b6';
+  }
+}
+
+labCanvas.addEventListener('mousedown', e => {
+  const rect = labCanvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (labCanvas.width / rect.width);
+  const my = (e.clientY - rect.top) * (labCanvas.height / rect.height);
+  for (let i = 0; i < points.length; i++) {
+    if (Math.hypot(mx - valToX(points[i]), my - 205) < 16) {
+      dragIndex = i;
+      return;
+    }
+  }
+  if (Math.abs(my - 205) < 35 && points.length < 24) {
+    points.push(Math.round(xToVal(mx)));
+    drawLab();
+  }
+});
+
+labCanvas.addEventListener('mousemove', e => {
+  if (dragIndex === -1) return;
+  const rect = labCanvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (labCanvas.width / rect.width);
+  points[dragIndex] = Math.round(xToVal(mx) * 10) / 10;
+  drawLab();
+});
+
+window.addEventListener('mouseup', () => { dragIndex = -1; });
+
+labCanvas.addEventListener('dblclick', e => {
+  if (points.length <= 3) return;
+  const rect = labCanvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (labCanvas.width / rect.width);
+  for (let i = 0; i < points.length; i++) {
+    if (Math.abs(mx - valToX(points[i])) < 16) {
+      points.splice(i, 1);
+      drawLab();
+      return;
+    }
+  }
+});
+
+function resetLab() { points = [25, 38, 44, 48, 52, 56, 62, 75]; drawLab(); }
+function addOutlier() { if (points.length < 24) { points.push(98); drawLab(); } }
+function addLeftOutlier() { if (points.length < 24) { points.push(4); drawLab(); } }
+function generateSymmetric() { points = [20, 30, 40, 45, 55, 60, 70, 80]; drawLab(); }
+function addRandomPoint() { if (points.length < 24) { points.push(Math.floor(Math.random() * 96) + 2); drawLab(); } }
+
+// --- TAB 1B: SAMPLING DISTRIBUTION EXPLORER ---
+const sampCanvas = document.getElementById('sampCanvas');
+const sctx = sampCanvas.getContext('2d');
+let sampleMeans = [];
+
+function skewedPopDraw() {
+  // Right-skewed values between 10 and 90
+  const u = Math.random();
+  return 10 + 80 * Math.pow(u, 2.2);
+}
+
+function updateSampleNLabel() {
+  document.getElementById('sampleNVal').textContent = document.getElementById('sampleNSlider').value;
+}
+
+function drawSamples(count) {
+  const n = parseInt(document.getElementById('sampleNSlider').value, 10);
+  for (let k = 0; k < count; k++) {
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += skewedPopDraw();
+    sampleMeans.push(sum / n);
+  }
+  drawSamplesCanvas();
+}
+
+function clearSamples() {
+  sampleMeans = [];
+  drawSamplesCanvas();
+}
+
+function drawSamplesCanvas() {
+  sctx.clearRect(0, 0, sampCanvas.width, sampCanvas.height);
+  const bins = 24;
+  const counts = new Array(bins).fill(0);
+  sampleMeans.forEach(m => {
+    const idx = Math.min(bins - 1, Math.max(0, Math.floor(((m - 10) / 80) * bins)));
+    counts[idx]++;
+  });
+  const maxC = Math.max(1, ...counts);
+  const bw = (sampCanvas.width - 100) / bins;
+
+  sctx.strokeStyle = '#334155';
+  sctx.beginPath();
+  sctx.moveTo(50, 175);
+  sctx.lineTo(sampCanvas.width - 50, 175);
+  sctx.stroke();
+
+  counts.forEach((c, i) => {
+    const h = (c / maxC) * 135;
+    const x = 50 + i * bw;
+    sctx.fillStyle = i % 2 === 0 ? '#06b6d4' : '#8b5cf6';
+    sctx.fillRect(x + 2, 175 - h, Math.max(4, bw - 4), h);
+  });
+
+  document.getElementById('sampCount').textContent = sampleMeans.length;
+  if (sampleMeans.length > 0) {
+    const gm = sampleMeans.reduce((a, b) => a + b, 0) / sampleMeans.length;
+    const v = sampleMeans.length > 1
+      ? sampleMeans.reduce((acc, x) => acc + Math.pow(x - gm, 2), 0) / (sampleMeans.length - 1)
+      : 0;
+    document.getElementById('sampGrandMean').textContent = gm.toFixed(1);
+    document.getElementById('sampSE').textContent = Math.sqrt(v).toFixed(2);
+  } else {
+    document.getElementById('sampGrandMean').textContent = '—';
+    document.getElementById('sampSE').textContent = '—';
+  }
+}
+
+// --- TAB 2: BELL CURVE LAB & QUEST ---
+const bellCanvas = document.getElementById('bellCanvas');
+const bctx = bellCanvas.getContext('2d');
+let questTargetPct = 95.45;
+let questTolerance = 2.0;
+
+function normalPDF(x, mu, sd) {
+  return (1 / (sd * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mu) / sd, 2));
+}
+
+function erf(x) {
+  const sign = x >= 0 ? 1 : -1;
+  x = Math.abs(x);
+  const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+  const t = 1 / (1 + p * x);
+  const y = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+  return sign * y;
+}
+
+function normalCDF(x, mu, sd) {
+  return 0.5 * (1 + erf((x - mu) / (sd * Math.sqrt(2))));
+}
+
+function presetEmpirical(k) {
+  const mu = parseFloat(document.getElementById('muSlider').value);
+  const sd = parseFloat(document.getElementById('sdSlider').value);
+  document.getElementById('x1Slider').value = Math.max(20, Math.min(180, Math.round(mu - k * sd)));
+  document.getElementById('x2Slider').value = Math.max(20, Math.min(180, Math.round(mu + k * sd)));
+  drawBell();
+}
+
+function drawBell() {
+  const mu = parseFloat(document.getElementById('muSlider').value);
+  const sd = parseFloat(document.getElementById('sdSlider').value);
+  let x1 = parseFloat(document.getElementById('x1Slider').value);
+  let x2 = parseFloat(document.getElementById('x2Slider').value);
+  if (x1 > x2) { [x1, x2] = [x2, x1]; }
+
+  document.getElementById('muVal').textContent = mu;
+  document.getElementById('sdVal').textContent = sd;
+  document.getElementById('x1Val').textContent = x1;
+  document.getElementById('x2Val').textContent = x2;
+
+  bctx.clearRect(0, 0, bellCanvas.width, bellCanvas.height);
+  const minX = 10, maxX = 190;
+  const baseLine = 250;
+  const peakH = 200;
+  const maxPDF = normalPDF(mu, mu, sd);
+  const mapX = v => 55 + ((v - minX) / (maxX - minX)) * (bellCanvas.width - 110);
+  const mapY = y => baseLine - (y / maxPDF) * peakH;
+
+  bctx.fillStyle = 'rgba(16, 185, 129, 0.34)';
+  bctx.beginPath();
+  bctx.moveTo(mapX(x1), baseLine);
+  for (let v = x1; v <= x2; v += 0.5) bctx.lineTo(mapX(v), mapY(normalPDF(v, mu, sd)));
+  bctx.lineTo(mapX(x2), baseLine);
+  bctx.closePath();
+  bctx.fill();
+
+  bctx.strokeStyle = '#06b6d4';
+  bctx.lineWidth = 3;
+  bctx.beginPath();
+  for (let v = minX; v <= maxX; v += 0.5) {
+    const px = mapX(v), py = mapY(normalPDF(v, mu, sd));
+    if (v === minX) bctx.moveTo(px, py); else bctx.lineTo(px, py);
+  }
+  bctx.stroke();
+
+  bctx.strokeStyle = '#475569';
+  bctx.lineWidth = 1.5;
+  bctx.beginPath();
+  bctx.moveTo(55, baseLine); bctx.lineTo(bellCanvas.width - 55, baseLine);
+  bctx.stroke();
+
+  for (let k = -3; k <= 3; k++) {
+    const tickV = mu + k * sd;
+    if (tickV >= minX && tickV <= maxX) {
+      const tx = mapX(tickV);
+      bctx.fillStyle = k === 0 ? '#fbbf24' : '#94a3b8';
+      bctx.font = '12px sans-serif';
+      bctx.textAlign = 'center';
+      bctx.fillText(tickV.toFixed(0) + (k === 0 ? ' (μ)' : ` (${k > 0 ? '+' : ''}${k}σ)`), tx, baseLine + 20);
+    }
+  }
+
+  const prob = (normalCDF(x2, mu, sd) - normalCDF(x1, mu, sd)) * 100;
+  const z1 = (x1 - mu) / sd;
+  const z2 = (x2 - mu) / sd;
+
+  document.getElementById('probVal').textContent = prob.toFixed(2) + '%';
+  document.getElementById('z1Val').textContent = (z1 >= 0 ? '+' : '') + z1.toFixed(2);
+  document.getElementById('z2Val').textContent = (z2 >= 0 ? '+' : '') + z2.toFixed(2);
+
+  let emp = 'Custom Interval';
+  if (Math.abs(z1 + 1) < 0.12 && Math.abs(z2 - 1) < 0.12) emp = 'Within ±1σ (~68%)';
+  else if (Math.abs(z1 + 2) < 0.12 && Math.abs(z2 - 2) < 0.12) emp = 'Within ±2σ (~95%)';
+  else if (Math.abs(z1 + 3) < 0.12 && Math.abs(z2 - 3) < 0.12) emp = 'Within ±3σ (~99.7%)';
+  document.getElementById('empVal').textContent = emp;
+}
+
+const questTargets = [
+  { pct: 95.45, hint: '±2σ around μ' },
+  { pct: 68.27, hint: '±1σ around μ' },
+  { pct: 50.0, hint: 'From μ to about +0.67σ above μ' },
+  { pct: 99.73, hint: '±3σ around μ' }
+];
+let qIdx = 0;
+
+function newQuestChallenge() {
+  qIdx = (qIdx + 1) % questTargets.length;
+  questTargetPct = questTargets[qIdx].pct;
+  document.getElementById('questPrompt').textContent =
+    currentLang === 'ar'
+      ? `اضبط حدي التظليل (X₁ و X₂) بحيث تصبح المساحة المظللة قريبة من ${questTargetPct}%، ثم اضغط تحقق.`
+      : `Adjust X₁ and X₂ so the shaded probability is close to ${questTargetPct}%, then click Check Target.`;
+  document.getElementById('questStatus').textContent = '';
+}
+
+function checkQuest() {
+  const currentPct = parseFloat(document.getElementById('probVal').textContent);
+  const st = document.getElementById('questStatus');
+  if (Math.abs(currentPct - questTargetPct) <= questTolerance) {
+    st.textContent = currentLang === 'ar'
+      ? `أحسنت! وصلت إلى ${currentPct}% قرب الهدف ${questTargetPct}%.`
+      : `Great job! Your shaded area (${currentPct}%) is within tolerance of ${questTargetPct}%.`;
+    st.style.color = '#34d399';
+  } else {
+    st.textContent = currentLang === 'ar'
+      ? `النسبة الحالية ${currentPct}% والهدف ${questTargetPct}% (${questTargets[qIdx].hint}).`
+      : `Current area is ${currentPct}% vs. target ${questTargetPct}% (Tip: ${questTargets[qIdx].hint}).`;
+    st.style.color = '#fbbf24';
+  }
+}
+
+// --- TAB 3: SMART GENERATORS + SCAFFOLDING + AI PROMPT BUILDER ---
+let activeTier = 'homework';
+let currentQ = {};
+let hintIndex = 0;
+let qStats = { attempted: 0, correct: 0, streak: 0, hints: 0 };
+
+function selectTier(tier, btn) {
+  activeTier = tier;
+  document.querySelectorAll('.sub-tab[data-tier]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  newQuestion();
+}
+
+function newQuestion() {
+  hintIndex = 0;
+  document.getElementById('hintBox').style.display = 'none';
+  document.getElementById('hintBox').innerHTML = '';
+  document.getElementById('feedbackMsg').textContent = '';
+  document.getElementById('userAnswer').value = '';
+
+  if (activeTier === 'homework') {
+    const nums = Array.from({ length: 5 }, () => Math.floor(Math.random() * 14) + 10);
+    const sum = nums.reduce((a, b) => a + b, 0);
+    const ans = +(sum / 5).toFixed(2);
+    currentQ = {
+      text: `Homework: Compute the sample mean (x̄) of these 5 quiz scores: [ ${nums.join(', ')} ]`,
+      answer: ans,
+      hints: [
+        `Step 1: Sum all 5 scores: ${nums.join(' + ')} = ${sum}.`,
+        `Step 2: Divide the total (${sum}) by n = 5.`,
+        `Step 3: ${sum} ÷ 5 = ${ans}.`
+      ]
+    };
+  } else if (activeTier === 'midterm') {
+    const mu = 75;
+    const sd = 10;
+    const z = [-2, -1.5, -1, 0.5, 1, 1.5, 2][Math.floor(Math.random() * 7)];
+    const x = mu + z * sd;
+    currentQ = {
+      text: `Midterm Practice: Given μ = ${mu} and σ = ${sd}, find the Z-score for X = ${x}.`,
+      answer: z,
+      hints: [
+        `Step 1: Use Z = (X − μ) / σ.`,
+        `Step 2: Subtract μ from X: ${x} − ${mu} = ${x - mu}.`,
+        `Step 3: Divide by σ (${sd}): ${x - mu} ÷ ${sd} = ${z}.`
+      ]
+    };
+  } else {
+    const sd = [4, 5, 7, 8][Math.floor(Math.random() * 4)];
+    const variance = sd * sd;
+    currentQ = {
+      text: `Stats Pro: If sample standard deviation is s = ${sd}, what is the sample variance (s²)?`,
+      answer: variance,
+      hints: [
+        `Step 1: Recall the relationship between variance (s²) and standard deviation (s).`,
+        `Step 2: Sample variance is s squared: s² = s × s.`,
+        `Step 3: ${sd} × ${sd} = ${variance}.`
+      ]
+    };
+  }
+  document.getElementById('questionText').textContent = currentQ.text;
+}
+
+function updateQuizHUD() {
+  document.getElementById('qAttempted').textContent = qStats.attempted;
+  document.getElementById('qCorrect').textContent = qStats.correct;
+  document.getElementById('qStreak').textContent = qStats.streak;
+  document.getElementById('qHintsUsed').textContent = qStats.hints;
+}
+
+function checkAnswer() {
+  const val = parseFloat(document.getElementById('userAnswer').value);
+  const fb = document.getElementById('feedbackMsg');
+  if (isNaN(val)) {
+    fb.textContent = 'Please enter a valid number first.';
+    fb.style.color = '#fbbf24';
+    return;
+  }
+  qStats.attempted++;
+  if (Math.abs(val - currentQ.answer) <= 0.05) {
+    qStats.correct++;
+    qStats.streak++;
+    fb.textContent = '✓ Correct! Great reasoning.';
+    fb.style.color = '#34d399';
+  } else {
+    qStats.streak = 0;
+    fb.textContent = 'Not quite — here is a step-by-step hint to help you think through it calmly.';
+    fb.style.color = '#f472b6';
+    showNextHint();
+  }
+  updateQuizHUD();
+}
+
+function showNextHint() {
+  const box = document.getElementById('hintBox');
+  if (hintIndex < currentQ.hints.length) {
+    box.style.display = 'block';
+    const div = document.createElement('div');
+    div.className = 'hint-step';
+    div.textContent = currentQ.hints[hintIndex];
+    box.appendChild(div);
+    hintIndex++;
+    qStats.hints++;
+    updateQuizHUD();
+  }
+}
+
+function buildTutorPrompt() {
+  const topic = document.getElementById('aiTopicInput').value.trim() || 'Statistics problem solving';
+  const mode = document.getElementById('aiLangSelect').value;
+  let langRule = 'Respond clearly in English and include a simple Arabic translation/explanation.';
+  if (mode === 'en') langRule = 'Respond in clear, encouraging English.';
+  if (mode === 'ar') langRule = 'أجب بلغة عربية مبسطة ومشجعة وواضحة.';
+
+  document.getElementById('aiPromptOutput').textContent =
+    `Act as a patient undergraduate statistics tutor for: "${topic}". ` +
+    `Do NOT give the final answer immediately. First clarify what the question asks, then guide me one step at a time with a small check-in question so I can reduce statistics anxiety and build confidence. ${langRule}`;
+}
+
+function copyTutorPrompt() {
+  const txt = document.getElementById('aiPromptOutput').textContent;
+  navigator.clipboard?.writeText(txt);
+  document.getElementById('copyStatus').textContent = currentLang === 'ar' ? 'تم النسخ!' : 'Copied!';
+  setTimeout(() => { document.getElementById('copyStatus').textContent = ''; }, 1800);
+}
+
+// --- TAB 4: RESEARCH ANALYTICS (n = 32) ---
+const viewsData = {
+  tools: {
+    heading: 'Most Useful Tools Reported by Students (Multi-Select, n = 32)',
+    items: [
+      { name: 'Homework & Practice Generator', count: '18 students', pct: 56.3, color: '#10b981' },
+      { name: 'Interactive Virtual Statistics Tutor (Gemini AI)', count: '16 students', pct: 50.0, color: '#8b5cf6' },
+      { name: 'Midterm Practice Generator', count: '15 students', pct: 46.9, color: '#06b6d4' },
+      { name: 'Interactive Data Shaping Lab (Stats Lab)', count: '14 students', pct: 43.8, color: '#f59e0b' },
+      { name: 'Bell Curve Quest', count: '11 students', pct: 34.4, color: '#ec4899' },
+      { name: 'Advanced Statistics Generator (Stats Pro)', count: '11 students', pct: 34.4, color: '#3b82f6' }
+    ]
+  },
+  devices: {
+    heading: 'Devices Used to Access Tools & Links (n = 32)',
+    items: [
+      { name: 'Smartphone', count: '26 students', pct: 81.3, color: '#10b981' },
+      { name: 'Tablet', count: '9 students', pct: 28.1, color: '#06b6d4' },
+      { name: 'Laptop / Desktop', count: '3 students', pct: 9.4, color: '#f59e0b' }
+    ]
+  },
+  frequency: {
+    heading: 'Approximate Usage Frequency Across the Semester (n = 32)',
+    items: [
+      { name: '2 to 4 times', count: '16 students', pct: 50.0, color: '#10b981' },
+      { name: '5 times or more', count: '8 students', pct: 25.0, color: '#06b6d4' },
+      { name: 'Have not used yet', count: '4 students', pct: 12.5, color: '#f59e0b' },
+      { name: 'Once only', count: '3 students', pct: 9.4, color: '#8b5cf6' },
+      { name: 'Did not use at all', count: '1 student', pct: 3.1, color: '#ec4899' }
+    ]
+  }
+};
+
+function renderResearchView(viewKey, btn) {
+  if (btn) {
+    document.querySelectorAll('#tab-study .sub-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const v = viewsData[viewKey];
+  document.getElementById('chartHeading').textContent = v.heading;
+  const container = document.getElementById('barsContainer');
+  container.innerHTML = '';
+  v.items.forEach(item => {
+    container.innerHTML += `
+      <div class="bar-row">
+        <div class="bar-meta">
+          <span>${item.name}</span>
+          <span style="color:${item.color};">${item.count} (${item.pct}%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${item.pct}%; background:${item.color};"></div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// Initialize everything
+drawLab();
+drawSamplesCanvas();
+drawBell();
+newQuestion();
+buildTutorPrompt();
+renderResearchView('tools');
+</script>
+</body>
+</html>
