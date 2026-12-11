@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة ندوة: منصة الإحصاء التفاعلية ومولدات الأسئلة | جامعة العقبة للتكنولوجيا</title>
+
+  <!-- تحميل خط Inter وخط Cairo لدعم اللغة العربية بشكل واضح وأنيق -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- تحميل Tailwind CSS للتصميم المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- مكتبة توليد رموز QR بشكل محلي وموثوق -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brandBlue: '#1d4ed8',
+            brandTeal: '#0d9488',
+            brandIndigo: '#4338ca',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* تنسيقات إضافية للرسوم التفاعلية والطباعة */
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at top right, #e0f2fe 0%, #f0fdfa 45%, #eef2ff 100%);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .hero-gradient {
+      background: linear-gradient(125deg, #1e3a8a 0%, #0f766e 55%, #3730a3 100%);
+    }
+
+    .topic-tab.active {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 25px -5px rgba(13, 148, 136, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* إخفاء عناصر التحكم أثناء الطباعة وحفظ PDF */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-border {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .page-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-6 px-3 sm:px-6 lg:px-8">
+
+  <!-- شريط إشعارات أو رسائل تفاعلية بدلاً من alert -->
+  <div id="toastBanner" class="no-print fixed bottom-5 left-5 z-50 hidden max-w-sm rounded-2xl bg-slate-900 text-white px-4 py-3 shadow-xl border border-teal-400/40 text-sm font-semibold transition-all">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-block w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+      <span id="toastText">تم التحديث بنجاح</span>
+    </div>
+  </div>
+
+  <div class="page-container max-w-5xl mx-auto space-y-6">
+
+    <!-- شريط أدوات سريع للنشر على GitHub Pages والطباعة -->
+    <div class="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/90 border border-indigo-100 px-4 py-3 shadow-sm">
+      <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-700 font-semibold">
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700 font-bold">GH</span>
+        <span>جاهزة للرفع كـ <code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-700">index.html</code> على GitHub Pages</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="toggleEditModeBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer">
+          تخصيص بيانات الندوة
+        </button>
+        <button type="button" id="copyInviteBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 text-white hover:bg-teal-700 shadow-sm transition cursor-pointer">
+          نسخ نص الدعوة
+        </button>
+        <button type="button" id="printPdfBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-700 text-white hover:bg-blue-800 shadow-sm transition cursor-pointer">
+          طباعة / حفظ PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- الترويسة المؤسسية والتعريف الرئيسي بالندوة -->
+    <header class="hero-gradient text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden print-only-border">
+      <!-- دوائر زخرفية ناعمة -->
+      <div class="no-print absolute -top-16 -left-16 w-56 h-56 rounded-full bg-teal-400/15 blur-2xl pointer-events-none"></div>
+      <div class="no-print absolute -bottom-20 -right-10 w-64 h-64 rounded-full bg-indigo-300/15 blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 border-b border-white/20 pb-6">
+        <!-- معلومات الجامعة والكلية والقسم والشعار -->
+        <div class="flex items-start sm:items-center gap-4">
+          <!-- مكان مخصص لرفع شعار الجامعة أو عرضه -->
+          <label for="logoUploadInput" title="اضغط لرفع شعار الجامعة" class="group relative flex-shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white/95 text-slate-800 flex flex-col items-center justify-center p-2 shadow-lg cursor-pointer overflow-hidden border-2 border-teal-300/80 hover:scale-[1.02] transition">
+            <img id="universityLogoPreview" alt="شعار جامعة العقبة للتكنولوجيا" class="hidden w-full h-full object-contain" />
+            <div id="logoPlaceholder" class="text-center leading-tight">
+              <svg class="w-6 h-6 mx-auto mb-1 text-blue-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+              <span class="text-[11px] font-extrabold text-blue-900 block">شعار الجامعة</span>
+              <span class="no-print text-[10px] text-teal-700 font-semibold block mt-0.5">رفع صورة</span>
+            </div>
+          </label>
+          <input type="file" id="logoUploadInput" accept="image/*" class="hidden" />
+
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-teal-200 text-xs font-bold mb-2">
+              <span>دعوة لحضور ندوة تعريفية تفاعلية</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white">جامعة العقبة للتكنولوجيا</h2>
+            <p class="text-xs sm:text-sm text-sky-100 font-semibold mt-0.5">
+              كلية العلوم والآداب — قسم المساقات
+            </p>
+            <p class="text-xs sm:text-sm text-teal-200 font-bold mt-1">
+              تقديم: الدكتورة إسلام الصرايرة
+            </p>
+          </div>
+        </div>
+
+        <!-- شارة تفاعلية جانبية -->
+        <div class="bg-white/12 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 text-right md:text-center flex-shrink-0">
+          <div class="text-xs text-teal-200 font-bold">الموضوع الرئيسي</div>
+          <div class="text-sm sm:text-base font-extrabold text-white mt-0.5">الإحصاء التفاعلي ومولدات الأسئلة</div>
+          <div class="text-[11px] text-sky-100 mt-1">تجربة عملية مباشرة للطلبة والباحثين</div>
+        </div>
+      </div>
+
+      <!-- العنوان الرئيسي والنبذة التعريفية -->
+      <div class="relative z-10 pt-6 space-y-3">
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-snug text-white">
+          ندوة تعريفية: منصة الإحصاء التفاعلية ومولدات الأسئلة
+        </h1>
+        <p class="text-sm sm:text-base text-sky-50 leading-relaxed max-w-3xl">
+          يسرّنا دعوتكم لحضور جلسة تعريفية نستعرض فيها منصة تعليمية تفاعلية لمادة الإحصاء، تجمع بين المحاكيات البصرية والمختبرات التفاعلية ومولدات الأسئلة المتجددة وأحدث الإضافات، بهدف تقريب المفاهيم الإحصائية من التطبيق العملي ودعم التدريب الذاتي المستمر من أي جهاز.
+        </p>
+      </div>
+    </header>
+
+    <!-- لوحة التخصيص المباشر (تظهر عند الضغط على زر تخصيص بيانات الندوة) -->
+    <section id="editorPanel" class="no-print hidden glass-card rounded-3xl p-5 sm:p-6 shadow-lg border-2 border-teal-300/70 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-indigo-900">تخصيص بيانات الندوة والرابط مباشرة</h2>
+          <p class="text-xs text-slate-600 mt-0.5">أي تعديل تكتبه هنا ينعكس فوراً على بطاقة المواعيد ورمز QR ونص الدعوة.</p>
+        </div>
+        <button type="button" id="closeEditorBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+          إغلاق
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="inputDate" class="block text-xs font-bold text-slate-700 mb-1">الموعد (اليوم والتاريخ)</label>
+          <input id="inputDate" type="text" value="يُحدَّد قريباً — مثال: الثلاثاء 22 ديسمبر 2026" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none" />
+        </div>
+
+        <div>
+          <label for="inputTime" class="block text-xs font-bold text-slate-700 mb-1">الوقت</label>
+          <input id="inputTime" type="text" value="12:30 ظهراً — 01:30 بعد الظهر" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none" />
+        </div>
+
+        <div>
+          <label for="inputVenue" class="block text-xs font-bold text-slate-700 mb-1">المكان / منصة اللقاء</label>
+          <input id="inputVenue" type="text" value="كلية العلوم والآداب — جامعة العقبة للتكنولوجيا (أو رابط اللقاء)" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none" />
+        </div>
+
+        <div>
+          <label for="inputUrl" class="block text-xs font-bold text-slate-700 mb-1">رابط المنصة أو صفحة GitHub Pages</label>
+          <input id="inputUrl" type="url" value="https://username.github.io/statistics-platform/" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm dir-ltr text-left focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" id="clearLogoBtn" class="text-xs font-bold text-rose-600 hover:text-rose-700 cursor-pointer">
+          إزالة شعار الجامعة المرفوع
+        </button>
+        <button type="button" id="resetDefaultsBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+          استعادة القيم الافتراضية
+        </button>
+      </div>
+    </section>
+
+    <!-- بطاقات تفاصيل الندوة والوصول السريع + رمز QR -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- تفاصيل الموعد والمكان والرابط -->
+      <div class="lg:col-span-2 glass-card rounded-3xl p-6 shadow-md border border-sky-100 print-only-border flex flex-col justify-between space-y-5">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h2 class="text-lg sm:text-xl font-extrabold text-blue-900">تفاصيل الندوة والوصول</h2>
+            <span class="no-print text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
+              قابل للتعديل الفوري
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="rounded-2xl bg-blue-50/80 border border-blue-100 p-4">
+              <div class="text-xs font-bold text-blue-700 mb-1">الموعد</div>
+              <div id="displayDate" class="text-sm font-extrabold text-slate-900">يُحدَّد قريباً — مثال: الثلاثاء 22 ديسمبر 2026</div>
+            </div>
+
+            <div class="rounded-2xl bg-teal-50/80 border border-teal-100 p-4">
+              <div class="text-xs font-bold text-teal-700 mb-1">الوقت</div>
+              <div id="displayTime" class="text-sm font-extrabold text-slate-900">12:30 ظهراً — 01:30 بعد الظهر</div>
+            </div>
+
+            <div class="sm:col-span-2 rounded-2xl bg-indigo-50/80 border border-indigo-100 p-4">
+              <div class="text-xs font-bold text-indigo-700 mb-1">المكان / منصة اللقاء</div>
+              <div id="displayVenue" class="text-sm font-extrabold text-slate-900">كلية العلوم والآداب — جامعة العقبة للتكنولوجيا (أو رابط اللقاء)</div>
+            </div>
+
+            <div class="sm:col-span-2 rounded-2xl bg-slate-50 border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-600 mb-1">رابط المنصة التفاعلية</div>
+                <a id="displayUrlLink" href="https://username.github.io/statistics-platform/" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-blue-700 hover:underline break-all block">
+                  https://username.github.io/statistics-platform/
+                </a>
+              </div>
+              <button type="button" id="copyUrlBtn" class="no-print flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-blue-700 border border-blue-200 hover:bg-blue-50 transition cursor-pointer">
+                نسخ الرابط
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-amber-50/90 border border-amber-200/80 px-4 py-3 text-xs sm:text-sm text-amber-950 font-semibold">
+          يُرحَّب بحضور الطلبة وأعضاء هيئة التدريس والمهتمين، ويُفضَّل إحضار الهاتف أو الحاسوب لتجربة المحاكيات ومولدات الأسئلة مباشرة أثناء الندوة.
+        </div>
+      </div>
+
+      <!-- بطاقة رمز الاستجابة السريعة QR -->
+      <div class="glass-card rounded-3xl p-6 shadow-md border border-teal-100 print-only-border flex flex-col items-center justify-center text-center space-y-3">
+        <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-100 text-indigo-800">
+          مسح سريع للحضور
+        </span>
+        <h3 class="text-base font-extrabold text-slate-900">رمز QR للمنصة</h3>
+        <div id="qrCodeContainer" class="p-3 rounded-2xl bg-white border border-slate-200 shadow-inner flex items-center justify-center min-h-[164px] min-w-[164px]"></div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          وجّه كاميرا الهاتف لمسح الرمز والانتقال مباشرة إلى المنصة ومولدات الأسئلة.
+        </p>
+      </div>
+    </section>
+
+    <!-- المحاور التفاعلية للندوة -->
+    <section class="glass-card rounded-3xl p-6 sm:p-7 shadow-md border border-indigo-100 print-only-border space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-indigo-950">محاور الندوة وما نستعرضه داخل المنصة</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">اختر أي محور لاستعراض تفاصيله، أو اطّلع على جميع المحاور في النسخة المطبوعة.</p>
+        </div>
+      </div>
+
+      <!-- أزرار التبديل التفاعلية -->
+      <div class="no-print grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" role="tablist" aria-label="محاور الندوة">
+        <button type="button" data-topic="overview" class="topic-tab active text-right px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold border border-slate-200 bg-white text-slate-700 transition cursor-pointer">
+          1. نظرة عامة على المنصة
+        </button>
+        <button type="button" data-topic="simulations" class="topic-tab text-right px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold border border-slate-200 bg-white text-slate-700 transition cursor-pointer">
+          2. المحاكيات والمختبرات البصرية
+        </button>
+        <button type="button" data-topic="generators" class="topic-tab text-right px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold border border-slate-200 bg-white text-slate-700 transition cursor-pointer">
+          3. مولدات الأسئلة والتغذية الراجعة
+        </button>
+        <button type="button" data-topic="additions" class="topic-tab text-right px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold border border-slate-200 bg-white text-slate-700 transition cursor-pointer">
+          4. الإضافات الجديدة وملاحظات الطلبة
+        </button>
+      </div>
+
+      <!-- صندوق العرض التفاعلي للمحور المختار -->
+      <div id="interactiveTopicBox" class="no-print rounded-2xl bg-gradient-to-br from-blue-50/90 via-teal-50/70 to-indigo-50/90 border border-teal-200/70 p-5 sm:p-6 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="topicTitle" class="text-base sm:text-lg font-extrabold text-blue-900">
+            1. نظرة عامة على المنصة وتجربة التصفح
+          </h3>
+          <span id="topicBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-700 text-white">
+            الأساس والهيكلة
+          </span>
+        </div>
+        <p id="topicSummary" class="text-sm text-slate-700 leading-relaxed">
+          نتعرّف على فكرة المنصة ونشأتها لخدمة مساقات الإحصاء، وكيف جرى تنظيم الأقسام والروابط لتكون واضحة وسريعة الوصول عبر المتصفح على الحاسوب والهاتف دون تعقيد أو متطلبات تثبيت إضافية.
+        </p>
+        <ul id="topicPoints" class="list-disc pr-5 space-y-1.5 text-xs sm:text-sm text-slate-800 font-semibold">
+          <li>تسهيل الوصول إلى الأدوات التعليمية والتدريبية من نقطة واحدة منظمة.</li>
+          <li>ملاءمة العرض لمختلف أحجام الشاشات ووضوح الرموز والمخططات.</li>
+          <li>إمكانية التحديث المستمر وإضافة أدوات جديدة بسلاسة.</li>
+        </ul>
+      </div>
+
+      <!-- عرض كامل منظم لجميع المحاور (يظهر بوضوح في الطباعة أو كمرجع سريع) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-1.5">
+          <h3 class="text-sm font-extrabold text-blue-800">1. نظرة عامة على المنصة</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            استعراض الهيكل العام للمنصة، الأقسام الرئيسية، وآلية الانتقال السلس بين الشرح والتجربة والتدريب على الحاسوب والهاتف.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-1.5">
+          <h3 class="text-sm font-extrabold text-teal-800">2. المحاكيات والمختبرات البصرية</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            عرض حي لمختبرات تشكيل البيانات والتوزيعات والمفاهيم الإحصائية، وملاحظة أثر تغيير المعاملات والبيانات بشكل فوري وبصري.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-1.5">
+          <h3 class="text-sm font-extrabold text-indigo-800">3. مولدات الأسئلة والتغذية الراجعة</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            كيفية توليد أسئلة تدريبية متجددة، ودعم الفهم عبر الخطوات الإرشادية والتغذية الراجعة بدلاً من الاكتفاء بالإجابات النهائية.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-1.5">
+          <h3 class="text-sm font-extrabold text-sky-800">4. الإضافات الجديدة وملاحظات الطلبة</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            استعراض أحدث الأدوات والتحسينات التي أُضيفت للمنصة، ومشاركة أبرز انطباعات الطلبة وملاحظاتهم التطويرية.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="rounded-2xl bg-white/85 border border-slate-200 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600 font-semibold print-only-border">
+      <span>جامعة العقبة للتكنولوجيا — كلية العلوم والآداب — قسم المساقات</span>
+      <span>إعداد وتقديم: الدكتورة إسلام الصرايرة</span>
+    </footer>
+  </div>
+
+  <script>
+    // بيانات المحاور التفاعلية للندوة
+    const topicsData = {
+      overview: {
+        title: '1. نظرة عامة على المنصة وتجربة التصفح',
+        badge: 'الأساس والهيكلة',
+        summary: 'نتعرّف على فكرة المنصة ونشأتها لخدمة مساقات الإحصاء، وكيف جرى تنظيم الأقسام والروابط لتكون واضحة وسريعة الوصول عبر المتصفح على الحاسوب والهاتف دون تعقيد أو متطلبات تثبيت إضافية.',
+        points: [
+          'تسهيل الوصول إلى الأدوات التعليمية والتدريبية من نقطة واحدة منظمة.',
+          'ملاءمة العرض لمختلف أحجام الشاشات ووضوح الرموز والمخططات.',
+          'إمكانية التحديث المستمر وإضافة أدوات جديدة بسلاسة.'
+        ]
+      },
+      simulations: {
+        title: '2. المحاكيات والمختبرات البصرية',
+        badge: 'رؤية وتجربة مباشرة',
+        summary: 'نستعرض كيف تساعد المحاكيات والمختبرات البصرية الطلبة على ربط القوانين الإحصائية بالمعنى الفعلي للبيانات من خلال التفاعل المباشر وتغيير المدخلات ومراقبة النتائج فوراً.',
+        points: [
+          'فهم سلوك البيانات والتوزيعات والمفاهيم المجردة بصرياً.',
+          'تقليل رهبة المسائل والأرقام عبر التجريب والاستكشاف التفاعلي.',
+          'دعم الشرح الصفي والمراجعة البصرية السريعة.'
+        ]
+      },
+      generators: {
+        title: '3. مولدات الأسئلة والتغذية الراجعة',
+        badge: 'تدريب متجدد',
+        summary: 'نوضّح آلية عمل مولدات الأسئلة في تقديم تدريبات متجددة ومتنوعة، وكيف تسهم التغذية الراجعة والخطوات الإرشادية في بناء فهم حقيقي للمنطق الإحصائي.',
+        points: [
+          'إتاحة فرص تدريب متكررة ببيانات وأمثلة متجددة قبل الامتحانات.',
+          'توجيه الطالب لفهم سبب اختيار القانون أو خطوات الحل.',
+          'تعزيز الاعتماد على النفس في المراجعة والتقييم الذاتي.'
+        ]
+      },
+      additions: {
+        title: '4. الإضافات الجديدة وملاحظات الطلبة',
+        badge: 'تطوير مستمر',
+        summary: 'نستعرض ما أُضيف وتطوّر مؤخراً على المنصة وأدواتها، ونشارك أبرز ملاحظات الطلبة وتجربتهم العملية وكيف تُوظَّف هذه التغذية الراجعة في تحسين المنصة وتوثيق الأثر التعليمي.',
+        points: [
+          'عرض أحدث الأدوات والتحسينات التي أُضيفت مؤخراً للمنصة.',
+          'مناقشة انطباعات الطلبة وأكثر النقاط التي يستفيدون منها.',
+          'فتح باب النقاش لتبادل الأفكار والمقترحات المستقبلية.'
+        ]
+      }
+    };
+
+    // مراجع العناصر في الصفحة
+    const elements = {
+      toggleEditModeBtn: document.getElementById('toggleEditModeBtn'),
+      closeEditorBtn: document.getElementById('closeEditorBtn'),
+      editorPanel: document.getElementById('editorPanel'),
+      inputDate: document.getElementById('inputDate'),
+      inputTime: document.getElementById('inputTime'),
+      inputVenue: document.getElementById('inputVenue'),
+      inputUrl: document.getElementById('inputUrl'),
+      displayDate: document.getElementById('displayDate'),
+      displayTime: document.getElementById('displayTime'),
+      displayVenue: document.getElementById('displayVenue'),
+      displayUrlLink: document.getElementById('displayUrlLink'),
+      copyUrlBtn: document.getElementById('copyUrlBtn'),
+      copyInviteBtn: document.getElementById('copyInviteBtn'),
+      printPdfBtn: document.getElementById('printPdfBtn'),
+      resetDefaultsBtn: document.getElementById('resetDefaultsBtn'),
+      logoUploadInput: document.getElementById('logoUploadInput'),
+      universityLogoPreview: document.getElementById('universityLogoPreview'),
+      logoPlaceholder: document.getElementById('logoPlaceholder'),
+      clearLogoBtn: document.getElementById('clearLogoBtn'),
+      qrCodeContainer: document.getElementById('qrCodeContainer'),
+      topicTitle: document.getElementById('topicTitle'),
+      topicBadge: document.getElementById('topicBadge'),
+      topicSummary: document.getElementById('topicSummary'),
+      topicPoints: document.getElementById('topicPoints'),
+      toastBanner: document.getElementById('toastBanner'),
+      toastText: document.getElementById('toastText')
+    };
+
+    const defaults = {
+      date: 'يُحدَّد قريباً — مثال: الثلاثاء 22 ديسمبر 2026',
+      time: '12:30 ظهراً — 01:30 بعد الظهر',
+      venue: 'كلية العلوم والآداب — جامعة العقبة للتكنولوجيا (أو رابط اللقاء)',
+      url: 'https://username.github.io/statistics-platform/'
+    };
+
+    let toastTimeout = null;
+
+    // إظهار رسالة تنبيه ودية دون استخدام alert
+    function showToast(message) {
+      elements.toastText.textContent = message;
+      elements.toastBanner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        elements.toastBanner.classList.add('hidden');
+      }, 2800);
+    }
+
+    // تحديث رمز الاستجابة السريعة QR بناءً على الرابط المدخل
+    function renderQrCode(urlValue) {
+      elements.qrCodeContainer.innerHTML = '';
+      const safeUrl = (urlValue || '').trim() || defaults.url;
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(elements.qrCodeContainer, {
+          text: safeUrl,
+          width: 144,
+          height: 144,
+          colorDark: '#1e3a8a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        elements.qrCodeContainer.innerHTML = '<span class="text-xs text-slate-500">تعذر تحميل مكتبة QR</span>';
+      }
+    }
+
+    // مزامنة الحقول مع البطاقات المعروضة
+    function syncDetails() {
+      const dateVal = elements.inputDate.value.trim() || defaults.date;
+      const timeVal = elements.inputTime.value.trim() || defaults.time;
+      const venueVal = elements.inputVenue.value.trim() || defaults.venue;
+      let urlVal = elements.inputUrl.value.trim() || defaults.url;
+
+      if (!/^https?:\/\//i.test(urlVal)) {
+        urlVal = 'https://' + urlVal;
+      }
+
+      elements.displayDate.textContent = dateVal;
+      elements.displayTime.textContent = timeVal;
+      elements.displayVenue.textContent = venueVal;
+      elements.displayUrlLink.textContent = urlVal;
+      elements.displayUrlLink.href = urlVal;
+
+      renderQrCode(urlVal);
+    }
+
+    // نسخ نص إلى الحافظة مع بديل متوافق مع مختلف المتصفحات
+    function copyToClipboard(text, successMessage) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMessage))
+          .catch(() => fallbackCopy(text, successMessage));
+      } else {
+        fallbackCopy(text, successMessage);
+      }
+    }
+
+    function fallbackCopy(text, successMessage) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (e) {
+        showToast('تعذر النسخ تلقائياً، يمكنك النسخ يدوياً');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // أحداث لوحة التخصيص
+    elements.toggleEditModeBtn.addEventListener('click', () => {
+      elements.editorPanel.classList.toggle('hidden');
+    });
+
+    elements.closeEditorBtn.addEventListener('click', () => {
+      elements.editorPanel.classList.add('hidden');
+    });
+
+    [elements.inputDate, elements.inputTime, elements.inputVenue, elements.inputUrl].forEach((input) => {
+      input.addEventListener('input', syncDetails);
+    });
+
+    elements.resetDefaultsBtn.addEventListener('click', () => {
+      elements.inputDate.value = defaults.date;
+      elements.inputTime.value = defaults.time;
+      elements.inputVenue.value = defaults.venue;
+      elements.inputUrl.value = defaults.url;
+      syncDetails();
+      showToast('تمت استعادة البيانات الافتراضية');
+    });
+
+    // رفع شعار الجامعة وعرضه فوراً
+    elements.logoUploadInput.addEventListener('change', (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        elements.universityLogoPreview.src = e.target.result;
+        elements.universityLogoPreview.classList.remove('hidden');
+        elements.logoPlaceholder.classList.add('hidden');
+        showToast('تم تحميل شعار الجامعة بنجاح');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    elements.clearLogoBtn.addEventListener('click', () => {
+      elements.logoUploadInput.value = '';
+      elements.universityLogoPreview.src = '';
+      elements.universityLogoPreview.classList.add('hidden');
+      elements.logoPlaceholder.classList.remove('hidden');
+      showToast('تمت إزالة شعار الجامعة');
+    });
+
+    // نسخ الرابط أو نص الدعوة الكامل
+    elements.copyUrlBtn.addEventListener('click', () => {
+      copyToClipboard(elements.displayUrlLink.href, 'تم نسخ رابط المنصة');
+    });
+
+    elements.copyInviteBtn.addEventListener('click', () => {
+      const inviteText = [
+        'دعوة لحضور ندوة تعريفية: منصة الإحصاء التفاعلية ومولدات الأسئلة',
+        'جامعة العقبة للتكنولوجيا — كلية العلوم والآداب — قسم المساقات',
+        'تقديم: الدكتورة إسلام الصرايرة',
+        '',
+        'الموعد: ' + elements.displayDate.textContent,
+        'الوقت: ' + elements.displayTime.textContent,
+        'المكان / منصة اللقاء: ' + elements.displayVenue.textContent,
+        'رابط المنصة: ' + elements.displayUrlLink.href
+      ].join('\n');
+
+      copyToClipboard(inviteText, 'تم نسخ نص الدعوة الكامل');
+    });
+
+    // الطباعة أو الحفظ كـ PDF
+    elements.printPdfBtn.addEventListener('click', () => {
+      window.print();
+    });
+
+    // التبديل التفاعلي بين محاور الندوة
+    document.querySelectorAll('.topic-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-topic');
+        const data = topicsData[key];
+        if (!data) return;
+
+        document.querySelectorAll('.topic-tab').forEach((tab) => tab.classList.remove('active'));
+        btn.classList.add('active');
+
+        elements.topicTitle.textContent = data.title;
+        elements.topicBadge.textContent = data.badge;
+        elements.topicSummary.textContent = data.summary;
+        elements.topicPoints.innerHTML = data.points
+          .map((point) => `<li>${point}</li>`)
+          .join('');
+      });
+    });
+
+    // التهيئة الأولية عند تحميل الصفحة
+    syncDetails();
+  </script>
+</body>
+</html>
