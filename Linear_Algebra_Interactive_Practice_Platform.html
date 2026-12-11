@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linear Algebra Interactive Practice & Concept Studio | StatLens Suite</title>
+
+  <!-- Load Inter font for clean academic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Load Tailwind CSS for responsive academic styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configure MathJax v3 for crisp LaTeX matrices, determinants, systems, and notation -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      startup: {
+        typeset: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navyCore: '#0f172a',
+            cobaltAccent: '#1d4ed8',
+            tealLab: '#0d9488',
+            indigoConcept: '#4338ca',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top left, #eff6ff 0%, #f0fdfa 45%, #eef2ff 100%);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .surface-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(203, 213, 225, 0.7);
+    }
+
+    .banner-gradient {
+      background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 52%, #0f766e 100%);
+    }
+
+    .module-tab.active {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0d9488 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 10px 22px -6px rgba(29, 78, 216, 0.35);
+    }
+
+    .option-btn {
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+
+    .option-btn.selected {
+      border-color: #1d4ed8;
+      background-color: #dbeafe;
+      box-shadow: inset 0 0 0 1px #1d4ed8;
+    }
+
+    .option-btn.correct-choice {
+      border-color: #059669;
+      background-color: #d1fae5;
+      color: #064e3b;
+    }
+
+    .option-btn.wrong-choice {
+      border-color: #e11d48;
+      background-color: #ffe4e6;
+      color: #881337;
+    }
+
+    /* Ensure wide math expressions stay readable on mobile screens */
+    mjx-container[display="true"] {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding: 0.25rem 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-6 px-3 sm:px-6 lg:px-8">
+
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- Top Academic Header -->
+    <header class="banner-gradient text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2.5 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-teal-200 text-xs font-bold tracking-wide">
+            <span>LINEAR ALGEBRA PRACTICE &amp; CONCEPT WORKBENCH</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
+            Linear Algebra Interactive Practice &amp; Concept Studio
+          </h1>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            Explore core matrix operations, determinants and inverses, rank properties, and linear systems through structured concept references, interactive generators, and step-by-step worked solutions.
+          </p>
+        </div>
+
+        <!-- Live Practice Score & Streak Summary -->
+        <div class="grid grid-cols-3 gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex-shrink-0 text-center">
+          <div>
+            <div class="text-[11px] font-semibold text-teal-200">Score</div>
+            <div id="scoreCount" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">0</div>
+          </div>
+          <div class="border-x border-white/15 px-2">
+            <div class="text-[11px] font-semibold text-sky-200">Answered</div>
+            <div id="answeredCount" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">0</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold text-amber-200">Streak</div>
+            <div id="streakCount" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">0</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Topic Tabs -->
+    <nav class="surface-card rounded-2xl p-2 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-2" role="tablist" aria-label="Linear Algebra Topics">
+      <button type="button" data-module="matrices" class="module-tab active rounded-xl px-4 py-3 text-sm font-bold text-slate-700 border border-slate-200 transition cursor-pointer text-left sm:text-center">
+        Matrices &amp; Operations
+      </button>
+      <button type="button" data-module="determinants" class="module-tab rounded-xl px-4 py-3 text-sm font-bold text-slate-700 border border-slate-200 transition cursor-pointer text-left sm:text-center">
+        Determinants &amp; Inverses
+      </button>
+      <button type="button" data-module="systems" class="module-tab rounded-xl px-4 py-3 text-sm font-bold text-slate-700 border border-slate-200 transition cursor-pointer text-left sm:text-center">
+        Linear Systems &amp; Rank
+      </button>
+    </nav>
+
+    <!-- Main Two-Column Workspace: Interactive Generator + Concept Reference Card -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left 8 Columns: Interactive Practice Generator & Worked Solution -->
+      <section class="lg:col-span-8 surface-card rounded-3xl p-5 sm:p-7 shadow-md space-y-6">
+
+        <!-- Generator Controls Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="activeModuleTag" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-blue-100 text-blue-800">
+                Matrices &amp; Operations
+              </span>
+              <span id="problemTypeLabel" class="text-xs font-semibold text-slate-500">
+                Dynamic Practice Problem
+              </span>
+            </div>
+            <h2 id="moduleHeading" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">
+              Matrix Algebra, Transpose &amp; Product Rules
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <select id="patternFilter" aria-label="Problem Pattern Filter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none cursor-pointer">
+              <option value="all">All Topic Patterns</option>
+            </select>
+
+            <button type="button" id="newQuestionBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-700 hover:bg-blue-800 text-white shadow-sm transition cursor-pointer">
+              New Question
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Prompt & Mathematical Expression -->
+        <div id="questionCard" class="rounded-2xl bg-slate-50/90 border border-slate-200/90 p-5 space-y-4">
+          <div id="questionPrompt" class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
+            Loading problem...
+          </div>
+          <div id="questionMathBox" class="rounded-xl bg-white border border-slate-200/80 px-4 py-3 text-center text-base sm:text-lg text-slate-900 overflow-x-auto">
+            <!-- Dynamic LaTeX rendered here -->
+          </div>
+        </div>
+
+        <!-- Multiple Choice Options Grid -->
+        <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Answer Choices">
+          <!-- Buttons generated dynamically -->
+        </div>
+
+        <!-- Action Buttons: Check Answer / Reset Score -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex items-center gap-2.5">
+            <button type="button" id="checkAnswerBtn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+              Check Answer
+            </button>
+            <button type="button" id="toggleStepsBtn" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition cursor-pointer">
+              Show Worked Solution
+            </button>
+          </div>
+
+          <button type="button" id="resetStatsBtn" class="text-xs font-bold text-slate-500 hover:text-rose-600 transition cursor-pointer">
+            Reset Score &amp; Streak
+          </button>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="feedbackBox" class="hidden rounded-2xl p-4 text-sm font-semibold border">
+          <!-- Populated on answer check -->
+        </div>
+
+        <!-- Step-by-Step Worked Solution Panel -->
+        <div id="solutionPanel" class="hidden rounded-2xl bg-indigo-50/70 border border-indigo-200 p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-extrabold text-indigo-950">Step-by-Step Worked Solution</h3>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Concept Guide</span>
+          </div>
+          <ol id="solutionStepsList" class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-slate-800 leading-relaxed">
+            <!-- Dynamic steps -->
+          </ol>
+        </div>
+
+      </section>
+
+      <!-- Right 4 Columns: Quick Concept Reference Card -->
+      <aside class="lg:col-span-4 space-y-6">
+        <div class="surface-card rounded-3xl p-5 sm:p-6 shadow-md space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <h2 id="refTitle" class="text-base sm:text-lg font-extrabold text-slate-900">
+              Quick Concept Reference
+            </h2>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
+              Key Rules
+            </span>
+          </div>
+
+          <div id="referenceContent" class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <!-- Populated per active module -->
+          </div>
+        </div>
+
+        <!-- Practice Tip Box -->
+        <div class="rounded-3xl bg-gradient-to-br from-blue-50 to-teal-50 border border-blue-200/70 p-5 space-y-2 shadow-sm">
+          <h3 class="text-sm font-extrabold text-blue-950">Study Tip</h3>
+          <p id="studyTipText" class="text-xs text-slate-700 leading-relaxed">
+            Check matrix dimensions before multiplying: for $A_{m \times n}$ and $B_{p \times q}$, the product $AB$ exists only when $n = p$, and the resulting order is $m \times q$.
+          </p>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="surface-card rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600 font-medium">
+      <span>Linear Algebra Interactive Practice &amp; Concept Studio</span>
+      <span>Dynamic Problem Generator &bull; Instant Step-by-Step Solutions</span>
+    </footer>
+
+  </div>
+
+  <script>
+    /**
+     * Utility helpers for randomized integer generation and matrix LaTeX formatting.
+     */
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function fmtMat2x2(m) {
+      return `\\begin{bmatrix} ${m[0][0]} & ${m[0][1]} \\\\ ${m[1][0]} & ${m[1][1]} \\end{bmatrix}`;
+    }
+
+    function fmtMat2x3(m) {
+      return `\\begin{bmatrix} ${m[0][0]} & ${m[0][1]} & ${m[0][2]} \\\\ ${m[1][0]} & ${m[1][1]} & ${m[1][2]} \\end{bmatrix}`;
+    }
+
+    function fmtMat3x2(m) {
+      return `\\begin{bmatrix} ${m[0][0]} & ${m[0][1]} \\\\ ${m[1][0]} & ${m[1][1]} \\\\ ${m[2][0]} & ${m[2][1]} \\end{bmatrix}`;
+    }
+
+    function fmtMat3x3(m) {
+      return `\\begin{bmatrix} ${m[0][0]} & ${m[0][1]} & ${m[0][2]} \\\\ ${m[1][0]} & ${m[1][1]} & ${m[1][2]} \\\\ ${m[2][0]} & ${m[2][1]} & ${m[2][2]} \\end{bmatrix}`;
+    }
+
+    function fmtDet3x3(m) {
+      return `\\begin{vmatrix} ${m[0][0]} & ${m[0][1]} & ${m[0][2]} \\\\ ${m[1][0]} & ${m[1][1]} & ${m[1][2]} \\\\ ${m[2][0]} & ${m[2][1]} & ${m[2][2]} \\end{vmatrix}`;
+    }
+
+    /**
+     * Build unique 4-option sets from a correct answer and distinct distractors.
+     */
+    function buildChoiceSet(correctLatex, distractorsLatex) {
+      const unique = [];
+      const seen = new Set();
+
+      function addCandidate(val) {
+        const normalized = val.trim();
+        if (!seen.has(normalized)) {
+          seen.add(normalized);
+          unique.push(normalized);
+        }
+      }
+
+      addCandidate(correctLatex);
+      for (const d of distractorsLatex) {
+        if (unique.length >= 4) break;
+        addCandidate(d);
+      }
+
+      // Fallback numeric/symbolic distractors if needed
+      let fallbackIdx = 1;
+      while (unique.length < 4) {
+        const num = parseInt(correctLatex, 10);
+        if (!Number.isNaN(num)) {
+          addCandidate(String(num + (fallbackIdx % 2 === 0 ? -fallbackIdx : fallbackIdx)));
+        } else {
+          addCandidate(`\\text{Option } ${fallbackIdx}`);
+        }
+        fallbackIdx++;
+      }
+
+      const shuffled = shuffleArray(unique.slice(0, 4));
+      return {
+        options: shuffled,
+        correctIndex: shuffled.indexOf(correctLatex.trim())
+      };
+    }
+
+    /**
+     * Problem Generators for Module 1: Matrices & Operations
+     * Covers:
+     * - Scalar & identity linear combinations like kA - I
+     * - Matrix equality solving expressions like x - y
+     * - Matrix transpose A^T
+     * - Matrix product AB (2x2 by 2x2)
+     * - Symmetric matrix condition (a_ij = a_ji)
+     * - Product existence & resulting order (including undefined/non-conformable)
+     * - Transpose identities: (A+B)^T, (kA)^T, (A^T)^T
+     */
+    const matrixGenerators = {
+      scalar_identity: () => {
+        const k = pickRandom([2, 3, 4]);
+        const A = [
+          [randInt(1, 4), randInt(-3, 4)],
+          [randInt(-4, 3), randInt(1, 5)]
+        ];
+        const res = [
+          [k * A[0][0] - 1, k * A[0][1]],
+          [k * A[1][0], k * A[1][1] - 1]
+        ];
+        const wrong1 = [
+          [k * A[0][0], k * A[0][1]],
+          [k * A[1][0], k * A[1][1]]
+        ];
+        const wrong2 = [
+          [k * A[0][0] - 1, k * A[0][1] - 1],
+          [k * A[1][0] - 1, k * A[1][1] - 1]
+        ];
+        const wrong3 = [
+          [k * A[0][0] + 1, k * A[0][1]],
+          [k * A[1][0], k * A[1][1] + 1]
+        ];
+
+        const choices = buildChoiceSet(fmtMat2x2(res), [
+          fmtMat2x2(wrong1),
+          fmtMat2x2(wrong2),
+          fmtMat2x2(wrong3)
+        ]);
+
+        return {
+          patternLabel: 'Scalar & Identity Combination',
+          prompt: `Given matrix $A$ and the $2 \\times 2$ identity matrix $I$, evaluate $${k}A - I$.`,
+          mathDisplay: `$$A = ${fmtMat2x2(A)}, \\quad I = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} \\implies ${k}A - I = ?$$`,
+          ...choices,
+          steps: [
+            `Multiply every entry of $A$ by scalar $${k}$: $${k}A = ${fmtMat2x2([[k * A[0][0], k * A[0][1]], [k * A[1][0], k * A[1][1]]])}$.`,
+            `Subtract the identity matrix $I = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}$ from $${k}A$ entry-by-entry (affecting only the main diagonal).`,
+            `Result: $${fmtMat2x2(res)}$.`
+          ]
+        };
+      },
+
+      equality_solve: () => {
+        const x = randInt(2, 7);
+        const y = randInt(-3, 5);
+        const c1 = randInt(2, 4);
+        const d1 = randInt(1, 5);
+        const c2 = randInt(1, 4);
+        const d2 = randInt(1, 4);
+
+        const lhs11 = `${c1}x - ${d1}`;
+        const rhs11 = c1 * x - d1;
+        const lhs22 = `${c2}y + ${d2}`;
+        const rhs22 = c2 * y + d2;
+        const fixed12 = randInt(2, 6);
+        const fixed21 = randInt(-5, -1);
+
+        const ans = x - y;
+        const choices = buildChoiceSet(String(ans), [
+          String(x + y),
+          String(-ans),
+          String(ans + 2)
+        ]);
+
+        return {
+          patternLabel: 'Matrix Equality & Unknowns',
+          prompt: `Use matrix equality to solve for $x$ and $y$, then find the value of $x - y$.`,
+          mathDisplay: `$$\\begin{bmatrix} ${lhs11} & ${fixed12} \\\\ ${fixed21} & ${lhs22} \\end{bmatrix} = \\begin{bmatrix} ${rhs11} & ${fixed12} \\\\ ${fixed21} & ${rhs22} \\end{bmatrix}$$`,
+          ...choices,
+          steps: [
+            `Equate the $(1,1)$ entries: $${lhs11} = ${rhs11} \\implies ${c1}x = ${rhs11 + d1} \\implies x = ${x}$.`,
+            `Equate the $(2,2)$ entries: $${lhs22} = ${rhs22} \\implies ${c2}y = ${rhs22 - d2} \\implies y = ${y}$.`,
+            `Compute $x - y = (${x}) - (${y}) = ${ans}$.`
+          ]
+        };
+      },
+
+      transpose_matrix: () => {
+        const A = [
+          [randInt(1, 5), randInt(1, 6), randInt(1, 7)],
+          [randInt(1, 5), randInt(1, 6), randInt(1, 8)]
+        ];
+        const AT = [
+          [A[0][0], A[1][0]],
+          [A[0][1], A[1][1]],
+          [A[0][2], A[1][2]]
+        ];
+        const wrongOrderSameEntries = [
+          [A[0][0], A[0][1]],
+          [A[0][2], A[1][0]],
+          [A[1][1], A[1][2]]
+        ];
+        const wrongNegated = [
+          [-AT[0][0], -AT[0][1]],
+          [-AT[1][0], -AT[1][1]],
+          [-AT[2][0], -AT[2][1]]
+        ];
+        const choices = buildChoiceSet(fmtMat3x2(AT), [
+          fmtMat3x2(wrongOrderSameEntries),
+          fmtMat3x2(wrongNegated),
+          fmtMat2x3(A)
+        ]);
+
+        return {
+          patternLabel: 'Matrix Transpose',
+          prompt: `Find the transpose $A^T$ of the $2 \\times 3$ matrix $A$.`,
+          mathDisplay: `$$A = ${fmtMat2x3(A)} \\implies A^T = ?$$`,
+          ...choices,
+          steps: [
+            `A matrix of order $2 \\times 3$ has a transpose $A^T$ of order $3 \\times 2$.`,
+            `Row 1 of $A$ becomes Column 1 of $A^T$: $[${A[0][0]},\\ ${A[0][1]},\\ ${A[0][2]}]^T$.`,
+            `Row 2 of $A$ becomes Column 2 of $A^T$: $[${A[1][0]},\\ ${A[1][1]},\\ ${A[1][2]}]^T$, giving $${fmtMat3x2(AT)}$.`
+          ]
+        };
+      },
+
+      matrix_product: () => {
+        const A = [
+          [randInt(1, 4), randInt(-2, 3)],
+          [randInt(0, 3), randInt(1, 4)]
+        ];
+        const B = [
+          [randInt(1, 4), randInt(-3, 2)],
+          [randInt(1, 4), randInt(1, 4)]
+        ];
+        const AB = [
+          [A[0][0] * B[0][0] + A[0][1] * B[1][0], A[0][0] * B[0][1] + A[0][1] * B[1][1]],
+          [A[1][0] * B[0][0] + A[1][1] * B[1][0], A[1][0] * B[0][1] + A[1][1] * B[1][1]]
+        ];
+        const wrongHadamard = [
+          [A[0][0] * B[0][0], A[0][1] * B[0][1]],
+          [A[1][0] * B[1][0], A[1][1] * B[1][1]]
+        ];
+        const wrongBA = [
+          [B[0][0] * A[0][0] + B[0][1] * A[1][0], B[0][0] * A[0][1] + B[0][1] * A[1][1]],
+          [B[1][0] * A[0][0] + B[1][1] * A[1][0], B[1][0] * A[0][1] + B[1][1] * A[1][1]]
+        ];
+        const wrongShift = [
+          [AB[0][0] + 2, AB[0][1]],
+          [AB[1][0], AB[1][1] - 2]
+        ];
+
+        const choices = buildChoiceSet(fmtMat2x2(AB), [
+          fmtMat2x2(wrongHadamard),
+          fmtMat2x2(wrongBA),
+          fmtMat2x2(wrongShift)
+        ]);
+
+        return {
+          patternLabel: 'Matrix Product AB',
+          prompt: `Compute the matrix product $AB$ for the given $2 \\times 2$ matrices.`,
+          mathDisplay: `$$A = ${fmtMat2x2(A)}, \\quad B = ${fmtMat2x2(B)} \\implies AB = ?$$`,
+          ...choices,
+          steps: [
+            `Use row-by-column dot products: $(AB)_{ij} = \\sum_k A_{ik} B_{kj}$.`,
+            `First row: $(${A[0][0]})(${B[0][0]}) + (${A[0][1]})(${B[1][0]}) = ${AB[0][0]}$ and $(${A[0][0]})(${B[0][1]}) + (${A[0][1]})(${B[1][1]}) = ${AB[0][1]}$.`,
+            `Second row: $(${A[1][0]})(${B[0][0]}) + (${A[1][1]})(${B[1][0]}) = ${AB[1][0]}$ and $(${A[1][0]})(${B[0][1]}) + (${A[1][1]})(${B[1][1]}) = ${AB[1][1]}$.`
+          ]
+        };
+      },
+
+      symmetric_condition: () => {
+        const d1 = randInt(2, 8);
+        const d2 = randInt(3, 9);
+        const target = randInt(2, 9);
+        const shift = randInt(1, 5);
+        // Entry (2,1) is (x - shift), symmetric when x - shift = target => x = target + shift
+        const xVal = target + shift;
+
+        const choices = buildChoiceSet(String(xVal), [
+          String(target - shift),
+          String(-xVal),
+          String(target)
+        ]);
+
+        return {
+          patternLabel: 'Symmetric Matrix Condition',
+          prompt: `Determine the value of $x$ for which matrix $A$ is symmetric ($A^T = A$).`,
+          mathDisplay: `$$A = \\begin{bmatrix} ${d1} & ${target} \\\\ x - ${shift} & ${d2} \\end{bmatrix}$$`,
+          ...choices,
+          steps: [
+            `A square matrix $A$ is symmetric when $a_{ij} = a_{ji}$ for all entries.`,
+            `Here, the $(1,2)$ entry is $${target}$, so the $(2,1)$ entry must equal $${target}$: $x - ${shift} = ${target}$.`,
+            `Solving for $x$ gives $x = ${target} + ${shift} = ${xVal}$.`
+          ]
+        };
+      },
+
+      product_order_existence: () => {
+        const scenarios = [
+          {
+            m: 3, n: 4, p: 4, q: 2,
+            ans: '3 \\times 2',
+            distractors: ['4 \\times 4', '2 \\times 3', '\\text{AB does not exist}'],
+            reason: `Inner dimensions match ($4 = 4$), so $AB$ exists and has order $3 \\times 2$.`
+          },
+          {
+            m: 2, n: 5, p: 3, q: 4,
+            ans: '\\text{AB does not exist}',
+            distractors: ['2 \\times 4', '5 \\times 3', '3 \\times 5'],
+            reason: `The number of columns of $A$ ($5$) does not equal the number of rows of $B$ ($3$), so $AB$ is undefined.`
+          },
+          {
+            m: 3, n: 2, p: 2, q: 5,
+            ans: '3 \\times 5',
+            distractors: ['2 \\times 2', '5 \\times 3', '\\text{AB does not exist}'],
+            reason: `Inner dimensions match ($2 = 2$), producing a matrix of order $3 \\times 5$.`
+          },
+          {
+            m: 4, n: 3, p: 2, q: 5,
+            ans: '\\text{AB does not exist}',
+            distractors: ['4 \\times 5', '3 \\times 2', '2 \\times 3'],
+            reason: `Since $A$ has $3$ columns and $B$ has $2$ rows ($3 \\neq 2$), the product $AB$ does not exist.`
+          }
+        ];
+
+        const s = pickRandom(scenarios);
+        const choices = buildChoiceSet(s.ans, s.distractors);
+
+        return {
+          patternLabel: 'Matrix Product Order & Existence',
+          prompt: `Let $A$ be a $${s.m} \\times ${s.n}$ matrix and $B$ be a $${s.p} \\times ${s.q}$ matrix. What is the order of $AB$?`,
+          mathDisplay: `$$A_{${s.m} \\times ${s.n}}, \\quad B_{${s.p} \\times ${s.q}} \\implies AB = ?$$`,
+          ...choices,
+          steps: [
+            `Compare the inner dimensions: columns of $A$ = $${s.n}$ and rows of $B$ = $${s.p}$.`,
+            s.reason,
+            `Correct choice: $${s.ans}$.`
+          ]
+        };
+      },
+
+      transpose_identities: () => {
+        const cases = [
+          {
+            expr: '(A + B)^T',
+            desc: 'For any two matrices $A$ and $B$ of the same order, $(A + B)^T = ?$',
+            ans: 'A^T + B^T',
+            distractors: ['B^T A^T', 'A^T - B^T', 'AB'],
+            steps: [
+              `Transposition distributes over matrix addition/subtraction without reversing order.`,
+              `Therefore, $(A + B)^T = A^T + B^T$.`
+            ]
+          },
+          {
+            expr: '(kA)^T',
+            desc: 'For any scalar $k$ and matrix $A$, $(kA)^T = ?$',
+            ans: 'kA^T',
+            distractors: ['\\frac{1}{k}A^T', 'k^2 A^T', '-kA^T'],
+            steps: [
+              `A scalar factor $k$ factors directly outside the transpose operation.`,
+              `Therefore, $(kA)^T = kA^T$.`
+            ]
+          },
+          {
+            expr: '(A^T)^T',
+            desc: 'For any matrix $A$, $(A^T)^T = ?$',
+            ans: 'A',
+            distractors: ['A^T', '-A', 'I'],
+            steps: [
+              `Taking the transpose of a transposed matrix swaps rows and columns back to their original positions.`,
+              `Therefore, $(A^T)^T = A$.`
+            ]
+          }
+        ];
+
+        const c = pickRandom(cases);
+        const choices = buildChoiceSet(c.ans, c.distractors);
+
+        return {
+          patternLabel: 'Transpose Algebraic Properties',
+          prompt: c.desc,
+          mathDisplay: `$$${c.expr} = ?$$`,
+          ...choices,
+          steps: c.steps
+        };
+      }
+    };
+
+    /**
+     * Problem Generators for Module 2: Determinants & Inverses
+     * Covers:
+     * - Determinant of diagonal matrix diag(d1, d2, d3)
+     * - 3x3 determinant expansion
+     * - Scalar determinant scaling det(kA) = k^n det(A)
+     * - Identity matrix determinant det(I_3)
+     * - 2x2 matrix inverse
+     */
+    const determinantGenerators = {
+      diagonal_det: () => {
+        const d1 = pickRandom([2, 3, 4, 5, -2, -3]);
+        const d2 = pickRandom([-2, -3, -4, 2, 3]);
+        const d3 = pickRandom([-6, -4, -3, 2, 5]);
+        const detVal = d1 * d2 * d3;
+        const sumVal = d1 + d2 + d3;
+
+        const choices = buildChoiceSet(String(detVal), [
+          String(-detVal),
+          String(sumVal),
+          '0'
+        ]);
+
+        return {
+          patternLabel: 'Diagonal Matrix Determinant',
+          prompt: `Find the determinant of the diagonal matrix $D = \\operatorname{diag}(${d1}, ${d2}, ${d3})$.`,
+          mathDisplay: `$$D = \\operatorname{diag}(${d1}, ${d2}, ${d3}) \\implies |D| = ?$$`,
+          ...choices,
+          steps: [
+            `The determinant of a diagonal (or triangular) matrix equals the product of its main diagonal entries.`,
+            `Multiply the diagonal entries: $(${d1}) \\times (${d2}) \\times (${d3}) = ${detVal}$.`
+          ]
+        };
+      },
+
+      det_3x3: () => {
+        // Choose clean 3x3 entries with a zero to keep hand calculation transparent
+        const m = [
+          [randInt(1, 3), randInt(1, 3), 0],
+          [randInt(1, 4), randInt(1, 3), randInt(1, 3)],
+          [0, randInt(1, 2), randInt(1, 3)]
+        ];
+        // Expansion along row 1:
+        // m[0][0]*(m[1][1]*m[2][2] - m[1][2]*m[2][1]) - m[0][1]*(m[1][0]*m[2][2] - m[1][2]*m[2][0]) + 0
+        const minor11 = m[1][1] * m[2][2] - m[1][2] * m[2][1];
+        const minor12 = m[1][0] * m[2][2] - m[1][2] * m[2][0];
+        const detVal = m[0][0] * minor11 - m[0][1] * minor12;
+
+        const choices = buildChoiceSet(String(detVal), [
+          String(-detVal),
+          String(detVal + 4),
+          String(detVal - 4)
+        ]);
+
+        return {
+          patternLabel: '3x3 Determinant Evaluation',
+          prompt: `Evaluate the $3 \\times 3$ determinant.`,
+          mathDisplay: `$$${fmtDet3x3(m)} = ?$$`,
+          ...choices,
+          steps: [
+            `Expand along the first row: ${m[0][0]}(${m[1][1]}\\cdot${m[2][2]} - ${m[1][2]}\\cdot${m[2][1]}) - ${m[0][1]}(${m[1][0]}\\cdot${m[2][2]} - ${m[1][2]}\\cdot${m[2][0]}) + 0$.`,
+            `Evaluate the $2 \\times 2$ minors: minor $(1,1)$ = $${minor11}$ and minor $(1,2)$ = $${minor12}$.`,
+            `Compute ${m[0][0]}(${minor11}) - ${m[0][1]}(${minor12}) = ${detVal}$.`
+          ]
+        };
+      },
+
+      scalar_det_scaling: () => {
+        const n = pickRandom([2, 3]);
+        const k = pickRandom([2, 3]);
+        const detA = pickRandom([2, 3, 4, -2, 5]);
+        const scaledDet = Math.pow(k, n) * detA;
+        const naiveWrong = k * detA;
+
+        const choices = buildChoiceSet(String(scaledDet), [
+          String(naiveWrong),
+          String(Math.pow(k, n - 1) * detA),
+          String(scaledDet + detA)
+        ]);
+
+        return {
+          patternLabel: 'Scalar Multiple Determinant',
+          prompt: `Let $A$ be a $${n} \\times ${n}$ matrix with $\\det(A) = ${detA}$. Find $\\det(${k}A)$.`,
+          mathDisplay: `$$A_{${n} \\times ${n}}, \\quad |A| = ${detA} \\implies |${k}A| = ?$$`,
+          ...choices,
+          steps: [
+            `For an $n \\times n$ matrix and scalar $k$, $\\det(kA) = k^n \\det(A)$ because each of the $n$ rows is multiplied by $k$.`,
+            `Here $n = ${n}$ and $k = ${k}$, so $k^n = ${k}^{${n}} = ${Math.pow(k, n)}$.`,
+            `Multiply: $${Math.pow(k, n)} \\times (${detA}) = ${scaledDet}$.`
+          ]
+        };
+      },
+
+      identity_det: () => {
+        const size = pickRandom([2, 3, 4]);
+        const choices = buildChoiceSet('1', ['0', String(size), '-1']);
+
+        return {
+          patternLabel: 'Identity Matrix Determinant',
+          prompt: `What is the determinant of the $${size} \\times ${size}$ identity matrix $I_${size}$?`,
+          mathDisplay: `$$|I_${size}| = ?$$`,
+          ...choices,
+          steps: [
+            `The identity matrix $I_${size}$ is diagonal with $1$s along the entire main diagonal and $0$s elsewhere.`,
+            `The product of its diagonal entries is $1$, so $|I_${size}| = 1$.`
+          ]
+        };
+      },
+
+      inverse_2x2: () => {
+        // Construct a 2x2 matrix with determinant = 1 so inverse entries are clean integers
+        // det = ad - bc = 1 => choose b, c, d, then a = (1 + bc)/d or choose a, d, b with ad - bc = 1
+        const pairs = [
+          [[3, 5], [2, 3]],   // 9 - 10 = -1 -> adj is [[3, -5], [-2, 3]], div by -1 => [[-3, 5], [2, -3]]
+          [[2, 1], [1, 1]],   // 2 - 1 = 1 -> inv is [[1, -1], [-1, 2]]
+          [[4, 3], [1, 1]],   // 4 - 3 = 1 -> inv is [[1, -3], [-1, 4]]
+          [[5, 2], [2, 1]]    // 5 - 4 = 1 -> inv is [[1, -2], [-2, 5]]
+        ];
+        const M = pickRandom(pairs);
+        const a = M[0][0], b = M[0][1], c = M[1][0], d = M[1][1];
+        const det = a * d - b * c;
+
+        // Inverse = (1/det) * [[d, -b], [-c, a]]
+        const inv = [
+          [(d) / det, (-b) / det],
+          [(-c) / det, (a) / det]
+        ];
+        const wrongSignOffDiag = [
+          [inv[0][0], -inv[0][1]],
+          [-inv[1][0], inv[1][1]]
+        ];
+        const wrongAllNeg = [
+          [-inv[0][0], -inv[0][1]],
+          [-inv[1][0], -inv[1][1]]
+        ];
+
+        const choices = buildChoiceSet(fmtMat2x2(inv), [
+          fmtMat2x2(M),
+          fmtMat2x2(wrongSignOffDiag),
+          fmtMat2x2(wrongAllNeg)
+        ]);
+
+        return {
+          patternLabel: '2x2 Matrix Inverse',
+          prompt: `Find the inverse matrix $A^{-1}$ of the given $2 \\times 2$ matrix $A$.`,
+          mathDisplay: `$$A = ${fmtMat2x2(M)} \\implies A^{-1} = ?$$`,
+          ...choices,
+          steps: [
+            `Compute the determinant: $\\det(A) = (${a})(${d}) - (${b})(${c}) = ${det}$.`,
+            `Swap main diagonal entries ($a$ and $d$) and negate off-diagonal entries ($b$ and $c$): $\\begin{bmatrix} ${d} & ${-b} \\\\ ${-c} & ${a} \\end{bmatrix}$.`,
+            `Divide by $\\det(A) = ${det}$ to obtain $A^{-1} = ${fmtMat2x2(inv)}$.`
+          ]
+        };
+      }
+    };
+
+    /**
+     * Problem Generators for Module 3: Linear Systems & Rank
+     * Covers:
+     * - Rank and augmented matrix rank consistency/uniqueness/infinitely many solutions
+     * - Solving a 2x2 linear system for (x, y)
+     * - Maximum possible rank of an m x n matrix: min(m, n)
+     */
+    const systemGenerators = {
+      rank_consistency: () => {
+        const scenarios = [
+          {
+            m: 4, n: 3, rankA: 3, rankAug: 3,
+            ans: '\\text{a unique solution}',
+            distractors: ['\\text{no solution}', '\\text{infinitely many solutions}', '\\text{only the trivial solution}'],
+            steps: [
+              `Since $\\operatorname{rank}(A) = \\operatorname{rank}([A|B]) = 3$, the system $AX = B$ is consistent.`,
+              `Because the common rank equals the number of unknowns ($n = 3$), there is a unique solution.`
+            ]
+          },
+          {
+            m: 3, n: 4, rankA: 2, rankAug: 3,
+            ans: '\\text{no solution}',
+            distractors: ['\\text{a unique solution}', '\\text{infinitely many solutions}', '\\text{only the trivial solution}'],
+            steps: [
+              `Compare $\\operatorname{rank}(A) = 2$ with $\\operatorname{rank}([A|B]) = 3$.`,
+              `Because $\\operatorname{rank}(A) < \\operatorname{rank}([A|B])$, the system is inconsistent and has no solution.`
+            ]
+          },
+          {
+            m: 3, n: 4, rankA: 2, rankAug: 2,
+            ans: '\\text{infinitely many solutions}',
+            distractors: ['\\text{no solution}', '\\text{a unique solution}', '\\text{only the trivial solution}'],
+            steps: [
+              `Since $\\operatorname{rank}(A) = \\operatorname{rank}([A|B]) = 2$, the system is consistent.`,
+              `Because the rank ($2$) is strictly less than the number of unknowns ($n = 4$), there are free variables and infinitely many solutions.`
+            ]
+          }
+        ];
+
+        const s = pickRandom(scenarios);
+        const choices = buildChoiceSet(s.ans, s.distractors);
+
+        return {
+          patternLabel: 'Rank & Solution Classification',
+          prompt: `Let $A$ be a $${s.m} \\times ${s.n}$ coefficient matrix with $\\operatorname{rank}(A) = ${s.rankA}$ and $\\operatorname{rank}([A|B]) = ${s.rankAug}$. The linear system $AX = B$ has:`,
+          mathDisplay: `$$A_{${s.m} \\times ${s.n}}, \\quad \\operatorname{rank}(A) = ${s.rankA}, \\quad \\operatorname{rank}([A|B]) = ${s.rankAug}$$`,
+          ...choices,
+          steps: s.steps
+        };
+      },
+
+      solve_2x2_system: () => {
+        // Construct a 2x2 system with determinant 1:
+        // [3, 5; 2, 3] or [2, 1; 1, 1] or [3, 2; 1, 1]
+        const systems = [
+          { a1: 3, b1: 5, a2: 2, b2: 3 },
+          { a1: 2, b1: 1, a2: 1, b2: 1 },
+          { a1: 3, b1: 2, a2: 1, b2: 1 }
+        ];
+        const sys = pickRandom(systems);
+        const x = randInt(1, 4);
+        const y = randInt(1, 4);
+        const c1 = sys.a1 * x + sys.b1 * y;
+        const c2 = sys.a2 * x + sys.b2 * y;
+
+        const correctPair = `(${x}, ${y})`;
+        const choices = buildChoiceSet(correctPair, [
+          `(${y}, ${x})`,
+          `(${x + 1}, ${y})`,
+          `(${x}, ${y + 1})`
+        ]);
+
+        return {
+          patternLabel: 'Solving 2x2 Linear System',
+          prompt: `Which ordered pair $(x, y)$ solves the linear system?`,
+          mathDisplay: `$$\\begin{cases} ${sys.a1}x + ${sys.b1}y = ${c1} \\\\ ${sys.a2}x + ${sys.b2}y = ${c2} \\end{cases}$$`,
+          ...choices,
+          steps: [
+            `Substitute or eliminate to solve for one variable: from the second equation, $${sys.a2}(${x}) + ${sys.b2}(${y}) = ${c2}$.`,
+            `Check the first equation: $${sys.a1}(${x}) + ${sys.b1}(${y}) = ${c1}$.`,
+            `Both equations hold for $(x, y) = (${x}, ${y})$.`
+          ]
+        };
+      },
+
+      max_rank: () => {
+        const dims = [
+          [4, 6],
+          [5, 3],
+          [3, 5],
+          [6, 4]
+        ];
+        const [m, n] = pickRandom(dims);
+        const maxR = Math.min(m, n);
+        const prod = m * n;
+        const other = Math.max(m, n);
+
+        const choices = buildChoiceSet(String(maxR), [
+          String(other),
+          String(prod),
+          String(maxR + 1)
+        ]);
+
+        return {
+          patternLabel: 'Maximum Possible Rank',
+          prompt: `What is the largest possible rank of a $${m} \\times ${n}$ matrix?`,
+          mathDisplay: `$$\\text{Matrix size: } ${m} \\times ${n} \\implies \\max \\operatorname{rank} = ?$$`,
+          ...choices,
+          steps: [
+            `The rank of an $m \\times n$ matrix cannot exceed either the number of rows $m$ or the number of columns $n$.`,
+            `Therefore, $\\operatorname{rank} \\le \\min(${m}, ${n}) = ${maxR}$.`
+          ]
+        };
+      }
+    };
+
+    /**
+     * Module metadata, filter options, and concept reference cards.
+     */
+    const modulesConfig = {
+      matrices: {
+        tag: 'Matrices & Operations',
+        heading: 'Matrix Algebra, Transpose & Product Rules',
+        studyTip: 'Check matrix dimensions before multiplying: for A_{m×n} and B_{p×q}, AB exists only when n = p, resulting in order m × q.',
+        patterns: [
+          { value: 'all', label: 'All Matrix Patterns' },
+          { value: 'scalar_identity', label: 'Scalar & Identity (kA − I)' },
+          { value: 'equality_solve', label: 'Matrix Equality (x − y)' },
+          { value: 'transpose_matrix', label: 'Transpose Aᵀ' },
+          { value: 'matrix_product', label: 'Matrix Product AB' },
+          { value: 'symmetric_condition', label: 'Symmetric Matrix Condition' },
+          { value: 'product_order_existence', label: 'Order & Existence of AB' },
+          { value: 'transpose_identities', label: 'Transpose Identities' }
+        ],
+        generators: matrixGenerators,
+        referenceItems: [
+          {
+            title: 'Matrix Product & Order',
+            formula: '$$A_{m \\times n} B_{n \\times p} = C_{m \\times p}$$',
+            text: 'Defined only when columns of A equal rows of B; entry c_{ij} is row i of A dotted with column j of B.'
+          },
+          {
+            title: 'Transpose Rules',
+            formula: '$$(A + B)^T = A^T + B^T, \\quad (kA)^T = kA^T, \\quad (A^T)^T = A$$',
+            text: 'Swaps rows and columns while preserving scalar multiples and sums.'
+          },
+          {
+            title: 'Symmetric Matrices',
+            formula: '$$A^T = A \\iff a_{ij} = a_{ji}$$',
+            text: 'Entries mirrored across the main diagonal must be equal.'
+          }
+        ]
+      },
+      determinants: {
+        tag: 'Determinants & Inverses',
+        heading: 'Determinants, Scalar Scaling & 2×2 Inverses',
+        studyTip: 'Multiplying an n × n matrix by scalar k scales its determinant by k^n, not k.',
+        patterns: [
+          { value: 'all', label: 'All Determinant & Inverse Patterns' },
+          { value: 'diagonal_det', label: 'Diagonal Determinant diag(d₁,d₂,d₃)' },
+          { value: 'det_3x3', label: '3×3 Determinant' },
+          { value: 'scalar_det_scaling', label: 'Scalar Scaling |kA|' },
+          { value: 'identity_det', label: 'Identity Determinant |Iₙ|' },
+          { value: 'inverse_2x2', label: '2×2 Matrix Inverse A⁻¹' }
+        ],
+        generators: determinantGenerators,
+        referenceItems: [
+          {
+            title: 'Diagonal & Identity Determinants',
+            formula: '$$\\det(\\operatorname{diag}(d_1, d_2, d_3)) = d_1 d_2 d_3, \\quad \\det(I_n) = 1$$',
+            text: 'The determinant of a diagonal matrix is the product of its diagonal entries.'
+          },
+          {
+            title: 'Scalar Scaling Rule',
+            formula: '$$\\det(kA) = k^n \\det(A) \\quad (A \\text{ is } n \\times n)$$',
+            text: 'Each of the n rows contributes a factor of k to the determinant.'
+          },
+          {
+            title: '2×2 Inverse Formula',
+            formula: '$$\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}^{-1} = \\frac{1}{ad - bc} \\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$$',
+            text: 'Requires ad - bc ≠ 0; swap diagonal entries and negate off-diagonal entries.'
+          }
+        ]
+      },
+      systems: {
+        tag: 'Linear Systems & Rank',
+        heading: 'Matrix Rank, Consistency & Linear Systems',
+        studyTip: 'For an m × n matrix, rank is at most min(m, n). Consistency depends on comparing rank(A) and rank([A|B]).',
+        patterns: [
+          { value: 'all', label: 'All System & Rank Patterns' },
+          { value: 'rank_consistency', label: 'Rank & Solution Type' },
+          { value: 'solve_2x2_system', label: 'Solve 2×2 System (x, y)' },
+          { value: 'max_rank', label: 'Maximum Rank of m×n Matrix' }
+        ],
+        generators: systemGenerators,
+        referenceItems: [
+          {
+            title: 'Upper Bound on Rank',
+            formula: '$$\\operatorname{rank}(A_{m \\times n}) \\le \\min(m, n)$$',
+            text: 'Rank cannot exceed either the row count or column count.'
+          },
+          {
+            title: 'Consistency & Uniqueness',
+            formula: '$$\\operatorname{rank}(A) \\neq \\operatorname{rank}([A|B]) \\implies \\text{No Solution}$$',
+            text: 'If rank(A) = rank([A|B]) = r, there is a unique solution when r = n, and infinitely many when r < n.'
+          },
+          {
+            title: '2×2 Linear Systems',
+            formula: '$$a_1 x + b_1 y = c_1, \\quad a_2 x + b_2 y = c_2$$',
+            text: 'Solve by elimination or substitution and verify both equations with (x, y).'
+          }
+        ]
+      }
+    };
+
+    /**
+     * Application state & DOM references.
+     */
+    const state = {
+      module: 'matrices',
+      pattern: 'all',
+      currentQuestion: null,
+      selectedIndex: null,
+      checked: false,
+      score: 0,
+      answered: 0,
+      streak: 0
+    };
+
+    const dom = {
+      scoreCount: document.getElementById('scoreCount'),
+      answeredCount: document.getElementById('answeredCount'),
+      streakCount: document.getElementById('streakCount'),
+      activeModuleTag: document.getElementById('activeModuleTag'),
+      problemTypeLabel: document.getElementById('problemTypeLabel'),
+      moduleHeading: document.getElementById('moduleHeading'),
+      patternFilter: document.getElementById('patternFilter'),
+      newQuestionBtn: document.getElementById('newQuestionBtn'),
+      questionPrompt: document.getElementById('questionPrompt'),
+      questionMathBox: document.getElementById('questionMathBox'),
+      optionsContainer: document.getElementById('optionsContainer'),
+      checkAnswerBtn: document.getElementById('checkAnswerBtn'),
+      toggleStepsBtn: document.getElementById('toggleStepsBtn'),
+      resetStatsBtn: document.getElementById('resetStatsBtn'),
+      feedbackBox: document.getElementById('feedbackBox'),
+      solutionPanel: document.getElementById('solutionPanel'),
+      solutionStepsList: document.getElementById('solutionStepsList'),
+      referenceContent: document.getElementById('referenceContent'),
+      studyTipText: document.getElementById('studyTipText')
+    };
+
+    function typesetMath(targetEl) {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+        window.MathJax.typesetPromise(targetEl ? [targetEl] : undefined).catch(() => {});
+      }
+    }
+
+    function updateStatsUI() {
+      dom.scoreCount.textContent = String(state.score);
+      dom.answeredCount.textContent = String(state.answered);
+      dom.streakCount.textContent = String(state.streak);
+    }
+
+    function populatePatternFilter() {
+      const cfg = modulesConfig[state.module];
+      dom.patternFilter.innerHTML = cfg.patterns
+        .map(p => `<option value="${p.value}">${p.label}</option>`)
+        .join('');
+      state.pattern = 'all';
+      dom.patternFilter.value = 'all';
+    }
+
+    function renderConceptReference() {
+      const cfg = modulesConfig[state.module];
+      dom.referenceContent.innerHTML = cfg.referenceItems
+        .map(item => `
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-1.5">
+            <div class="font-bold text-slate-900 text-xs sm:text-sm">${item.title}</div>
+            <div class="text-xs text-indigo-950 font-medium overflow-x-auto">${item.formula}</div>
+            <p class="text-xs text-slate-600 leading-relaxed">${item.text}</p>
+          </div>
+        `)
+        .join('');
+
+      dom.studyTipText.textContent = cfg.studyTip;
+      typesetMath(dom.referenceContent.parentElement);
+    }
+
+    function generateProblem() {
+      const cfg = modulesConfig[state.module];
+      const genKeys = Object.keys(cfg.generators);
+      const chosenKey = state.pattern === 'all' ? pickRandom(genKeys) : state.pattern;
+      const generatorFn = cfg.generators[chosenKey] || cfg.generators[genKeys[0]];
+
+      state.currentQuestion = generatorFn();
+      state.selectedIndex = null;
+      state.checked = false;
+
+      dom.activeModuleTag.textContent = cfg.tag;
+      dom.moduleHeading.textContent = cfg.heading;
+      dom.problemTypeLabel.textContent = state.currentQuestion.patternLabel;
+
+      dom.questionPrompt.textContent = state.currentQuestion.prompt;
+      dom.questionMathBox.innerHTML = state.currentQuestion.mathDisplay;
+
+      dom.feedbackBox.className = 'hidden rounded-2xl p-4 text-sm font-semibold border';
+      dom.feedbackBox.innerHTML = '';
+
+      dom.solutionPanel.classList.add('hidden');
+      dom.toggleStepsBtn.textContent = 'Show Worked Solution';
+
+      dom.solutionStepsList.innerHTML = state.currentQuestion.steps
+        .map(step => `<li>${step}</li>`)
+        .join('');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      dom.optionsContainer.innerHTML = state.currentQuestion.options
+        .map((optLatex, idx) => `
+          <button type="button" data-index="${idx}" class="option-btn w-full text-left rounded-2xl border border-slate-200 bg-white px-4 py-3.5 flex items-center gap-3 cursor-pointer">
+            <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-slate-800 font-extrabold text-xs flex items-center justify-center">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base font-medium text-slate-900 overflow-x-auto">$$${optLatex}$$</span>
+          </button>
+        `)
+        .join('');
+
+      dom.checkAnswerBtn.disabled = true;
+
+      // Attach option click handlers
+      dom.optionsContainer.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.checked) return;
+          const idx = Number(btn.getAttribute('data-index'));
+          state.selectedIndex = idx;
+
+          dom.optionsContainer.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          dom.checkAnswerBtn.disabled = false;
+        });
+      });
+
+      typesetMath(document.querySelector('main'));
+    }
+
+    function checkCurrentAnswer() {
+      if (state.checked || state.selectedIndex === null || !state.currentQuestion) return;
+
+      state.checked = true;
+      state.answered += 1;
+
+      const isCorrect = state.selectedIndex === state.currentQuestion.correctIndex;
+      const optionButtons = dom.optionsContainer.querySelectorAll('.option-btn');
+
+      optionButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('selected');
+        if (idx === state.currentQuestion.correctIndex) {
+          btn.classList.add('correct-choice');
+        } else if (idx === state.selectedIndex && !isCorrect) {
+          btn.classList.add('wrong-choice');
+        }
+      });
+
+      dom.feedbackBox.classList.remove('hidden');
+      if (isCorrect) {
+        state.score += 1;
+        state.streak += 1;
+        dom.feedbackBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+        dom.feedbackBox.innerHTML = 'Correct! Review the step-by-step solution below or generate another question.';
+      } else {
+        state.streak = 0;
+        dom.feedbackBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+        dom.feedbackBox.innerHTML = 'Not quite. The highlighted option shows the right result—check the worked steps below.';
+      }
+
+      updateStatsUI();
+
+      // Automatically reveal worked solution after checking an answer
+      dom.solutionPanel.classList.remove('hidden');
+      dom.toggleStepsBtn.textContent = 'Hide Worked Solution';
+      typesetMath(dom.solutionPanel);
+    }
+
+    // Topic tab switching
+    document.querySelectorAll('.module-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const nextModule = tab.getAttribute('data-module');
+        if (!modulesConfig[nextModule]) return;
+
+        state.module = nextModule;
+        document.querySelectorAll('.module-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        populatePatternFilter();
+        renderConceptReference();
+        generateProblem();
+      });
+    });
+
+    // Pattern filter change
+    dom.patternFilter.addEventListener('change', (e) => {
+      state.pattern = e.target.value;
+      generateProblem();
+    });
+
+    // New question button
+    dom.newQuestionBtn.addEventListener('click', () => {
+      generateProblem();
+    });
+
+    // Check answer button
+    dom.checkAnswerBtn.addEventListener('click', () => {
+      checkCurrentAnswer();
+    });
+
+    // Toggle worked solution button
+    dom.toggleStepsBtn.addEventListener('click', () => {
+      const willShow = dom.solutionPanel.classList.contains('hidden');
+      dom.solutionPanel.classList.toggle('hidden');
+      dom.toggleStepsBtn.textContent = willShow ? 'Hide Worked Solution' : 'Show Worked Solution';
+      if (willShow) {
+        typesetMath(dom.solutionPanel);
+      }
+    });
+
+    // Reset stats button
+    dom.resetStatsBtn.addEventListener('click', () => {
+      state.score = 0;
+      state.answered = 0;
+      state.streak = 0;
+      updateStatsUI();
+    });
+
+    // Initial boot
+    updateStatsUI();
+    populatePatternFilter();
+    renderConceptReference();
+    generateProblem();
+  </script>
+</body>
+</html>
