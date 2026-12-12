@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار الرياضيات التفاعلي - الصف الخامس</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #0ea5e9;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+    margin-bottom: 25px;
+  }
+
+  header h1 {
+    font-size: 1.9rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  header p {
+    font-size: 1.05rem;
+    opacity: 0.9;
+  }
+
+  .controls-bar {
+    background: var(--card);
+    padding: 18px 25px;
+    border-radius: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+  }
+
+  .student-info {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .student-info input {
+    padding: 10px 15px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .student-info input:focus {
+    border-color: var(--primary);
+  }
+
+  .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-generate {
+    background-color: var(--accent);
+    color: #fff;
+  }
+  .btn-generate:hover {
+    background-color: #d97706;
+    transform: translateY(-2px);
+  }
+
+  .btn-submit {
+    background-color: var(--success);
+    color: white;
+    font-size: 1.1rem;
+    padding: 14px 32px;
+  }
+  .btn-submit:hover {
+    background-color: #059669;
+    transform: translateY(-2px);
+  }
+
+  .topic-badge {
+    display: inline-block;
+    background: #eff6ff;
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    border: 1px solid #bfdbfe;
+  }
+
+  .question-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    border: 2px solid var(--border);
+    transition: border-color 0.3s;
+  }
+
+  .question-card.correct-card {
+    border-color: var(--success);
+    background-color: #f0fdf4;
+  }
+
+  .question-card.wrong-card {
+    border-color: var(--danger);
+    background-color: #fef2f2;
+  }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .q-num {
+    background: var(--primary);
+    color: white;
+    min-width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+    margin-top: 2px;
+  }
+
+  .q-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    flex: 1;
+  }
+
+  /* Fraction styling */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 4px;
+    font-size: 0.92em;
+    line-height: 1.1;
+  }
+  .frac > span:first-child {
+    border-bottom: 2px solid currentColor;
+    padding: 0 4px 2px;
+  }
+  .frac > span:last-child {
+    padding: 2px 4px 0;
+  }
+  .mixed {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    direction: ltr;
+    margin: 0 4px;
+    font-weight: 700;
+  }
+  .math-ltr {
+    direction: ltr;
+    display: inline-block;
+    unicode-bidi: isolate;
+    font-weight: 700;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.05rem;
+    background: #f8fafc;
+    transition: all 0.2s;
+  }
+
+  .option-label:hover {
+    border-color: var(--secondary);
+    background: #f0f9ff;
+  }
+
+  .option-label input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  .option-label.selected {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+
+  .option-label.correct-opt {
+    border-color: var(--success) !important;
+    background: #dcfce7 !important;
+    color: #065f46;
+  }
+
+  .option-label.wrong-opt {
+    border-color: var(--danger) !important;
+    background: #fee2e2 !important;
+    color: #991b1b;
+  }
+
+  .feedback-box {
+    margin-top: 14px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: none;
+  }
+
+  .feedback-box.show {
+    display: block;
+  }
+
+  .feedback-correct {
+    background: #dcfce7;
+    color: #065f46;
+  }
+
+  .feedback-wrong {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+
+  .coord-svg-container {
+    text-align: center;
+    margin: 15px 0;
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .submit-section {
+    text-align: center;
+    margin: 30px 0;
+  }
+
+  #result-modal {
+    display: none;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 3px solid var(--primary);
+  }
+
+  #result-modal h2 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 15px auto;
+    font-size: 1.8rem;
+    font-weight: 900;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+  }
+
+  .score-circle span {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>اختبار الرياضيات الشامل (مولّد الأسئلة التفاعلي)</h1>
+    <p>الصف الخامس الأساسي | الكسور، المستوى الإحداثي، قابلية القسمة، التحليل، الجذور، والأسئلة الإحصائية</p>
+  </header>
+
+  <div class="controls-bar">
+    <div class="student-info">
+      <input type="text" id="studentName" placeholder="اسم الطالب / الطالبة">
+      <input type="text" id="studentSection" placeholder="الشعبة">
+    </div>
+    <button class="btn btn-generate" onclick="generateNewExam()">
+      🔄 توليد نموذج أسئلة جديد (أرقام متغيرة)
+    </button>
+  </div>
+
+  <div id="result-modal">
+    <h2 id="result-title">نتيجة الاختبار</h2>
+    <div class="score-circle">
+      <div id="score-text">0 / 20</div>
+      <span>الدرجة النهائية</span>
+    </div>
+    <p id="result-msg" style="font-size: 1.1rem; font-weight: 700;"></p>
+  </div>
+
+  <form id="quiz-form">
+    <div id="questions-container"></div>
+    <div class="submit-section">
+      <button type="button" class="btn btn-submit" onclick="gradeExam()">✅ تسليم الاختبار وعرض النتيجة</button>
+    </div>
+  </form>
+</div>
+
+<script>
+// Helper functions for rendering fractions cleanly
+function frac(num, den) {
+  return `<span class="mixed"><span class="frac"><span>${num}</span><span>${den}</span></span></span>`;
+}
+function mixed(whole, num, den) {
+  return `<span class="mixed">${whole}<span class="frac"><span>${num}</span><span>${den}</span></span></span>`;
+}
+function gcd(a, b) {
+  return b === 0 ? a : gcd(b, a % b);
+}
+function lcm(a, b) {
+  return (a * b) / gcd(a, b);
+}
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+function shuffle(array) {
+  let arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+let currentQuestions = [];
+
+function buildQuestions() {
+  const qs = [];
+
+  // 1. تحويل عدد كسري إلى كسر غير فعلي
+  {
+    const w = randInt(3, 9);
+    const d = [3, 4, 5, 6, 7, 8, 9][randInt(0, 6)];
+    const n = randInt(1, d - 1);
+    const impNum = w * d + n;
+    const correct = frac(impNum, d);
+    const opts = shuffle([
+      correct,
+      frac(w + n + d, d),
+      frac(w * n + d, d),
+      frac(impNum + 2, d)
+    ]);
+    qs.push({
+      topic: "التحويل بين الأعداد الكسرية والكسور غير الفعلية",
+      text: `اكتب العدد الكسري ${mixed(w, n, d)} في صورة كسر غير فعلي:`,
+      options: opts,
+      answer: correct,
+      explanation: `نضرب العدد الصحيح في المقام ثم نجمع البسط: (${w} × ${d}) + ${n} = ${impNum}، ويبقى المقام ${d}.`
+    });
+  }
+
+  // 2. تحويل كسر غير فعلي إلى عدد كسري في أبسط صورة
+  {
+    const pairs = [
+      { n: 23, d: 4, w: 5, rn: 3, rd: 4 },
+      { n: 34, d: 8, w: 4, rn: 1, rd: 4 },
+      { n: 47, d: 9, w: 5, rn: 2, rd: 9 },
+      { n: 26, d: 6, w: 4, rn: 1, rd: 3 },
+      { n: 38, d: 7, w: 5, rn: 3, rd: 7 }
+    ];
+    const p = pairs[randInt(0, pairs.length - 1)];
+    const correct = mixed(p.w, p.rn, p.rd);
+    const opts = shuffle([
+      correct,
+      mixed(p.w - 1, p.rn + 1, p.rd),
+      mixed(p.w + 1, p.rn, p.rd),
+      mixed(p.w, p.rd, p.rn + 1)
+    ]);
+    qs.push({
+      topic: "التحويل بين الأعداد الكسرية والكسور غير الفعلية",
+      text: `اكتب الكسر غير الفعلي ${frac(p.n, p.d)} في صورة عدد كسري في أبسط صورة:`,
+      options: opts,
+      answer: correct,
+      explanation: `بقسمة ${p.n} على ${p.d} يكون الناتج ${p.w} والباقي يكتب في البسط بعد التبسيط ليصبح ${correct}.`
+    });
+  }
+
+  // 3. العدد المفقود في التحويل
+  {
+    const w = randInt(4, 7);
+    const d = randInt(5, 9);
+    const rem = randInt(2, d - 1);
+    const top = w * d + rem;
+    const correct = `${rem}`;
+    const opts = shuffle([`${rem}`, `${rem - 1}`, `${d}`, `${w}`]);
+    qs.push({
+      topic: "التحويل بين الأعداد الكسرية والكسور غير الفعلية",
+      text: `ما العدد المناسب في المربع لتصبح العبارة صحيحة: ${frac(top, d)} = ${mixed(w, "⬜", d)} ؟`,
+      options: opts,
+      answer: correct,
+      explanation: `لأن ${w} × ${d} = ${w * d}، ويتبقى للوصول إلى ${top} العدد ${rem}.`
+    });
+  }
+
+  // 4. مقارنة الكسور والأعداد الكسرية (1)
+  {
+    const scenarios = [
+      { a: frac(7, 9), b: frac(7, 12), ans: ">", exp: "عند تساوي البسطين، الكسر ذو المقام الأصغر هو الأكبر." },
+      { a: frac(5, 13), b: frac(9, 13), ans: "<", exp: "عند تساوي المقامين، الكسر ذو البسط الأكبر هو الأكبر." },
+      { a: mixed(2, 3, 4), b: frac(11, 4), ans: "=", exp: "لأن 2 و 3/4 تساوي 11/4 عند تحويلها لكسر غير فعلي." },
+      { a: mixed(4, 2, 3), b: mixed(4, 4, 6), ans: "=", exp: "الكسر 4/6 يكافئ 2/3 بعد القسمة على 2." }
+    ];
+    const s = scenarios[randInt(0, scenarios.length - 1)];
+    qs.push({
+      topic: "مقارنة الكسور والأعداد الكسرية",
+      text: `اختر الإشارة المناسبة للمقارنة بين: ${s.a} <span style="margin:0 8px;">⬜</span> ${s.b}`,
+      options: [">", "<", "="],
+      answer: s.ans,
+      explanation: s.exp
+    });
+  }
+
+  // 5. مقارنة الكسور والأعداد الكسرية (2)
+  {
+    const scenarios = [
+      { a: mixed(3, 1, 2), b: mixed(3, 5, 8), ans: "<", exp: "3 و 1/2 تكافئ 3 و 4/8، وهي أصغر من 3 و 5/8." },
+      { a: mixed(3, 2, 6), b: frac(19, 6), ans: ">", exp: "3 و 2/6 تساوي 20/6 وهي أكبر من 19/6." },
+      { a: frac(3, 4), b: frac(2, 3), ans: ">", exp: "بتوحيد المقامات: 9/12 أكبر من 8/12." }
+    ];
+    const s = scenarios[randInt(0, scenarios.length - 1)];
+    qs.push({
+      topic: "مقارنة الكسور والأعداد الكسرية",
+      text: `اختر الإشارة المناسبة للمقارنة بين: ${s.a} <span style="margin:0 8px;">⬜</span> ${s.b}`,
+      options: [">", "<", "="],
+      answer: s.ans,
+      explanation: s.exp
+    });
+  }
+
+  // 6. جمع الأعداد الكسرية
+  {
+    const problems = [
+      { q: `${mixed(2, 3, 10)} + ${mixed(1, 2, 5)}`, ans: mixed(3, 7, 10), w1: mixed(3, 5, 15), w2: mixed(3, 5, 10), w3: mixed(4, 1, 10), exp: "نوحد المقامات: 2/5 = 4/10، ثم نجمع: 2 + 1 = 3 و 3/10 + 4/10 = 7/10." },
+      { q: `${mixed(3, 1, 4)} + ${mixed(2, 3, 8)}`, ans: mixed(5, 5, 8), w1: mixed(5, 4, 12), w2: mixed(5, 1, 2), w3: mixed(6, 1, 8), exp: "نوحد المقامات: 1/4 = 2/8، ثم نجمع ليصبح الناتج 5 و 5/8." }
+    ];
+    const p = problems[randInt(0, problems.length - 1)];
+    qs.push({
+      topic: "العمليات الحسابية على الكسور",
+      text: `أوجد ناتج الجمع في أبسط صورة: <span class="math-ltr">${p.q}</span>`,
+      options: shuffle([p.ans, p.w1, p.w2, p.w3]),
+      answer: p.ans,
+      explanation: p.exp
+    });
+  }
+
+  // 7. طرح الأعداد الكسرية
+  {
+    const problems = [
+      { q: `${mixed(4, 1, 3)} - ${mixed(1, 5, 6)}`, ans: mixed(2, 1, 2), w1: mixed(3, 1, 2), w2: mixed(2, 4, 3), w3: mixed(3, 4, 6), exp: "4 و 2/6 تصبح 3 و 8/6، نطرح 1 و 5/6 فيبقى 2 و 3/6 = 2 و 1/2." },
+      { q: `5 - ${mixed(2, 3, 7)}`, ans: mixed(2, 4, 7), w1: mixed(3, 3, 7), w2: mixed(3, 4, 7), w3: mixed(2, 3, 7), exp: "نعيد تجميع 5 إلى 4 و 7/7، ثم نطرح 2 و 3/7 فيكون الناتج 2 و 4/7." }
+    ];
+    const p = problems[randInt(0, problems.length - 1)];
+    qs.push({
+      topic: "العمليات الحسابية على الكسور",
+      text: `أوجد ناتج الطرح في أبسط صورة: <span class="math-ltr">${p.q}</span>`,
+      options: shuffle([p.ans, p.w1, p.w2, p.w3]),
+      answer: p.ans,
+      explanation: p.exp
+    });
+  }
+
+  // 8. ضرب الكسور
+  {
+    const problems = [
+      { q: `${frac(5, 8)} × ${frac(12, 15)}`, ans: frac(1, 2), w1: frac(17, 23), w2: frac(3, 4), w3: frac(2, 5), exp: "بالاختصار: 5 مع 15 تعطي 1/3، و 12 مع 8 تعطي 3/2، حاصل الضرب = 1/2." },
+      { q: `${frac(21, 36)} × ${frac(18, 28)}`, ans: frac(3, 8), w1: frac(3, 4), w2: frac(7, 12), w3: frac(1, 2), exp: "بالاختصار: 21 مع 28 تعطي 3/4، و 18 مع 36 تعطي 1/2، حاصل الضرب = 3/8." }
+    ];
+    const p = problems[randInt(0, problems.length - 1)];
+    qs.push({
+      topic: "العمليات الحسابية على الكسور",
+      text: `أوجد ناتج الضرب في أبسط صورة: <span class="math-ltr">${p.q}</span>`,
+      options: shuffle([p.ans, p.w1, p.w2, p.w3]),
+      answer: p.ans,
+      explanation: p.exp
+    });
+  }
+
+  // 9. قسمة الكسور
+  {
+    const problems = [
+      { q: `${frac(9, 14)} ÷ ${frac(3, 7)}`, ans: mixed(1, 1, 2), w1: frac(27, 98), w2: frac(2, 3), w3: mixed(2, 1, 2), exp: "نحول القسمة إلى ضرب بالمقلوب: (9/14) × (7/3) = 3/2 = 1 و 1/2." },
+      { q: `30 ÷ ${frac(5, 6)}`, ans: "36", w1: "25", w2: "150", w3: "30", exp: "نضرب 30 في مقلوب الكسر (6/5): (30 ÷ 5) × 6 = 6 × 6 = 36." }
+    ];
+    const p = problems[randInt(0, problems.length - 1)];
+    qs.push({
+      topic: "العمليات الحسابية على الكسور",
+      text: `أوجد ناتج القسمة في أبسط صورة: <span class="math-ltr">${p.q}</span>`,
+      options: shuffle([p.ans, p.w1, p.w2, p.w3]),
+      answer: p.ans,
+      explanation: p.exp
+    });
+  }
+
+  // 10. المستوى الإحداثي (تحديد إحداثيات نقطة)
+  {
+    const pts = [
+      { name: "A", x: 0, y: 2 },
+      { name: "B", x: 4, y: 3 },
+      { name: "C", x: 2, y: 5 },
+      { name: "F", x: 5, y: 4 }
+    ];
+    const target = pts[randInt(0, pts.length - 1)];
+    const correct = `<span class="math-ltr">(${target.x}, ${target.y})</span>`;
+    const wrong1 = `<span class="math-ltr">(${target.y}, ${target.x})</span>`;
+    const wrong2 = `<span class="math-ltr">(${target.x + 1}, ${target.y})</span>`;
+    const wrong3 = `<span class="math-ltr">(${target.x}, ${target.y === 5 ? 4 : target.y + 1})</span>`;
+
+    const svgGrid = `
+      <div class="coord-svg-container">
+        <svg width="240" height="240" viewBox="-30 -20 250 250" style="direction:ltr;">
+          <!-- Grid lines -->
+          ${[0,1,2,3,4,5].map(i => `
+            <line x1="${i*35}" y1="0" x2="${i*35}" y2="175" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="0" y1="${i*35}" x2="175" y2="${i*35}" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="${i*35}" y="195" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">${i}</text>
+            <text x="-15" y="${175 - i*35 + 5}" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">${i === 0 ? '' : i}</text>
+          `).join('')}
+          <!-- Axes -->
+          <line x1="0" y1="0" x2="0" y2="175" stroke="#0f172a" stroke-width="3"/>
+          <line x1="0" y1="175" x2="185" y2="175" stroke="#0f172a" stroke-width="3"/>
+          <text x="195" y="180" font-size="14" font-weight="bold" fill="#2563eb">X</text>
+          <text x="0" y="-8" font-size="14" font-weight="bold" text-anchor="middle" fill="#2563eb">Y</text>
+          <!-- Points -->
+          ${pts.map(p => `
+            <circle cx="${p.x*35}" cy="${175 - p.y*35}" r="6" fill="#0d9488"/>
+            <text x="${p.x*35 + 10}" y="${175 - p.y*35 - 6}" font-size="14" font-weight="bold" fill="#b91c1c">${p.name}</text>
+          `).join('')}
+        </svg>
+      </div>
+    `;
+
+    qs.push({
+      topic: "المستوى الإحداثي",
+      text: `بالاعتماد على المستوى الإحداثي المجاور، ما الزوج المرتب الذي يمثل النقطة <strong>${target.name}</strong>؟ ${svgGrid}`,
+      options: shuffle([correct, wrong1, wrong2, wrong3]),
+      answer: correct,
+      explanation: `نبدأ من نقطة الأصل (0,0)، نتحرك أفقياً بمقدار ${target.x} على محور X، ثم نصعد رأسياً بمقدار ${target.y} على محور Y.`
+    });
+  }
+
+  // 11. المستوى الإحداثي (مفهوم الأزواج المرتبة)
+  {
+    qs.push({
+      topic: "المستوى الإحداثي",
+      text: `ما الفرق بين موقع النقطة <span class="math-ltr">(2, 5)</span> وموقع النقطة <span class="math-ltr">(5, 2)</span> في المستوى الإحداثي؟`,
+      options: shuffle([
+        "نقطتان مختلفتان تماماً؛ لأن ترتيب الإحداثي X والإحداثي Y مهم",
+        "لهما نفس الموقع تماماً في المستوى الإحداثي",
+        "كلاهما تقعان على محور السينات X",
+        "كلاهما تقعان على محور الصادات Y"
+      ]),
+      answer: "نقطتان مختلفتان تماماً؛ لأن ترتيب الإحداثي X والإحداثي Y مهم",
+      explanation: "في الزوج المرتب (x, y) يمثل العدد الأول الحركة الأفقية والثاني الحركة الرأسية، لذا (2, 5) يختلف عن (5, 2)."
+    });
+  }
+
+  // 12. قابلية القسمة
+  {
+    const cases = [
+      { num: 5148, div: "4 و 6 و 9 معاً", exp: "5148 زوجي ويقبل على 3 (مجموع أرقامه 18) فيقبل على 6 و 9، وآخر رقمين 48 يقبلان على 4." },
+      { num: 3416, div: "4 فقط من بين (4، 6، 9)", exp: "العدد 16 يقبل القسمة على 4، بينما مجموع أرقامه 14 فلا يقبل على 3 أو 6 أو 9." },
+      { num: 2730, div: "6 فقط من بين (4، 6، 9)", exp: "زوجي ومجموع أرقامه 12 يقبل على 3 فيقبل على 6، لكن 30 لا تقبل على 4، و12 لا تقبل على 9." },
+      { num: 8244, div: "4 و 6 و 9 معاً", exp: "44 تقبل على 4، ومجموع أرقامه 18 يقبل على 9، وهو زوجي فيقبل على 6." }
+    ];
+    const c = cases[randInt(0, cases.length - 1)];
+    qs.push({
+      topic: "قابلية القسمة والمضاعفات",
+      text: `العدد <strong>${c.num}</strong> يقبل القسمة على:`,
+      options: shuffle([
+        c.div,
+        "لا يقبل القسمة على أي من (4، 6، 9)",
+        "9 فقط من بين (4، 6، 9)",
+        "4 و 9 فقط ولا يقبل على 6"
+      ]),
+      answer: c.div,
+      explanation: c.exp
+    });
+  }
+
+  // 13. المضاعفات
+  {
+    const base = [6, 7, 8, 9][randInt(0, 3)];
+    const nth = randInt(6, 10);
+    const ans = base * nth;
+    qs.push({
+      topic: "قابلية القسمة والمضاعفات",
+      text: `ما المضاعف رقم <strong>${nth}</strong> للعدد <strong>${base}</strong>؟`,
+      options: shuffle([`${ans}`, `${ans + base}`, `${ans - base}`, `${base + nth}`]),
+      answer: `${ans}`,
+      explanation: `المضاعف رقم ${nth} للعدد ${base} هو ناتج ضرب ${base} × ${nth} = ${ans}.`
+    });
+  }
+
+  // 14. التحليل إلى العوامل الأولية
+  {
+    const items = [
+      { n: 90, ans: "2 × 3 × 3 × 5", w1: "2 × 9 × 5", w2: "2 × 3 × 15", w3: "3 × 3 × 10", exp: "90 = 9 × 10 = (3 × 3) × (2 × 5)." },
+      { n: 126, ans: "2 × 3 × 3 × 7", w1: "2 × 7 × 9", w2: "6 × 21", w3: "2 × 3 × 21", exp: "126 = 2 × 63 = 2 × 7 × 9 = 2 × 3 × 3 × 7." }
+    ];
+    const it = items[randInt(0, items.length - 1)];
+    qs.push({
+      topic: "التحليل إلى العوامل الأولية",
+      text: `ما التحليل الصحيح للعدد <strong>${it.n}</strong> إلى عوامله الأولية؟`,
+      options: shuffle([
+        `<span class="math-ltr">${it.ans}</span>`,
+        `<span class="math-ltr">${it.w1}</span>`,
+        `<span class="math-ltr">${it.w2}</span>`,
+        `<span class="math-ltr">${it.w3}</span>`
+      ]),
+      answer: `<span class="math-ltr">${it.ans}</span>`,
+      explanation: it.exp
+    });
+  }
+
+  // 15. العامل المشترك الأكبر (ع.م.أ)
+  {
+    const pairs = [
+      { a: 24, b: 36, ans: 12 },
+      { a: 36, b: 56, ans: 4 },
+      { a: 18, b: 27, ans: 9 },
+      { a: 16, b: 24, ans: 8 }
+    ];
+    const p = pairs[randInt(0, pairs.length - 1)];
+    qs.push({
+      topic: "العامل المشترك الأكبر (ع.م.أ)",
+      text: `ما العامل المشترك الأكبر (ع.م.أ) للعددين <strong>${p.a}</strong> و <strong>${p.b}</strong>؟`,
+      options: shuffle([`${p.ans}`, `${p.ans * 2}`, `${Math.max(1, p.ans / 2)}`, `${lcm(p.a, p.b)}`]),
+      answer: `${p.ans}`,
+      explanation: `أكبر عدد يقسم كلاً من ${p.a} و ${p.b} بدون باقٍ هو ${p.ans}.`
+    });
+  }
+
+  // 16. المضاعف المشترك الأصغر (م.م.أ)
+  {
+    const pairs = [
+      { a: 8, b: 12, ans: 24 },
+      { a: 12, b: 36, ans: 36 },
+      { a: 6, b: 9, ans: 18 },
+      { a: 10, b: 15, ans: 30 }
+    ];
+    const p = pairs[randInt(0, pairs.length - 1)];
+    qs.push({
+      topic: "المضاعف المشترك الأصغر (م.م.أ)",
+      text: `ما المضاعف المشترك الأصغر (م.م.أ) للعددين <strong>${p.a}</strong> و <strong>${p.b}</strong>؟`,
+      options: shuffle([`${p.ans}`, `${gcd(p.a, p.b)}`, `${p.a * p.b}`, `${p.ans + p.a}`]),
+      answer: `${p.ans}`,
+      explanation: `أصغر مضاعف مشترك للعددين ${p.a} و ${p.b} هو ${p.ans}.`
+    });
+  }
+
+  // 17. مربع العدد والجذر التربيعي
+  {
+    const isSquare = randInt(0, 1) === 0;
+    if (isSquare) {
+      const base = [7, 8, 9, 11, 12][randInt(0, 4)];
+      const sq = base * base;
+      qs.push({
+        topic: "مربع العدد والجذر التربيعي",
+        text: `ما قيمة مربع العدد <strong>${base}</strong> (<span class="math-ltr">${base}²</span>)؟`,
+        options: shuffle([`${sq}`, `${base * 2}`, `${sq + base}`, `${base + 2}`]),
+        answer: `${sq}`,
+        explanation: `مربع العدد ${base} يعني ضرب العدد في نفسه: ${base} × ${base} = ${sq}.`
+      });
+    } else {
+      const base = [7, 8, 9, 10, 12][randInt(0, 4)];
+      const sq = base * base;
+      qs.push({
+        topic: "مربع العدد والجذر التربيعي",
+        text: `ما قيمة الجذر التربيعي للعدد <strong>${sq}</strong> (<span class="math-ltr">√${sq}</span>)؟`,
+        options: shuffle([`${base}`, `${sq / 2}`, `${base + 1}`, `${base - 1}`]),
+        answer: `${base}`,
+        explanation: `لأن ${base} × ${base} = ${sq}، فإن الجذر التربيعي لـ ${sq} هو ${base}.`
+      });
+    }
+  }
+
+  // 18. مسألة حياتية (الزراعة / التوابل)
+  {
+    const isFarm = randInt(0, 1) === 0;
+    if (isFarm) {
+      qs.push({
+        topic: "مسائل حياتية ومهارات التفكير العليا",
+        text: `لدى مزارع ${mixed(5, 3, 4)} كغم من البذور، زرع منها ${mixed(2, 1, 2)} كغم في الحقل الأول. كم كيلوغراماً من البذور بقي لديه؟`,
+        options: shuffle([mixed(3, 1, 4), mixed(3, 2, 2), mixed(8, 1, 4), mixed(2, 1, 4)]),
+        answer: mixed(3, 1, 4),
+        explanation: `نطرح: (5 و 3/4) - (2 و 2/4) = 3 و 1/4 كغم.`
+      });
+    } else {
+      qs.push({
+        topic: "مسائل حياتية ومهارات التفكير العليا",
+        text: `وزّع عامل في محل للتوابل ${frac(9, 100)} كغم من الزعفران في علب بالتساوي، واضعاً في كل علبة ${frac(3, 200)} كغم. كم علبة استعمل لذلك؟`,
+        options: shuffle(["6 علب", "3 علب", "12 علبة", "9 علب"]),
+        answer: "6 علب",
+        explanation: `نقسم: (9/100) ÷ (3/200) = (9/100) × (200/3) = 3 × 2 = 6 علب.`
+      });
+    }
+  }
+
+  // 19. التمييز بين الأسئلة الإحصائية وغير الإحصائية (السؤال الإضافي الأول)
+  {
+    const statQs = [
+      {
+        q: "ما الهواية المفضلة لدى طلبة الصف الخامس في مدرستك؟",
+        type: "سؤال إحصائي",
+        exp: "سؤال إحصائي؛ لأنه يوجه لمجموعة من الطلبة وتتنوع إجاباته من طالب لآخر."
+      },
+      {
+        q: "كم عدد الساعات التي يقضيها طلبة صفك في المطالعة أسبوعياً؟",
+        type: "سؤال إحصائي",
+        exp: "سؤال إحصائي؛ لأن إجاباته تختلف وتتباين بين الطلبة."
+      },
+      {
+        q: "كم عدد أيام الأسبوع؟",
+        type: "سؤال غير إحصائي",
+        exp: "سؤال غير إحصائي؛ لأن له إجابة واحدة ثابتة ومحددة (7 أيام) ولا تتغير."
+      },
+      {
+        q: "كم عاصمة للمملكة الأردنية الهاشمية؟",
+        type: "سؤال غير إحصائي",
+        exp: "سؤال غير إحصائي؛ لأن له إجابة واحدة محددة فقط (عمّان)."
+      }
+    ];
+    const item = statQs[randInt(0, statQs.length - 1)];
+    qs.push({
+      topic: "التمييز بين الأسئلة الإحصائية وغير الإحصائية",
+      text: `صنّف السؤال الآتي: <strong>"${item.q}"</strong>`,
+      options: ["سؤال إحصائي", "سؤال غير إحصائي"],
+      answer: item.type,
+      explanation: item.exp
+    });
+  }
+
+  // 20. التمييز بين الأسئلة الإحصائية وغير الإحصائية (السؤال الإضافي الثاني)
+  {
+    const pairs = [
+      {
+        correct: "ما أطوال طلبة الصف الخامس في المدرسة؟",
+        w1: "كم طول برج خليفة؟",
+        w2: "في أي عام استقلت المملكة الأردنية الهاشمية؟",
+        w3: "ما ناتج ضرب 7 × 8؟",
+        exp: "السؤال الإحصائي هو الذي يتوقع إجابات متعددة ومتنوعة، مثل أطوال مجموعة من الطلبة."
+      },
+      {
+        correct: "ما الفاكهة المفضلة لدى زوار حديقة الطيور؟",
+        w1: "كم عدد أشهر السنة الميلادية؟",
+        w2: "ما درجة غليان الماء النقي؟",
+        w3: "كم عدد أضلاع المثلث؟",
+        exp: "تختلف الفاكهة المفضلة من زائر لآخر، لذا فهو سؤال إحصائي، بينما بقية الأسئلة لها إجابة واحدة ثابتة."
+      }
+    ];
+    const p = pairs[randInt(0, pairs.length - 1)];
+    qs.push({
+      topic: "التمييز بين الأسئلة الإحصائية وغير الإحصائية",
+      text: `أيّ الأسئلة الآتية يُعدّ <strong>سؤالاً إحصائياً</strong>؟`,
+      options: shuffle([p.correct, p.w1, p.w2, p.w3]),
+      answer: p.correct,
+      explanation: p.exp
+    });
+  }
+
+  return qs;
+}
+
+function renderQuestions() {
+  const container = document.getElementById("questions-container");
+  container.innerHTML = "";
+  currentQuestions.forEach((q, idx) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+    card.id = `q-card-${idx}`;
+
+    const optionsHtml = q.options.map((opt, oIdx) => `
+      <label class="option-label" id="opt-label-${idx}-${oIdx}" onclick="selectOption(${idx}, ${oIdx})">
+        <input type="radio" name="q${idx}" value="${oIdx}">
+        <span>${opt}</span>
+      </label>
+    `).join("");
+
+    card.innerHTML = `
+      <div class="topic-badge">${q.topic}</div>
+      <div class="q-header">
+        <div class="q-num">${idx + 1}</div>
+        <div class="q-text">${q.text}</div>
+      </div>
+      <div class="options-grid">
+        ${optionsHtml}
+      </div>
+      <div class="feedback-box" id="feedback-${idx}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectOption(qIdx, oIdx) {
+  const q = currentQuestions[qIdx];
+  q.options.forEach((_, idx) => {
+    const lbl = document.getElementById(`opt-label-${qIdx}-${idx}`);
+    if (lbl) lbl.classList.remove("selected");
+  });
+  const chosenLbl = document.getElementById(`opt-label-${qIdx}-${oIdx}`);
+  if (chosenLbl) chosenLbl.classList.add("selected");
+}
+
+function gradeExam() {
+  let score = 0;
+  currentQuestions.forEach((q, idx) => {
+    const selectedRadio = document.querySelector(`input[name="q${idx}"]:checked`);
+    const card = document.getElementById(`q-card-${idx}`);
+    const feedback = document.getElementById(`feedback-${idx}`);
+
+    card.classList.remove("correct-card", "wrong-card");
+    feedback.classList.remove("show", "feedback-correct", "feedback-wrong");
+
+    let userChoiceText = null;
+    if (selectedRadio) {
+      const chosenIndex = parseInt(selectedRadio.value);
+      userChoiceText = q.options[chosenIndex];
+    }
+
+    // Highlight options
+    q.options.forEach((opt, oIdx) => {
+      const lbl = document.getElementById(`opt-label-${idx}-${oIdx}`);
+      lbl.classList.remove("correct-opt", "wrong-opt");
+      if (opt === q.answer) {
+        lbl.classList.add("correct-opt");
+      } else if (selectedRadio && parseInt(selectedRadio.value) === oIdx) {
+        lbl.classList.add("wrong-opt");
+      }
+    });
+
+    if (userChoiceText === q.answer) {
+      score++;
+      card.classList.add("correct-card");
+      feedback.classList.add("show", "feedback-correct");
+      feedback.innerHTML = `✔️ إجابة صحيحة! ${q.explanation}`;
+    } else {
+      card.classList.add("wrong-card");
+      feedback.classList.add("show", "feedback-wrong");
+      feedback.innerHTML = `❌ إجابة غير صحيحة. ${q.explanation}`;
+    }
+  });
+
+  const name = document.getElementById("studentName").value.trim() || "البطل";
+  const resultModal = document.getElementById("result-modal");
+  const scoreText = document.getElementById("score-text");
+  const resultTitle = document.getElementById("result-title");
+  const resultMsg = document.getElementById("result-msg");
+
+  resultTitle.innerText = `نتيجة الطالب: ${name}`;
+  scoreText.innerText = `${score} / ${currentQuestions.length}`;
+
+  const pct = (score / currentQuestions.length) * 100;
+  if (pct >= 90) {
+    resultMsg.innerText = "ممتاز! أداء رائع ومتميز 🌟";
+    resultMsg.style.color = "#059669";
+  } else if (pct >= 70) {
+    resultMsg.innerText = "جيد جداً! أحسنت، استمر بالتدريب 👏";
+    resultMsg.style.color = "#2563eb";
+  } else {
+    resultMsg.innerText = "حاول مرة أخرى! راجع الملاحظات أسفل كل سؤال للتعلم 💪";
+    resultMsg.style.color = "#d97706";
+  }
+
+  resultModal.style.display = "block";
+  resultModal.scrollIntoView({ behavior: "smooth" });
+}
+
+function generateNewExam() {
+  document.getElementById("result-modal").style.display = "none";
+  currentQuestions = buildQuestions();
+  renderQuestions();
+}
+
+// Initialize on load
+window.onload = generateNewExam;
+</script>
+</body>
+</html>
