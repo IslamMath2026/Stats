@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار التربية الاجتماعية — من صـ 34 إلى صـ 60</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --ink: #172033;
+      --muted: #55627a;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --bad: #b91c1c;
+      --bad-soft: #fef2f2;
+      --border: #dce3ee;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 28px auto;
+      padding: 0 18px 48px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: 0 10px 25px rgba(29, 78, 216, 0.16);
+    }
+
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+    }
+
+    .header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    .meta-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .meta-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+    }
+
+    .meta-box strong {
+      color: var(--accent);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      background: #1e40af;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.22rem;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 8px;
+    }
+
+    .word-bank {
+      background: var(--accent-soft);
+      border: 1px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .word-bank-title {
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .word-chip {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .q-item {
+      padding: 12px 14px;
+      border: 1px solid #e8edf5;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #fcfdff;
+    }
+
+    .q-text {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .blank-input, .text-input {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.95rem;
+      min-width: 170px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .tf-options {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tf-btn {
+      padding: 6px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .tf-btn.selected-true {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .tf-btn.selected-false {
+      background: var(--bad-soft);
+      border-color: var(--bad);
+      color: var(--bad);
+    }
+
+    .answer-badge {
+      display: none;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    body.show-answers .answer-badge {
+      display: inline-block;
+    }
+
+    .feedback {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .feedback.ok { color: var(--ok); }
+    .feedback.bad { color: var(--bad); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: right;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .score-banner {
+      display: none;
+      background: var(--warn-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    @media print {
+      .controls, .score-banner { display: none !important; }
+      body { background: #fff; }
+      .section, .header { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>اختبار التربية الاجتماعية — مراجعة وتدريب</h1>
+      <p>المقرر: من صـ 34 إلى صـ 60 | يشمل: إملأ الفراغ (الكلمات موجودة)، صح وخطأ، كتابة اسم المهنة (بدون كلمات)، والتواريخ الوطنية</p>
+    </div>
+
+    <div class="meta-bar">
+      <div class="meta-box"><strong>المادة:</strong> التربية الاجتماعية</div>
+      <div class="meta-box"><strong>الحدود الدراسية:</strong> من صـ 34 إلى صـ 60</div>
+      <div class="meta-box"><strong>التواريخ (حفظ غيباً):</strong> 25 أيار 1946 • 9 حزيران • 16 نيسان</div>
+    </div>
+
+    <div class="controls">
+      <div class="btn-group">
+        <button class="primary" onclick="checkAnswers()">تحقق من الإجابات</button>
+        <button onclick="toggleAnswers()">إظهار / إخفاء الإجابات النموذجية</button>
+        <button onclick="resetQuiz()">إعادة ضبط</button>
+      </div>
+      <div class="btn-group">
+        <button onclick="window.print()">طباعة الورقة</button>
+      </div>
+    </div>
+
+    <div id="scoreBanner" class="score-banner"></div>
+
+    <!-- القسم الأول: إملأ الفراغ (الكلمات موجودة) -->
+    <div class="section">
+      <h2 class="section-title">أولاً: إملأ الفراغ بالكلمة المناسبة (الكلمات موجودة)</h2>
+      <div class="word-bank">
+        <span class="word-bank-title">بنك الكلمات:</span>
+        <div class="words">
+          <span class="word-chip">الكتابة</span>
+          <span class="word-chip">الحساب</span>
+          <span class="word-chip">الصداقات</span>
+          <span class="word-chip">مواهبه</span>
+          <span class="word-chip">المشكلات</span>
+          <span class="word-chip">المحتاج</span>
+          <span class="word-chip">الضيف</span>
+          <span class="word-chip">اللباس</span>
+          <span class="word-chip">المشاركة</span>
+          <span class="word-chip">السكان</span>
+          <span class="word-chip">الآمن</span>
+        </div>
+      </div>
+
+      <div id="fillQuestions"></div>
+    </div>
+
+    <!-- القسم الثاني: صح وخطأ -->
+    <div class="section">
+      <h2 class="section-title">ثانياً: ضع إشارة (✓) أمام العبارة الصحيحة وإشارة (✗) أمام العبارة الخاطئة</h2>
+      <div id="tfQuestions"></div>
+    </div>
+
+    <!-- القسم الثالث: اكتب اسم كل مهنة (بدون كلمات) -->
+    <div class="section">
+      <h2 class="section-title">ثالثاً: اكتب اسم كل مهنة بناءً على الوصف (الكلمات غير موجودة)</h2>
+      <div id="jobQuestions"></div>
+    </div>
+
+    <!-- القسم الرابع: التواريخ الوطنية (حفظ غيباً) -->
+    <div class="section">
+      <h2 class="section-title">رابعاً: التواريخ والمناسبات الوطنية (حفظ غيباً)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>التاريخ</th>
+            <th>المناسبة الوطنية</th>
+            <th>إدخال الطالب للمراجعة</th>
+          </tr>
+        </thead>
+        <tbody id="datesBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const fillData = [
+      {
+        q: "من أهمية التعليم للطفل تعلّم القراءة و________ و________ والعلوم المختلفة.",
+        answers: ["الكتابة", "الحساب"],
+        dual: true
+      },
+      {
+        q: "يساعد التعليم الطفل على تكوين ________ وكشف ________ وقدراته.",
+        answers: ["الصداقات", "مواهبه"],
+        dual: true
+      },
+      {
+        q: "من المهارات المتنوعة التي يتعلمها الطفل: البحث وحلّ ________.",
+        answers: ["المشكلات"]
+      },
+      {
+        q: "من العادات والتقاليد الأردنية التي يتميّز بها المجتمع الأردني: مساعدة ________، والترحيب بـ________، و________ التقليدي.",
+        answers: ["المحتاج", "الضيف", "اللباس"],
+        triple: true
+      },
+      {
+        q: "من العادات الأردنية الأصيلة التي تدل على التعاون والتكاتف: ________ والتعاون، ومساعدة المحتاج.",
+        answers: ["المشاركة"]
+      },
+      {
+        q: "يتعرّف الطالب في التربية الاجتماعية مكونات المجتمع من ________ وأهمية المعلم وأماكن اللعب ________.",
+        answers: ["السكان", "الآمن"],
+        dual: true
+      }
+    ];
+
+    const tfData = [
+      { q: "يساعد التعليم الطفل على تعلّم القيم والسلوك الصحيح.", ans: true },
+      { q: "لا أثر للتعليم في اكتشاف مواهب الطفل وقدراته.", ans: false },
+      { q: "يتميّز المجتمع الأردني بعادات وتقاليد منها مساعدة المحتاج والترحيب بالضيف.", ans: true },
+      { q: "ارتداء الزي التراثي الشعبي يُعدّ من العادات والتقاليد المرتبطة بالمجتمع الأردني.", ans: true },
+      { q: "العمل الجماعي والمساعدة في الحصاد أو المناسبات يعكسان معنى المشاركة والتعاون.", ans: true },
+      { q: "اللعب في أماكن غير آمنة أفضل للأطفال من اللعب في الأماكن الآمنة.", ans: false }
+    ];
+
+    const jobData = [
+      { desc: "يقوم بتعليم الطلاب وشرح الدروس في المدرسة.", ans: "المعلم" },
+      { desc: "يعالج المرضى ويهتم بصحة الناس.", ans: "الطبيب" },
+      { desc: "يُعدّ ويحضّر الطعام بمهارة.", ans: "الطاهي" },
+      { desc: "يزرع الأرض ويعتني بالمحاصيل الزراعية.", ans: "المزارع" },
+      { desc: "يعرض السلع ويبيعها للناس في المتجر.", ans: "البائع" },
+      { desc: "يكتب البرامج والتطبيقات باستخدام الحاسوب.", ans: "المبرمج" },
+      { desc: "يصمّم المباني والمشاريع الهندسية ويخطط لها.", ans: "المهندس" }
+    ];
+
+    const datesData = [
+      { date: "25 أيار 1946", occasion: "عيد الاستقلال" },
+      { date: "9 حزيران", occasion: "عيد الجلوس" },
+      { date: "16 نيسان", occasion: "يوم العلم" }
+    ];
+
+    const tfState = {};
+
+    function renderAll() {
+      const fillContainer = document.getElementById("fillQuestions");
+      fillContainer.innerHTML = "";
+      fillData.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "q-item";
+        let inputsHtml = "";
+        if (item.triple) {
+          inputsHtml = `
+            <input class="blank-input" id="fill-${idx}-0" placeholder="الفراغ الأول" />
+            <input class="blank-input" id="fill-${idx}-1" placeholder="الفراغ الثاني" />
+            <input class="blank-input" id="fill-${idx}-2" placeholder="الفراغ الثالث" />
+          `;
+        } else if (item.dual) {
+          inputsHtml = `
+            <input class="blank-input" id="fill-${idx}-0" placeholder="الفراغ الأول" />
+            <input class="blank-input" id="fill-${idx}-1" placeholder="الفراغ الثاني" />
+          `;
+        } else {
+          inputsHtml = `<input class="blank-input" id="fill-${idx}-0" placeholder="اكتب الكلمة" />`;
+        }
+        div.innerHTML = `
+          <div class="q-text">${idx + 1}. ${item.q}</div>
+          <div>${inputsHtml}</div>
+          <div class="answer-badge">الإجابة النموذجية: ${item.answers.join(" ، ")}</div>
+          <div class="feedback" id="fb-fill-${idx}"></div>
+        `;
+        fillContainer.appendChild(div);
+      });
+
+      const tfContainer = document.getElementById("tfQuestions");
+      tfContainer.innerHTML = "";
+      tfData.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "q-item";
+        div.innerHTML = `
+          <div class="q-text">${idx + 1}. ${item.q}</div>
+          <div class="tf-options">
+            <button type="button" class="tf-btn" id="tf-${idx}-true" onclick="selectTF(${idx}, true)">صح (✓)</button>
+            <button type="button" class="tf-btn" id="tf-${idx}-false" onclick="selectTF(${idx}, false)">خطأ (✗)</button>
+          </div>
+          <div class="answer-badge">الإجابة النموذجية: ${item.ans ? "صح (✓)" : "خطأ (✗)"}</div>
+          <div class="feedback" id="fb-tf-${idx}"></div>
+        `;
+        tfContainer.appendChild(div);
+      });
+
+      const jobContainer = document.getElementById("jobQuestions");
+      jobContainer.innerHTML = "";
+      jobData.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "q-item";
+        div.innerHTML = `
+          <div class="q-text">${idx + 1}. ${item.desc}</div>
+          <input class="text-input" id="job-${idx}" placeholder="اكتب اسم المهنة" />
+          <div class="answer-badge">الإجابة النموذجية: ${item.ans}</div>
+          <div class="feedback" id="fb-job-${idx}"></div>
+        `;
+        jobContainer.appendChild(div);
+      });
+
+      const datesBody = document.getElementById("datesBody");
+      datesBody.innerHTML = "";
+      datesData.forEach((d, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${d.date}</strong></td>
+          <td>${d.occasion}</td>
+          <td><input class="text-input" id="date-input-${idx}" placeholder="اكتب المناسبة أو التاريخ" /></td>
+        `;
+        datesBody.appendChild(tr);
+      });
+    }
+
+    function selectTF(idx, val) {
+      tfState[idx] = val;
+      const tBtn = document.getElementById(`tf-${idx}-true`);
+      const fBtn = document.getElementById(`tf-${idx}-false`);
+      tBtn.className = "tf-btn" + (val === true ? " selected-true" : "");
+      fBtn.className = "tf-btn" + (val === false ? " selected-false" : "");
+    }
+
+    function norm(str) {
+      return (str || "").trim().replace(/\s+/g, " ");
+    }
+
+    function checkAnswers() {
+      let total = 0;
+      let correct = 0;
+
+      fillData.forEach((item, idx) => {
+        total++;
+        const userVals = item.answers.map((_, k) => norm(document.getElementById(`fill-${idx}-${k}`).value));
+        const isOk = item.answers.every((ans, k) => userVals[k] === ans);
+        const fb = document.getElementById(`fb-fill-${idx}`);
+        if (isOk) {
+          correct++;
+          fb.textContent = "إجابة صحيحة ✓";
+          fb.className = "feedback ok";
+        } else {
+          fb.textContent = `تحتاج إلى مراجعة — الصحيح: ${item.answers.join(" ، ")}`;
+          fb.className = "feedback bad";
+        }
+      });
+
+      tfData.forEach((item, idx) => {
+        total++;
+        const fb = document.getElementById(`fb-tf-${idx}`);
+        if (tfState[idx] === item.ans) {
+          correct++;
+          fb.textContent = "إجابة صحيحة ✓";
+          fb.className = "feedback ok";
+        } else {
+          fb.textContent = `إجابة غير مطابقة — الصحيح: ${item.ans ? "صح (✓)" : "خطأ (✗)"}`;
+          fb.className = "feedback bad";
+        }
+      });
+
+      jobData.forEach((item, idx) => {
+        total++;
+        const val = norm(document.getElementById(`job-${idx}`).value);
+        const fb = document.getElementById(`fb-job-${idx}`);
+        if (val === item.ans) {
+          correct++;
+          fb.textContent = "إجابة صحيحة ✓";
+          fb.className = "feedback ok";
+        } else {
+          fb.textContent = `تحتاج إلى مراجعة — المهنة الصحيحة: ${item.ans}`;
+          fb.className = "feedback bad";
+        }
+      });
+
+      const banner = document.getElementById("scoreBanner");
+      banner.style.display = "block";
+      banner.textContent = `النتيجة: ${correct} من ${total} (${Math.round((correct / total) * 100)}%)`;
+    }
+
+    function toggleAnswers() {
+      document.body.classList.toggle("show-answers");
+    }
+
+    function resetQuiz() {
+      Object.keys(tfState).forEach(k => delete tfState[k]);
+      document.getElementById("scoreBanner").style.display = "none";
+      document.body.classList.remove("show-answers");
+      renderAll();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
