@@ -1,1003 +1,523 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بنك ومولد الأسئلة التفاعلي - الدراسات الاجتماعية</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #1e40af;
-            --primary-light: #3b82f6;
-            --secondary: #0f766e;
-            --accent: #d97706;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text: #1e293b;
-            --text-muted: #64748b;
-            --success: #16a34a;
-            --success-bg: #dcfce7;
-            --danger: #dc2626;
-            --danger-bg: #fee2e2;
-            --border: #e2e8f0;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مولد أسئلة التربية الاجتماعية — ضع دائرة وصح وخطأ</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #162032;
+      --muted: #52607a;
+      --primary: #1e40af;
+      --primary-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --bad: #b91c1c;
+      --bad-soft: #fef2f2;
+      --warn: #92400e;
+      --warn-soft: #fffbeb;
+      --border: #dbe3ef;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
-        }
+    * { box-sizing: border-box; }
 
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
 
-        header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: white;
-            padding: 2rem 1rem;
-            text-align: center;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
+    .container {
+      max-width: 920px;
+      margin: 26px auto;
+      padding: 0 16px 48px;
+    }
 
-        header h1 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
-        }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 24px 26px;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.16);
+    }
 
-        header p {
-            font-size: 1rem;
-            opacity: 0.9;
-        }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+    }
 
-        .container {
-            max-width: 850px;
-            width: 95%;
-            margin: 2rem auto;
-            flex: 1;
-        }
+    .hero p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.96rem;
+    }
 
-        .card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 2rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
-            border: 1px solid var(--border);
-            margin-bottom: 1.5rem;
-        }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
 
-        /* Setup Screen */
-        .setup-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.5rem;
-            margin: 1.5rem 0;
-        }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.93rem;
+    }
 
-        .form-group label {
-            display: block;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: var(--primary);
-        }
+    .info-card strong { color: var(--primary); }
 
-        select {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border-radius: 10px;
-            border: 2px solid var(--border);
-            font-size: 1rem;
-            background-color: #fff;
-            color: var(--text);
-            cursor: pointer;
-            transition: border-color 0.2s;
-        }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0;
+    }
 
-        select:focus {
-            outline: none;
-            border-color: var(--primary-light);
-        }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 0.85rem 1.75rem;
-            border-radius: 10px;
-            font-size: 1.05rem;
-            font-weight: 700;
-            border: none;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
 
-        .btn-primary {
-            background-color: var(--primary);
-            color: white;
-            width: 100%;
-        }
+    button:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
 
-        .btn-primary:hover {
-            background-color: #1e3a8a;
-            transform: translateY(-1px);
-        }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
-        .btn-secondary {
-            background-color: var(--secondary);
-            color: white;
-        }
+    button.primary:hover {
+      background: #1d4ed8;
+    }
 
-        .btn-secondary:hover {
-            background-color: #115e59;
-        }
+    .score-box {
+      display: none;
+      background: var(--warn-soft);
+      border: 1px solid #fcd34d;
+      color: var(--warn);
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
 
-        .btn-outline {
-            background-color: transparent;
-            border: 2px solid var(--primary);
-            color: var(--primary);
-        }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
 
-        .btn-outline:hover {
-            background-color: #eff6ff;
-        }
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 8px;
+    }
 
-        /* Quiz Screen */
-        .quiz-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid var(--border);
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
+    .q-card {
+      border: 1px solid #e6ecf5;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fcfdff;
+    }
 
-        .badge {
-            background: #eff6ff;
-            color: var(--primary);
-            padding: 0.35rem 0.85rem;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
+    .q-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
 
-        .score-badge {
-            background: #f0fdf4;
-            color: var(--secondary);
-            padding: 0.35rem 0.85rem;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+    }
 
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            background: var(--border);
-            border-radius: 999px;
-            overflow: hidden;
-            margin-bottom: 1.5rem;
-        }
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
 
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary-light), var(--secondary));
-            width: 0%;
-            transition: width 0.3s ease;
-        }
+    .choice-btn {
+      text-align: right;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
 
-        .question-text {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            color: var(--text);
-        }
+    .choice-btn.picked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
 
-        .options-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-        }
+    .choice-btn.correct-ans {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
 
-        .option-btn {
-            text-align: right;
-            padding: 1rem 1.25rem;
-            border: 2px solid var(--border);
-            border-radius: 12px;
-            background: #fff;
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--text);
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+    .choice-btn.wrong-ans {
+      background: var(--bad-soft);
+      border-color: var(--bad);
+      color: var(--bad);
+    }
 
-        .option-btn:hover:not(:disabled) {
-            border-color: var(--primary-light);
-            background: #f8fafc;
-        }
+    .answer-key {
+      display: none;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
 
-        .option-btn.correct {
-            border-color: var(--success);
-            background-color: var(--success-bg);
-            color: #14532d;
-        }
+    body.reveal-answers .answer-key {
+      display: inline-block;
+    }
 
-        .option-btn.wrong {
-            border-color: var(--danger);
-            background-color: var(--danger-bg);
-            color: #7f1d1d;
-        }
+    .fb {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
 
-        .option-btn:disabled {
-            cursor: default;
-        }
+    .fb.ok { color: var(--ok); }
+    .fb.bad { color: var(--bad); }
 
-        .feedback-box {
-            margin-top: 1.5rem;
-            padding: 1rem 1.25rem;
-            border-radius: 12px;
-            display: none;
-            font-weight: 600;
-        }
-
-        .feedback-box.success {
-            display: block;
-            background: var(--success-bg);
-            color: #14532d;
-            border: 1px solid #86efac;
-        }
-
-        .feedback-box.error {
-            display: block;
-            background: var(--danger-bg);
-            color: #7f1d1d;
-            border: 1px solid #fca5a5;
-        }
-
-        .quiz-footer {
-            margin-top: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        /* Flashcards Mode */
-        .flashcard-container {
-            perspective: 1000px;
-            margin: 1.5rem 0;
-        }
-
-        .flashcard {
-            width: 100%;
-            min-height: 240px;
-            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
-            border: 2px solid var(--primary-light);
-            border-radius: 16px;
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            cursor: pointer;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
-            transition: transform 0.2s;
-        }
-
-        .flashcard:hover {
-            transform: scale(1.01);
-        }
-
-        .flashcard-label {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--primary);
-            background: #dbeafe;
-            padding: 0.25rem 0.75rem;
-            border-radius: 999px;
-            margin-bottom: 1rem;
-        }
-
-        .flashcard-content {
-            font-size: 1.3rem;
-            font-weight: 700;
-        }
-
-        .flashcard-hint {
-            margin-top: 1.5rem;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        /* Results Screen */
-        .results-summary {
-            text-align: center;
-            padding: 1rem 0;
-        }
-
-        .score-circle {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-            box-shadow: 0 10px 20px rgba(30, 64, 175, 0.2);
-        }
-
-        .score-circle .big-num {
-            font-size: 2.2rem;
-            font-weight: 800;
-            line-height: 1.1;
-        }
-
-        .review-list {
-            margin-top: 2rem;
-            text-align: right;
-        }
-
-        .review-item {
-            padding: 1rem;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            margin-bottom: 0.75rem;
-            background: #f8fafc;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        footer {
-            text-align: center;
-            padding: 1.5rem;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-    </style>
+    @media print {
+      .toolbar, .score-box { display: none !important; }
+      body { background: #fff; }
+      .section, .hero { box-shadow: none; }
+    }
+  </style>
 </head>
 <body>
-
-<header>
-    <h1>بنك ومولد الأسئلة التفاعلي</h1>
-    <p>مادة الدراسات الاجتماعية — مراجعة شاملة، اختبارات عشوائية، وبطاقات مصطلحات</p>
-</header>
-
-<div class="container">
-    <!-- شاشة الإعداد -->
-    <div id="setup-screen" class="card">
-        <h2 style="color: var(--primary); margin-bottom: 0.5rem;">إعداد جلسة المراجعة</h2>
-        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">اختر المحور، نوع الأسئلة، وعددها لتوليد نموذج اختبار جديد في كل مرة.</p>
-
-        <div class="setup-grid">
-            <div class="form-group">
-                <label for="topic-select">المحور الدراسي:</label>
-                <select id="topic-select">
-                    <option value="all">جميع المحاور (شامل)</option>
-                    <option value="amman">محافظة العاصمة (عمّان)</option>
-                    <option value="maan">محافظة معان والبترا</option>
-                    <option value="irbid">محافظة إربد والمعالم التاريخية</option>
-                    <option value="landforms">أشكال سطح الأرض في الأردن</option>
-                    <option value="population">السكان والتوزع والتركيب السكاني</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="mode-select">نمط التدريب:</label>
-                <select id="mode-select">
-                    <option value="quiz">اختبار تفاعلي (اختيار من متعدد + صح/خطأ)</option>
-                    <option value="mcq">اختيار من متعدد فقط</option>
-                    <option value="tf">أسئلة صح أم خطأ فقط</option>
-                    <option value="flashcards">بطاقات المصطلحات والمفاهيم (Flashcards)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="count-select">عدد الأسئلة:</label>
-                <select id="count-select">
-                    <option value="5">5 أسئلة</option>
-                    <option value="10" selected>10 أسئلة</option>
-                    <option value="15">15 سؤالاً</option>
-                    <option value="all">جميع الأسئلة المتاحة</option>
-                </select>
-            </div>
-        </div>
-
-        <button class="btn btn-primary" onclick="startSession()">توليد الأسئلة وبدء التدريب</button>
+  <div class="container">
+    <div class="hero">
+      <h1>مولد أسئلة التربية الاجتماعية (ضع دائرة وصح وخطأ)</h1>
+      <p>المقرر: من صـ 34 إلى صـ 60 | يشمل: أهمية التعليم، العادات والتقاليد الأردنية، المهن، مكونات المجتمع، والتواريخ الوطنية</p>
     </div>
 
-    <!-- شاشة الاختبار -->
-    <div id="quiz-screen" class="card hidden">
-        <div class="quiz-header">
-            <span class="badge" id="q-topic-badge">المحور</span>
-            <span style="font-weight: 700; color: var(--text-muted);" id="q-counter">السؤال 1 من 10</span>
-            <span class="score-badge" id="live-score">النقاط: 0</span>
-        </div>
-
-        <div class="progress-bar">
-            <div class="progress-fill" id="progress-fill"></div>
-        </div>
-
-        <div class="question-text" id="question-text">نص السؤال هنا</div>
-
-        <div class="options-list" id="options-list"></div>
-
-        <div class="feedback-box" id="feedback-box"></div>
-
-        <div class="quiz-footer">
-            <button class="btn btn-outline" onclick="resetToSetup()">إنهاء والعودة</button>
-            <button class="btn btn-secondary hidden" id="next-btn" onclick="nextQuestion()">السؤال التالي</button>
-        </div>
+    <div class="info-grid">
+      <div class="info-card"><strong>المادة:</strong> التربية الاجتماعية</div>
+      <div class="info-card"><strong>الصفحات:</strong> من صـ 34 إلى صـ 60</div>
+      <div class="info-card"><strong>الأنماط:</strong> ضع دائرة + صح وخطأ</div>
+      <div class="info-card"><strong>التواريخ:</strong> 25 أيار 1946 • 9 حزيران • 16 نيسان</div>
     </div>
 
-    <!-- شاشة البطاقات التعليمية -->
-    <div id="flashcard-screen" class="card hidden">
-        <div class="quiz-header">
-            <span class="badge">بطاقات المصطلحات والمفاهيم</span>
-            <span style="font-weight: 700; color: var(--text-muted);" id="fc-counter">بطاقة 1 من 10</span>
-        </div>
-
-        <div class="flashcard-container" onclick="flipCard()">
-            <div class="flashcard" id="flashcard-box">
-                <span class="flashcard-label" id="fc-side-label">المصطلح / السؤال</span>
-                <div class="flashcard-content" id="fc-content">...</div>
-                <div class="flashcard-hint">اضغط على البطاقة لقلبها وعرض الإجابة</div>
-            </div>
-        </div>
-
-        <div class="quiz-footer">
-            <button class="btn btn-outline" onclick="resetToSetup()">العودة للقائمة</button>
-            <div style="display: flex; gap: 0.75rem;">
-                <button class="btn btn-outline" onclick="prevCard()">السابق</button>
-                <button class="btn btn-primary" style="width: auto;" onclick="nextCard()">التالي</button>
-            </div>
-        </div>
+    <div class="toolbar">
+      <div class="btn-row">
+        <button class="primary" onclick="generateQuiz()">توليد أسئلة جديدة</button>
+        <button onclick="gradeQuiz()">تصحيح الاختبار</button>
+        <button onclick="toggleAnswers()">إظهار / إخفاء الإجابات</button>
+      </div>
+      <div class="btn-row">
+        <button onclick="window.print()">طباعة</button>
+      </div>
     </div>
 
-    <!-- شاشة النتائج -->
-    <div id="results-screen" class="card hidden">
-        <div class="results-summary">
-            <h2 style="color: var(--primary); margin-bottom: 1rem;">نتيجة الاختبار</h2>
-            <div class="score-circle">
-                <span class="big-num" id="final-score-text">0/10</span>
-                <span style="font-size: 0.9rem;" id="final-percent">0%</span>
-            </div>
-            <p id="final-message" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem;"></p>
+    <div id="scoreBox" class="score-box"></div>
 
-            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <button class="btn btn-primary" style="width: auto;" onclick="startSession()">توليد اختبار جديد بنفس الإعدادات</button>
-                <button class="btn btn-outline" onclick="resetToSetup()">تغيير المحور أو النمط</button>
-            </div>
-        </div>
-
-        <div class="review-list" id="review-list"></div>
+    <div class="section">
+      <h2 class="section-title">أولاً: ضع دائرة حول رمز الإجابة الصحيحة</h2>
+      <div id="mcqContainer"></div>
     </div>
-</div>
 
-<footer>
-    أداة مراجعة تفاعلية لمادة الدراسات الاجتماعية — تعمل دون الحاجة للاتصال بالإنترنت
-</footer>
+    <div class="section">
+      <h2 class="section-title">ثانياً: ضع إشارة (صح) أو (خطأ) أمام العبارات الآتية</h2>
+      <div id="tfContainer"></div>
+    </div>
+  </div>
 
-<script>
-    const questionBank = [
-        // عمّان
-        {
-            topic: "amman",
-            topicName: "محافظة العاصمة (عمّان)",
-            type: "mcq",
-            q: "ما الاسم الذي أطلقه العمونيون قديماً على مدينة عمّان؟",
-            options: ["فيلادلفيا", "ربة عمون", "كابيتولياس", "جدارا"],
-            answer: 1,
-            explanation: "أطلق العمونيون على عمّان اسم (ربة عمون) أي دار الملك، ثم سُميت لاحقاً فيلادلفيا."
-        },
-        {
-            topic: "amman",
-            topicName: "محافظة العاصمة (عمّان)",
-            type: "mcq",
-            q: "يعود قصر العبد (في عراق الأمير) إلى الفترة:",
-            options: ["الرومانية", "اليونانية", "العثمانية", "الأدومية"],
-            answer: 1,
-            explanation: "يعود بناء قصر العبد إلى الفترة اليونانية (الهلنستية)."
-        },
-        {
-            topic: "amman",
-            topicName: "محافظة العاصمة (عمّان)",
-            type: "mcq",
-            q: "الموقع الأردني الذي أُدرج على لائحة التراث العالمي في عام 2004م، هو:",
-            options: ["البترا", "أم قيس", "أم الرصاص", "قلعة الشوبك"],
-            answer: 2,
-            explanation: "أُدرجت أم الرصاص على لائحة التراث العالمي عام 2004م."
-        },
-        {
-            topic: "amman",
-            topicName: "محافظة العاصمة (عمّان)",
-            type: "mcq",
-            q: "أول جامعة تأسست في الأردن هي:",
-            options: ["الجامعة الأردنية", "جامعة اليرموك", "جامعة الحسين بن طلال", "جامعة مؤتة"],
-            answer: 0,
-            explanation: "الجامعة الأردنية في عمّان هي أول جامعة تأسست في المملكة الأردنية الهاشمية."
-        },
-        {
-            topic: "amman",
-            topicName: "محافظة العاصمة (عمّان)",
-            type: "mcq",
-            q: "صرح يوفر تجارب تعليمية ومعرفية وبيئة للتعلم التفاعلي حيث يتعلم الأطفال عن طريق اللعب:",
-            options: ["متحف عرار", "متحف الحياة الشعبية", "متحف دار السرايا", "متحف الأطفال"],
-            answer: 3,
-            explanation: "متحف الأطفال صُمم لتوفير بيئة تعلم تفاعلية والاستكشاف عن طريق اللعب."
-        },
-        {
-            topic: "amman",
-            topicName: "محافظة العاصمة (عمّان)",
-            type: "tf",
-            q: "صرح الشهيد هو متحف وطني يسجل مراحل تاريخ الأردن الحديث ويخلد ذكرى الشهداء.",
-            options: ["صحيح", "خطأ"],
-            answer: 0,
-            explanation: "عبارة صحيحة؛ يضم صرح الشهيد معروضات تتحدث عن تاريخ القوات المسلحة الأردنية."
-        },
-
-        // معان
-        {
-            topic: "maan",
-            topicName: "محافظة معان والبترا",
-            type: "mcq",
-            q: "أكبر محافظات الأردن من حيث المساحة هي:",
-            options: ["معان", "العاصمة", "المفرق", "إربد"],
-            answer: 0,
-            explanation: "تحتل محافظة معان المرتبة الأولى كأكبر محافظات الأردن مساحة."
-        },
-        {
-            topic: "maan",
-            topicName: "محافظة معان والبترا",
-            type: "mcq",
-            q: "أُنشئت محطة شمس معان للطاقة الشمسية في عام:",
-            options: ["2004م", "2016م", "1985م", "2020م"],
-            answer: 1,
-            explanation: "أُنشئت محطة شمس معان للطاقة الشمسية عام 2016م."
-        },
-        {
-            topic: "maan",
-            topicName: "محافظة معان والبترا",
-            type: "mcq",
-            q: "الموقع الذي أُدرج على لائحة التراث العالمي عام 1985م واختير إحدى عجائب الدنيا السبع:",
-            options: ["أم الرصاص", "قلعة الشوبك", "البترا", "جبل القلعة"],
-            answer: 2,
-            explanation: "أُدرجت البترا (المدينة الوردية) على لائحة التراث العالمي عام 1985م."
-        },
-        {
-            topic: "maan",
-            topicName: "محافظة معان والبترا",
-            type: "mcq",
-            q: "قلعة أُنشئت في الفترة الأدومية ومعناها (الجبل الملوكي):",
-            options: ["قلعة عجلون", "مونتريال (الشوبك)", "قصر العبد", "دار السرايا"],
-            answer: 1,
-            explanation: "قلعة مونتريال (الشوبك) أُنشئت في الفترة الأدومية وأُطلق عليها لاحقاً مونتريال أي الجبل الملوكي."
-        },
-        {
-            topic: "maan",
-            topicName: "محافظة معان والبترا",
-            type: "tf",
-            q: "تُعد الخزنة والدير والمحكمة من أهم المعالم في مدينة البترا.",
-            options: ["صحيح", "خطأ"],
-            answer: 0,
-            explanation: "عبارة صحيحة؛ هذه من أبرز المعالم الأثرية المنحوتة في الصخر في البترا."
-        },
-
-        // إربد
-        {
-            topic: "irbid",
-            topicName: "محافظة إربد والمعالم التاريخية",
-            type: "mcq",
-            q: "يقع مقام الصحابي الجليل معاذ بن جبل رضي الله عنه في محافظة:",
-            options: ["معان", "مأدبا", "إربد", "عمّان"],
-            answer: 2,
-            explanation: "يقع مقام معاذ بن جبل في بلدة الشونة الشمالية التابعة لمحافظة إربد."
-        },
-        {
-            topic: "irbid",
-            topicName: "محافظة إربد والمعالم التاريخية",
-            type: "mcq",
-            q: "يعود متحف دار السرايا في إربد إلى فترة الحكم:",
-            options: ["العثماني", "الروماني", "اليوناني", "الأموي"],
-            answer: 0,
-            explanation: "بُنيت دار السرايا في أواخر فترة الحكم العثماني."
-        },
-        {
-            topic: "irbid",
-            topicName: "محافظة إربد والمعالم التاريخية",
-            type: "mcq",
-            q: "أُطلق اسم (جدارا) قديماً على:",
-            options: ["أم قيس", "طبقة فحل", "بيت راس", "جرش"],
-            answer: 0,
-            explanation: "جدارا هو الاسم التاريخي لمدينة أم قيس، بينما كابيتولياس هو اسم بيت راس."
-        },
-        {
-            topic: "irbid",
-            topicName: "محافظة إربد والمعالم التاريخية",
-            type: "mcq",
-            q: "أُقيم موقع (الشعلة) في محافظة إربد تخليداً لمعركة:",
-            options: ["أجنادين", "اليرموك", "القادسية", "مؤتة"],
-            answer: 1,
-            explanation: "أُقيم موقع الشعلة تخليداً لمعركة اليرموك الخالدة."
-        },
-        {
-            topic: "irbid",
-            topicName: "محافظة إربد والمعالم التاريخية",
-            type: "mcq",
-            q: "أطول نفق مائي تاريخي في العالم ويتراوح طوله بين (140 - 170) كيلومتراً:",
-            options: ["نفق الديكابولس (اليرموك)", "قناة الملك عبد الله", "سد الوحدة", "نفق البترا"],
-            answer: 0,
-            explanation: "نفق اليرموك (الديكابولس) هو أطول نفق مائي تاريخي في العالم."
-        },
-        {
-            topic: "irbid",
-            topicName: "محافظة إربد والمعالم التاريخية",
-            type: "tf",
-            q: "سُميت جامعة اليرموك بهذا الاسم نسبة إلى معركة اليرموك التي وقعت على ضفاف نهر اليرموك.",
-            options: ["صحيح", "خطأ"],
-            answer: 0,
-            explanation: "عبارة صحيحة."
-        },
-
-        // أشكال سطح الأرض
-        {
-            topic: "landforms",
-            topicName: "أشكال سطح الأرض في الأردن",
-            type: "mcq",
-            q: "أعلى قمة جبلية في الأردن هي قمة جبل:",
-            options: ["أم الدرج", "أم الدامي", "التنور", "عجلون"],
-            answer: 1,
-            explanation: "قمة جبل أم الدامي في وادي رم هي الأعلى في الأردن بارتفاع 1854 متراً."
-        },
-        {
-            topic: "landforms",
-            topicName: "أشكال سطح الأرض في الأردن",
-            type: "mcq",
-            q: "منطقة منخفضة عن مستوى سطح البحر تمتد على طول الحدود الغربية للأردن:",
-            options: ["سهول إربد", "سهول مادبا", "هضبة البادية", "الأغوار الأردنية"],
-            answer: 3,
-            explanation: "الأغوار الأردنية تمتد على طول الحدود الغربية وتنخفض عن مستوى سطح البحر."
-        },
-        {
-            topic: "landforms",
-            topicName: "أشكال سطح الأرض في الأردن",
-            type: "mcq",
-            q: "الميناء البحري الوحيد في الأردن يقع في:",
-            options: ["العقبة", "الرمثا", "معان", "البلقاء"],
-            answer: 0,
-            explanation: "مدينة العقبة على البحر الأحمر هي المنفذ والميناء البحري الوحيد للأردن."
-        },
-        {
-            topic: "landforms",
-            topicName: "أشكال سطح الأرض في الأردن",
-            type: "mcq",
-            q: "ما العلاقة بين الارتفاع عن مستوى سطح البحر ودرجة الحرارة؟",
-            options: [
-                "كلما زاد الارتفاع انخفضت درجة الحرارة",
-                "كلما زاد الارتفاع ارتفعت درجة الحرارة",
-                "لا توجد علاقة بين الارتفاع والحرارة",
-                "تثبت درجة الحرارة عند الارتفاعات العالية"
-            ],
-            answer: 0,
-            explanation: "علاقة عكسية: كلما ارتفعنا عن مستوى سطح البحر انخفضت درجة الحرارة."
-        },
-        {
-            topic: "landforms",
-            topicName: "أشكال سطح الأرض في الأردن",
-            type: "tf",
-            q: "الهضاب هي أراضٍ مرتفعة مستوية السطح مثل هضبة البادية الأردنية.",
-            options: ["صحيح", "خطأ"],
-            answer: 0,
-            explanation: "عبارة صحيحة؛ الهضبة أرض مرتفعة ذات سطح مستوٍ تقريباً."
-        },
-
-        // السكان
-        {
-            topic: "population",
-            topicName: "السكان والتوزع والتركيب السكاني",
-            type: "mcq",
-            q: "الفئة العمرية التي تقل أعمار أفرادها عن (15) عاماً هي فئة:",
-            options: ["الأطفال", "الشباب", "كبار السن", "الشيخوخة"],
-            answer: 0,
-            explanation: "فئة الأطفال تشمل من تقل أعمارهم عن 15 عاماً."
-        },
-        {
-            topic: "population",
-            topicName: "السكان والتوزع والتركيب السكاني",
-            type: "mcq",
-            q: "يتركز معظم سكان الأردن في محافظات:",
-            options: [
-                "إربد والزرقاء والعقبة",
-                "العاصمة وجرش والمفرق",
-                "الكرك والطفيلة وعجلون",
-                "العاصمة والزرقاء وإربد"
-            ],
-            answer: 3,
-            explanation: "يتركز غالبية سكان المملكة في محافظات الوسط والشمال: العاصمة، الزرقاء، وإربد."
-        },
-        {
-            topic: "population",
-            topicName: "السكان والتوزع والتركيب السكاني",
-            type: "mcq",
-            q: "المحافظة التي تحتل المرتبة الأولى من حيث عدد السكان في الأردن هي:",
-            options: ["عمّان", "الزرقاء", "إربد", "البلقاء"],
-            answer: 0,
-            explanation: "محافظة العاصمة (عمّان) هي الأكثر سكاناً في الأردن."
-        },
-        {
-            topic: "population",
-            topicName: "السكان والتوزع والتركيب السكاني",
-            type: "mcq",
-            q: "من العوامل الطبيعية المؤثرة في قلة التركز السكاني في المناطق الجنوبية الشرقية للأردن:",
-            options: ["توافر الخدمات", "المناخ الجاف", "حركة النقل والمواصلات", "التربة الخصبة"],
-            answer: 1,
-            explanation: "المناخ الصحراوي الجاف وقلة الأمطار من أهم العوامل الطبيعية التي تقلل التركز السكاني."
-        },
-        {
-            topic: "population",
-            topicName: "السكان والتوزع والتركيب السكاني",
-            type: "mcq",
-            q: "الفرق بين عدد المواليد وعدد الوفيات يسمى:",
-            options: ["التعداد السكاني", "الزيادة الطبيعية", "التركيب النوعي", "التوزع السكاني"],
-            answer: 1,
-            explanation: "الزيادة الطبيعية = عدد المواليد - عدد الوفيات."
-        },
-        {
-            topic: "population",
-            topicName: "السكان والتوزع والتركيب السكاني",
-            type: "mcq",
-            q: "تقسيم السكان إلى ذكور وإناث يُعرف بـ:",
-            options: ["التركيب العمري", "التركيب النوعي", "التعداد السكاني", "المجتمع الفتي"],
-            answer: 1,
-            explanation: "التركيب النوعي هو تصنيف السكان حسب الجنس (ذكور وإناث)، وتبلغ نسبة الذكور 53% والإناث 47%."
-        },
-        {
-            topic: "population",
-            topicName: "السكان والتوزع والتركيب السكاني",
-            type: "tf",
-            q: "المجتمعات الفتية هي المجتمعات التي ترتفع فيها نسبة كبار السن.",
-            options: ["صحيح", "خطأ"],
-            answer: 1,
-            explanation: "خطأ؛ المجتمعات الفتية ترتفع فيها نسبة الأطفال وصغار السن، أما الهرمة فترتفع فيها نسبة كبار السن."
-        }
+  <script>
+    const mcqPool = [
+      {
+        q: "من أهمية التعليم للطفل تعلّم القراءة والكتابة و________ والعلوم المختلفة.",
+        opts: ["الحساب", "السباحة", "القيادة", "النوم"],
+        ans: "الحساب"
+      },
+      {
+        q: "يساعد التعليم الطفل على تكوين ________ وكشف مواهبه وقدراته.",
+        opts: ["الصداقات", "المشكلات", "الأخطار", "الديون"],
+        ans: "الصداقات"
+      },
+      {
+        q: "من المهارات المتنوعة التي يتعلمها الطفل في التعليم: البحث وحلّ ________.",
+        opts: ["المشكلات", "الخصومات", "الألعاب فقط", "الواجبات المنزلية فقط"],
+        ans: "المشكلات"
+      },
+      {
+        q: "من العادات والتقاليد الأردنية التي يتميّز بها المجتمع الأردني:",
+        opts: ["مساعدة المحتاج والترحيب بالضيف", "إهمال الضيف", "ترك التعاون", "عدم احترام الكبير"],
+        ans: "مساعدة المحتاج والترحيب بالضيف"
+      },
+      {
+        q: "تدلّ الصور في درس العادات الأردنية على المشاركة والتعاون وارتداء:",
+        opts: ["اللباس التقليدي / الزي التراثي", "ملابس السباحة", "زي الفضاء", "ملابس النوم"],
+        ans: "اللباس التقليدي / الزي التراثي"
+      },
+      {
+        q: "المهنة التي تقوم بتعليم الطلاب وشرح الدروس في المدرسة هي:",
+        opts: ["المعلم", "الطبيب", "الطاهي", "المزارع"],
+        ans: "المعلم"
+      },
+      {
+        q: "المهنة التي تعالج المرضى وتعتني بصحة الناس هي:",
+        opts: ["الطبيب", "البائع", "المبرمج", "المزارع"],
+        ans: "الطبيب"
+      },
+      {
+        q: "المهنة التي تُعدّ الطعام وتحضّره هي:",
+        opts: ["الطاهي", "المهندس", "المعلم", "البائع"],
+        ans: "الطاهي"
+      },
+      {
+        q: "المهنة التي تزرع الأرض وتعتني بالمحاصيل هي:",
+        opts: ["المزارع", "الطبيب", "المبرمج", "البائع"],
+        ans: "المزارع"
+      },
+      {
+        q: "المهنة التي تبيع السلع وتعرضها للناس هي:",
+        opts: ["البائع", "المعلم", "الطبيب", "المهندس"],
+        ans: "البائع"
+      },
+      {
+        q: "المهنة التي تكتب البرامج والتطبيقات الحاسوبية هي:",
+        opts: ["المبرمج", "الطاهي", "المزارع", "البائع"],
+        ans: "المبرمج"
+      },
+      {
+        q: "المهنة التي تصمّم المباني والمشاريع الهندسية هي:",
+        opts: ["المهندس", "المعلم", "الطاهي", "البائع"],
+        ans: "المهندس"
+      },
+      {
+        q: "تاريخ عيد الاستقلال في الأردن هو:",
+        opts: ["25 أيار 1946", "9 حزيران", "16 نيسان", "1 كانون الثاني"],
+        ans: "25 أيار 1946"
+      },
+      {
+        q: "المناسبة الوطنية التي توافق 9 حزيران هي:",
+        opts: ["عيد الجلوس", "عيد الاستقلال", "يوم العلم", "عيد العمال"],
+        ans: "عيد الجلوس"
+      },
+      {
+        q: "المناسبة الوطنية التي توافق 16 نيسان هي:",
+        opts: ["يوم العلم", "عيد الجلوس", "عيد الاستقلال", "عيد الأم"],
+        ans: "يوم العلم"
+      },
+      {
+        q: "من مكونات المجتمع التي يتعرّفها الطالب في التربية الاجتماعية:",
+        opts: ["السكان وأماكن اللعب الآمن", "الكواكب البعيدة", "أعماق المحيطات فقط", "الصحاري الجليدية"],
+        ans: "السكان وأماكن اللعب الآمن"
+      }
     ];
 
-    const flashcardsData = [
-        { topic: "amman", term: "ربة عمون", def: "عاصمة المملكة العمونية وهي مدينة عمّان حالياً." },
-        { topic: "amman", term: "صرح الشهيد", def: "متحف وطني يسجل مراحل تاريخ الأردن الحديث، أُقيم تخليداً لذكرى الشهداء، ويضم معروضات عن تاريخ القوات المسلحة الأردنية." },
-        { topic: "maan", term: "مونتريال (الشوبك)", def: "قلعة أُنشئت في الفترة الأدومية ومعناها (الجبل الملوكي)." },
-        { topic: "irbid", term: "نفق اليرموك (الديكابولس)", def: "أطول نفق مائي تاريخي في العالم، يتراوح طوله بين (140 - 170) كيلومتراً." },
-        { topic: "landforms", term: "الجبل", def: "أرض مرتفعة عن مستوى سطح البحر ولها قمة (مثل جبال عجلون وجبال الشراة)." },
-        { topic: "landforms", term: "السهل", def: "أرض منبسطة واسعة قليلة الانحدار يسهل السكن والزراعة فيها (مثل سهول حوران ومادبا)." },
-        { topic: "landforms", term: "الهضاب", def: "أراضٍ مرتفعة مستوية السطح (مثل هضبة البادية الأردنية)." },
-        { topic: "population", term: "الزيادة الطبيعية", def: "الفرق بين عدد المواليد وعدد الوفيات خلال فترة زمنية محددة." },
-        { topic: "population", term: "التعداد السكاني", def: "عملية إحصائية شاملة لسكان الدولة والمقيمين فيها، توفر بيانات تفصيلية عن أعدادهم وتوزعهم وخصائصهم." },
-        { topic: "population", term: "التركيب العمري للسكان", def: "تقسيم السكان حسب الفئات العمرية (الأطفال، الشباب، كبار السن)." },
-        { topic: "population", term: "التركيب النوعي", def: "تقسيم السكان إلى ذكور (53%) وإناث (47%)." },
-        { topic: "population", term: "المجتمعات الفتية", def: "المجتمعات التي ترتفع فيها نسبة الأطفال وصغار السن (كالمجتمع الأردني)." },
-        { topic: "population", term: "المجتمعات الهرمة", def: "المجتمعات التي ترتفع فيها نسبة كبار السن." },
-        { topic: "population", term: "التوزع السكاني", def: "مصطلح يمثل كيفية انتشار السكان وتوزعهم في مساحة أو منطقة جغرافية معينة." }
+    const tfPool = [
+      { q: "يساعد التعليم الطفل على تعلّم القيم والسلوك الصحيح.", ans: true },
+      { q: "لا يساعد التعليم على اكتشاف مواهب الطفل وقدراته.", ans: false },
+      { q: "من العادات الأردنية مساعدة المحتاج والترحيب بالضيف.", ans: true },
+      { q: "ارتداء الزي التراثي الشعبي من مظاهر التراث والعادات في المجتمع.", ans: true },
+      { q: "المشاركة والتعاون من العادات الإيجابية في المجتمع الأردني.", ans: true },
+      { q: "يوافق عيد الاستقلال تاريخ 25 أيار 1946.", ans: true },
+      { q: "يوافق عيد الجلوس تاريخ 16 نيسان.", ans: false },
+      { q: "يوافق يوم العلم تاريخ 16 نيسان.", ans: true },
+      { q: "يوافق عيد الجلوس تاريخ 9 حزيران.", ans: true },
+      { q: "المبرمج هو من يكتب البرامج والتطبيقات.", ans: true },
+      { q: "المهندس هو من يعالج المرضى في المستشفى.", ans: false },
+      { q: "اللعب في الأماكن الآمنة أفضل وأكثر أماناً للأطفال.", ans: true }
     ];
 
-    let activeQuestions = [];
-    let currentIdx = 0;
-    let score = 0;
-    let userAnswers = [];
-    let activeCards = [];
-    let cardIdx = 0;
-    let isFlipped = false;
+    let activeMcq = [];
+    let activeTf = [];
+    const userMcq = {};
+    const userTf = {};
 
-    function shuffle(array) {
-        const arr = [...array];
-        for (let i = arr.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-        return arr;
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
     }
 
-    function startSession() {
-        const topic = document.getElementById("topic-select").value;
-        const mode = document.getElementById("mode-select").value;
-        const countVal = document.getElementById("count-select").value;
+    function generateQuiz() {
+      Object.keys(userMcq).forEach(k => delete userMcq[k]);
+      Object.keys(userTf).forEach(k => delete userTf[k]);
+      document.getElementById("scoreBox").style.display = "none";
 
-        document.getElementById("setup-screen").classList.add("hidden");
-        document.getElementById("results-screen").classList.add("hidden");
+      activeMcq = shuffle(mcqPool).slice(0, 8).map(item => ({
+        ...item,
+        shuffledOpts: shuffle(item.opts)
+      }));
 
-        if (mode === "flashcards") {
-            let filtered = topic === "all" ? flashcardsData : flashcardsData.filter(c => c.topic === topic);
-            activeCards = shuffle(filtered);
-            cardIdx = 0;
-            isFlipped = false;
-            document.getElementById("flashcard-screen").classList.remove("hidden");
-            renderCard();
-            return;
-        }
+      activeTf = shuffle(tfPool).slice(0, 6);
 
-        let filtered = questionBank.filter(q => {
-            const topicMatch = (topic === "all" || q.topic === topic);
-            const typeMatch = (mode === "quiz" || q.type === mode);
-            return topicMatch && typeMatch;
+      renderMcq();
+      renderTf();
+    }
+
+    function renderMcq() {
+      const container = document.getElementById("mcqContainer");
+      container.innerHTML = "";
+      const letters = ["أ", "ب", "ج", "د"];
+
+      activeMcq.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `mcq-card-${idx}`;
+
+        let optsHtml = '<div class="options">';
+        item.shuffledOpts.forEach((opt, oIdx) => {
+          optsHtml += `
+            <button type="button" class="choice-btn" id="mcq-${idx}-${oIdx}" onclick="pickMcq(${idx}, ${oIdx}, '${opt.replace(/'/g, "\'")}')">
+              (${letters[oIdx]}) ${opt}
+            </button>
+          `;
+        });
+        optsHtml += "</div>";
+
+        card.innerHTML = `
+          <div class="q-title">${idx + 1}. ${item.q}</div>
+          ${optsHtml}
+          <div class="answer-key">الإجابة الصحيحة: ${item.ans}</div>
+          <div class="fb" id="mcq-fb-${idx}"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderTf() {
+      const container = document.getElementById("tfContainer");
+      container.innerHTML = "";
+
+      activeTf.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `tf-card-${idx}`;
+        card.innerHTML = `
+          <div class="q-title">${idx + 1}. ${item.q}</div>
+          <div class="tf-row">
+            <button type="button" class="choice-btn" id="tf-${idx}-t" onclick="pickTf(${idx}, true)">صح</button>
+            <button type="button" class="choice-btn" id="tf-${idx}-f" onclick="pickTf(${idx}, false)">خطأ</button>
+          </div>
+          <div class="answer-key">الإجابة الصحيحة: ${item.ans ? "صح" : "خطأ"}</div>
+          <div class="fb" id="tf-fb-${idx}"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function pickMcq(qIdx, oIdx, val) {
+      userMcq[qIdx] = { oIdx, val };
+      activeMcq[qIdx].shuffledOpts.forEach((_, i) => {
+        const btn = document.getElementById(`mcq-${qIdx}-${i}`);
+        btn.classList.remove("picked", "correct-ans", "wrong-ans");
+        if (i === oIdx) btn.classList.add("picked");
+      });
+    }
+
+    function pickTf(qIdx, val) {
+      userTf[qIdx] = val;
+      const tBtn = document.getElementById(`tf-${qIdx}-t`);
+      const fBtn = document.getElementById(`tf-${qIdx}-f`);
+      tBtn.classList.remove("picked", "correct-ans", "wrong-ans");
+      fBtn.classList.remove("picked", "correct-ans", "wrong-ans");
+      if (val === true) tBtn.classList.add("picked");
+      else fBtn.classList.add("picked");
+    }
+
+    function gradeQuiz() {
+      let total = activeMcq.length + activeTf.length;
+      let score = 0;
+
+      activeMcq.forEach((item, idx) => {
+        const fb = document.getElementById(`mcq-fb-${idx}`);
+        const picked = userMcq[idx];
+
+        item.shuffledOpts.forEach((opt, i) => {
+          const btn = document.getElementById(`mcq-${idx}-${i}`);
+          btn.classList.remove("correct-ans", "wrong-ans");
+          if (opt === item.ans) btn.classList.add("correct-ans");
+          else if (picked && picked.oIdx === i) btn.classList.add("wrong-ans");
         });
 
-        filtered = shuffle(filtered);
-        if (countVal !== "all") {
-            filtered = filtered.slice(0, parseInt(countVal));
-        }
-
-        if (filtered.length === 0) {
-            alert("لا توجد أسئلة مطابقة لهذا الاختيار، يرجى اختيار محور آخر.");
-            resetToSetup();
-            return;
-        }
-
-        activeQuestions = filtered;
-        currentIdx = 0;
-        score = 0;
-        userAnswers = [];
-
-        document.getElementById("quiz-screen").classList.remove("hidden");
-        renderQuestion();
-    }
-
-    function renderQuestion() {
-        const q = activeQuestions[currentIdx];
-        document.getElementById("q-topic-badge").textContent = q.topicName;
-        document.getElementById("q-counter").textContent = `السؤال ${currentIdx + 1} من ${activeQuestions.length}`;
-        document.getElementById("live-score").textContent = `النقاط: ${score}`;
-        document.getElementById("progress-fill").style.width = `${((currentIdx) / activeQuestions.length) * 100}%`;
-        document.getElementById("question-text").textContent = q.q;
-
-        const feedback = document.getElementById("feedback-box");
-        feedback.className = "feedback-box";
-        feedback.textContent = "";
-        document.getElementById("next-btn").classList.add("hidden");
-
-        const optionsList = document.getElementById("options-list");
-        optionsList.innerHTML = "";
-
-        q.options.forEach((opt, idx) => {
-            const btn = document.createElement("button");
-            btn.className = "option-btn";
-            btn.textContent = opt;
-            btn.onclick = () => selectOption(idx, btn);
-            optionsList.appendChild(btn);
-        });
-    }
-
-    function selectOption(selectedIdx, btnElement) {
-        const q = activeQuestions[currentIdx];
-        const buttons = document.querySelectorAll(".option-btn");
-        buttons.forEach(b => b.disabled = true);
-
-        const feedback = document.getElementById("feedback-box");
-        const isCorrect = selectedIdx === q.answer;
-
-        if (isCorrect) {
-            score++;
-            btnElement.classList.add("correct");
-            feedback.className = "feedback-box success";
-            feedback.textContent = `إجابة صحيحة! ${q.explanation}`;
+        if (picked && picked.val === item.ans) {
+          score++;
+          fb.textContent = "إجابة صحيحة ✓";
+          fb.className = "fb ok";
         } else {
-            btnElement.classList.add("wrong");
-            buttons[q.answer].classList.add("correct");
-            feedback.className = "feedback-box error";
-            feedback.textContent = `إجابة غير صحيحة. ${q.explanation}`;
+          fb.textContent = `الإجابة الصحيحة هي: ${item.ans}`;
+          fb.className = "fb bad";
         }
+      });
 
-        userAnswers.push({
-            question: q.q,
-            userOpt: q.options[selectedIdx],
-            correctOpt: q.options[q.answer],
-            isCorrect: isCorrect
-        });
+      activeTf.forEach((item, idx) => {
+        const fb = document.getElementById(`tf-fb-${idx}`);
+        const tBtn = document.getElementById(`tf-${idx}-t`);
+        const fBtn = document.getElementById(`tf-${idx}-f`);
+        tBtn.classList.remove("correct-ans", "wrong-ans");
+        fBtn.classList.remove("correct-ans", "wrong-ans");
 
-        document.getElementById("live-score").textContent = `النقاط: ${score}`;
-        const nextBtn = document.getElementById("next-btn");
-        nextBtn.textContent = (currentIdx === activeQuestions.length - 1) ? "عرض النتيجة النهائية" : "السؤال التالي";
-        nextBtn.classList.remove("hidden");
-    }
+        if (item.ans === true) tBtn.classList.add("correct-ans");
+        else fBtn.classList.add("correct-ans");
 
-    function nextQuestion() {
-        currentIdx++;
-        if (currentIdx < activeQuestions.length) {
-            renderQuestion();
+        if (userTf[idx] === item.ans) {
+          score++;
+          fb.textContent = "إجابة صحيحة ✓";
+          fb.className = "fb ok";
         } else {
-            showResults();
+          if (userTf[idx] === true) tBtn.classList.add("wrong-ans");
+          if (userTf[idx] === false) fBtn.classList.add("wrong-ans");
+          fb.textContent = `الإجابة الصحيحة هي: ${item.ans ? "صح" : "خطأ"}`;
+          fb.className = "fb bad";
         }
+      });
+
+      const box = document.getElementById("scoreBox");
+      box.style.display = "block";
+      box.textContent = `النتيجة: ${score} من ${total} (${Math.round((score / total) * 100)}%)`;
     }
 
-    function showResults() {
-        document.getElementById("quiz-screen").classList.add("hidden");
-        document.getElementById("results-screen").classList.remove("hidden");
-
-        const total = activeQuestions.length;
-        const percent = Math.round((score / total) * 100);
-        document.getElementById("final-score-text").textContent = `${score}/${total}`;
-        document.getElementById("final-percent").textContent = `${percent}%`;
-
-        let msg = "";
-        if (percent >= 90) msg = "ممتاز! إتقان رائع للمادة.";
-        else if (percent >= 75) msg = "جيد جداً! أداء متميز مع بعض النقاط البسيطة للمراجعة.";
-        else if (percent >= 50) msg = "جيد، يُنصح بمراجعة الأسئلة التي أخطأت فيها.";
-        else msg = "تحتاج إلى مزيد من المراجعة، أعد المحاولة بعد قراءة الملخص.";
-        document.getElementById("final-message").textContent = msg;
-
-        const reviewList = document.getElementById("review-list");
-        reviewList.innerHTML = "<h3 style='margin-bottom: 1rem; color: var(--primary);'>مراجعة الإجابات:</h3>";
-        userAnswers.forEach((item, i) => {
-            const div = document.createElement("div");
-            div.className = "review-item";
-            div.style.borderRight = item.isCorrect ? "5px solid var(--success)" : "5px solid var(--danger)";
-            div.innerHTML = `
-                <div style="font-weight: 700; margin-bottom: 0.35rem;">${i + 1}. ${item.question}</div>
-                <div style="font-size: 0.95rem; color: ${item.isCorrect ? 'var(--success)' : 'var(--danger)'};">
-                    إجابتك: ${item.userOpt} ${item.isCorrect ? '✓' : '✗'}
-                </div>
-                ${!item.isCorrect ? `<div style="font-size: 0.95rem; color: var(--success); font-weight: 700;">الإجابة الصحيحة: ${item.correctOpt}</div>` : ''}
-            `;
-            reviewList.appendChild(div);
-        });
+    function toggleAnswers() {
+      document.body.classList.toggle("reveal-answers");
     }
 
-    // Flashcards Logic
-    function renderCard() {
-        const card = activeCards[cardIdx];
-        isFlipped = false;
-        document.getElementById("fc-counter").textContent = `بطاقة ${cardIdx + 1} من ${activeCards.length}`;
-        document.getElementById("fc-side-label").textContent = "المصطلح / المفهوم";
-        document.getElementById("fc-content").textContent = card.term;
-        document.getElementById("flashcard-box").style.background = "linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%)";
-    }
-
-    function flipCard() {
-        const card = activeCards[cardIdx];
-        isFlipped = !isFlipped;
-        if (isFlipped) {
-            document.getElementById("fc-side-label").textContent = "التعريف / الإجابة";
-            document.getElementById("fc-content").textContent = card.def;
-            document.getElementById("flashcard-box").style.background = "linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)";
-        } else {
-            document.getElementById("fc-side-label").textContent = "المصطلح / المفهوم";
-            document.getElementById("fc-content").textContent = card.term;
-            document.getElementById("flashcard-box").style.background = "linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%)";
-        }
-    }
-
-    function nextCard() {
-        cardIdx = (cardIdx + 1) % activeCards.length;
-        renderCard();
-    }
-
-    function prevCard() {
-        cardIdx = (cardIdx - 1 + activeCards.length) % activeCards.length;
-        renderCard();
-    }
-
-    function resetToSetup() {
-        document.getElementById("quiz-screen").classList.add("hidden");
-        document.getElementById("flashcard-screen").classList.add("hidden");
-        document.getElementById("results-screen").classList.add("hidden");
-        document.getElementById("setup-screen").classList.remove("hidden");
-    }
-</script>
-
+    generateQuiz();
+  </script>
 </body>
 </html>
