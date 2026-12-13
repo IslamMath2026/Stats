@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مولد أسئلة اختبار التربية الاجتماعية (صـ 34 - صـ 60)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --surface: #ffffff;
+      --bg-soft: #f0fdfa;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: linear-gradient(160deg, #f0fdfa 0%, #f8fafc 48%, #fefce8 100%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+
+    .card-elevated {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    .word-chip {
+      transition: all 0.18s ease;
+    }
+
+    .word-chip:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #0f766e;
+      background-color: #ccfbf1;
+    }
+
+    .word-chip.selected {
+      background-color: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.28s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .card-elevated {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .print-only-header {
+        display: block !important;
+      }
+    }
+
+    .print-only-header {
+      display: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-200 selection:text-teal-900">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ترويسة خاصة بالطباعة -->
+    <div class="print-only-header border-b-2 border-teal-700 pb-3 mb-5">
+      <div class="flex justify-between items-center">
+        <div>
+          <h1 class="text-xl font-extrabold text-teal-800">اختبار التربية الاجتماعية — ورقة تدريبية</h1>
+          <p class="text-sm text-slate-600">المقرر: من صـ 34 إلى صـ 60 | الإثنين 14/12</p>
+        </div>
+        <div class="text-sm text-slate-700 space-y-1">
+          <div>الاسم: ___________________________</div>
+          <div>الصف: ___________ | الدرجة: _____</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الشريط العلوي التفاعلي -->
+    <header class="card-elevated rounded-3xl p-5 sm:p-7 mb-6 relative overflow-hidden no-print">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs sm:text-sm font-bold">
+            <span>📚</span>
+            <span>اختبار التربية الاجتماعية — من صـ 34 إلى صـ 60</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">الإثنين 14/12</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+            مولّد الأسئلة التفاعلي للتربية الاجتماعية
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 max-w-2xl">
+            تدرّب على أنماط الاختبار المعتمدة: <strong class="text-teal-800">إملأ الفراغ (بنك كلمات)</strong>،
+            <strong class="text-teal-800">صح وخطأ (✓ / ✗)</strong>،
+            <strong class="text-amber-700">اكتب اسم المهنة (بدون كلمات)</strong>، و
+            <strong class="text-indigo-700">التواريخ الوطنية حفظاً غيباً</strong>.
+          </p>
+        </div>
+
+        <!-- عداد النتيجة والإجراءات السريعة -->
+        <div class="flex flex-wrap items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+          <div class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-center min-w-[95px]">
+            <div class="text-xs text-slate-500 font-semibold">النتيجة</div>
+            <div id="scoreDisplay" class="text-lg font-extrabold text-teal-700">0 / 0</div>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-center min-w-[95px]">
+            <div class="text-xs text-slate-500 font-semibold">المحاولات</div>
+            <div id="answeredDisplay" class="text-lg font-extrabold text-slate-800">0</div>
+          </div>
+          <button
+            id="toggleAnswerKeyBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-white font-bold text-sm transition shadow-sm cursor-pointer"
+          >
+            إظهار الإجابات
+          </button>
+          <button
+            id="printBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white font-bold text-sm transition shadow-sm cursor-pointer"
+          >
+            🖨️ طباعة
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- بطاقة التواريخ الوطنية المطلوبة حفظاً غيباً -->
+    <section class="card-elevated rounded-3xl p-5 sm:p-6 mb-6 border-r-4 border-r-indigo-600">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-indigo-900 flex items-center gap-2">
+            <span>🇯🇴</span>
+            <span>التواريخ الوطنية الأردنية (تُحفظ غيباً)</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            مراجعة سريعة للتواريخ المعتمدة في الاختبار قبل البدء أو أثناء التدريب الغيبي.
+          </p>
+        </div>
+        <button
+          id="toggleDatesVisibilityBtn"
+          type="button"
+          class="self-start md:self-auto px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs sm:text-sm font-bold transition cursor-pointer no-print"
+        >
+          إخفاء المناسبات لاختبار الحفظ الغيبي
+        </button>
+      </div>
+
+      <div id="datesGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-4">
+          <div class="text-xs font-bold text-indigo-600 mb-1">التاريخ الأول</div>
+          <div class="text-base sm:text-lg font-extrabold text-slate-900">25 أيار 1946</div>
+          <div class="date-occasion mt-1.5 text-sm font-bold text-indigo-900 bg-white px-3 py-1.5 rounded-xl border border-indigo-100">
+            عيد الاستقلال
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-teal-50/70 border border-teal-200 p-4">
+          <div class="text-xs font-bold text-teal-700 mb-1">التاريخ الثاني</div>
+          <div class="text-base sm:text-lg font-extrabold text-slate-900">9 حزيران</div>
+          <div class="date-occasion mt-1.5 text-sm font-bold text-teal-900 bg-white px-3 py-1.5 rounded-xl border border-teal-100">
+            عيد الجلوس الملكي
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-4">
+          <div class="text-xs font-bold text-amber-700 mb-1">التاريخ الثالث</div>
+          <div class="text-base sm:text-lg font-extrabold text-slate-900">16 نيسان</div>
+          <div class="date-occasion mt-1.5 text-sm font-bold text-amber-900 bg-white px-3 py-1.5 rounded-xl border border-amber-100">
+            يوم العلم
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- لوحة التحكم وتوليد الأسئلة -->
+    <section class="card-elevated rounded-3xl p-5 sm:p-6 mb-6 no-print">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+        <!-- نوع السؤال -->
+        <div>
+          <label for="questionTypeFilter" class="block text-sm font-bold text-slate-700 mb-1.5">
+            نمط السؤال
+          </label>
+          <select
+            id="questionTypeFilter"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none"
+          >
+            <option value="all">جميع الأنماط (شامل للاختبار)</option>
+            <option value="fill_bank">1. إملأ الفراغ (الكلمات موجودة)</option>
+            <option value="true_false">2. صح وخطأ (✓ و ✗)</option>
+            <option value="profession_write">3. اكتب اسم كل مهنة (الكلمات غير موجودة)</option>
+            <option value="dates_memorize">4. التواريخ الوطنية (حفظ غيباً)</option>
+          </select>
+        </div>
+
+        <!-- الموضوع الدراسي -->
+        <div>
+          <label for="topicFilter" class="block text-sm font-bold text-slate-700 mb-1.5">
+            الموضوع الدراسي
+          </label>
+          <select
+            id="topicFilter"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none"
+          >
+            <option value="all">جميع الموضوعات (صـ 34 - صـ 60)</option>
+            <option value="education">أهمية التعليم للطفل</option>
+            <option value="traditions">العادات والتقاليد الأردنية</option>
+            <option value="community_safety">مكونات المجتمع، المعلم، أماكن اللعب الآمنة</option>
+            <option value="professions">المهن (المعلم، الطبيب، الطاهي، المزارع...)</option>
+            <option value="national_dates">التواريخ الوطنية الأردنية</option>
+          </select>
+        </div>
+
+        <!-- عدد الأسئلة -->
+        <div>
+          <label for="questionCountSelect" class="block text-sm font-bold text-slate-700 mb-1.5">
+            عدد الأسئلة المولّدة
+          </label>
+          <select
+            id="questionCountSelect"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none"
+          >
+            <option value="6">6 أسئلة</option>
+            <option value="8" selected>8 أسئلة</option>
+            <option value="10">10 أسئلة</option>
+            <option value="12">12 سؤالاً</option>
+          </select>
+        </div>
+
+        <!-- زر توليد أسئلة جديدة -->
+        <div class="flex gap-2">
+          <button
+            id="generateBtn"
+            type="button"
+            class="flex-1 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 active:scale-[0.99] text-white font-extrabold text-sm transition shadow-md cursor-pointer"
+          >
+            🔄 توليد أسئلة جديدة
+          </button>
+          <button
+            id="resetAnswersBtn"
+            type="button"
+            title="مسح الإجابات"
+            class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm border border-slate-300 transition cursor-pointer"
+          >
+            مسح
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط تنبيه حالة -->
+      <div id="statusBanner" class="hidden mt-4 rounded-xl px-4 py-2.5 text-sm font-semibold"></div>
+    </section>
+
+    <!-- حاوية الأسئلة المولّدة -->
+    <main id="questionsContainer" class="space-y-5"></main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="mt-10 pt-5 border-t border-slate-200 text-center text-xs sm:text-sm text-slate-500 no-print">
+      تم إعداد هذا المولد التفاعلي لمراجعة مادة التربية الاجتماعية (صـ 34 إلى صـ 60) — بالتوفيق في الاختبار!
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * بنك الأسئلة الشامل المستند إلى صفحات الكتاب (صـ 34 - 60) والملاحظات الدراسية
+     */
+    const QUESTION_BANK = [
+      // ================= 1. إملأ الفراغ (الكلمات موجودة) =================
+      {
+        id: "fb-1",
+        type: "fill_bank",
+        topic: "education",
+        topicLabel: "أهمية التعليم للطفل",
+        prompt: "من أهمية التعليم للطفل تعلّم القراءة و_________ و_________ والعلوم المختلفة.",
+        blanksCount: 2,
+        wordBank: ["الكتابة", "الحساب", "الصداقات", "المشكلات"],
+        correctAnswers: ["الكتابة", "الحساب"],
+        explanation: "يُعدّ تعلّم القراءة والكتابة والحساب والعلوم المختلفة من أساسيات التعليم للطفل (صـ 34)."
+      },
+      {
+        id: "fb-2",
+        type: "fill_bank",
+        topic: "education",
+        topicLabel: "أهمية التعليم للطفل",
+        prompt: "يساعد التعليم الطفل على تكوين _________ وكشف _________ وقدراته.",
+        blanksCount: 2,
+        wordBank: ["الصداقات", "مواهبه", "الضيف", "اللباس"],
+        correctAnswers: ["الصداقات", "مواهبه"],
+        explanation: "من فوائد التعليم للطفل تكوين الصداقات وكشف مواهبه وقدراته (صـ 34)."
+      },
+      {
+        id: "fb-3",
+        type: "fill_bank",
+        topic: "education",
+        topicLabel: "أهمية التعليم للطفل",
+        prompt: "من المهارات المتنوعة التي يتعلمها الطفل في المدرسة: البحث وحلّ _________.",
+        blanksCount: 1,
+        wordBank: ["المشكلات", "الحصاد", "الشارع", "العلم"],
+        correctAnswers: ["المشكلات"],
+        explanation: "يتعلّم الطفل مهارات متنوعة مثل البحث وحلّ المشكلات (صـ 34)."
+      },
+      {
+        id: "fb-4",
+        type: "fill_bank",
+        topic: "traditions",
+        topicLabel: "العادات والتقاليد الأردنية",
+        prompt: "من العادات والتقاليد الأردنية التي يتميّز بها المجتمع الأردني: مساعدة _________، والترحيب بـ_________، و_________ التقليدي.",
+        blanksCount: 3,
+        wordBank: ["المحتاج", "الضيف", "اللباس", "المبرمج"],
+        correctAnswers: ["المحتاج", "الضيف", "اللباس"],
+        explanation: "يتميز المجتمع الأردني بمساعدة المحتاج، والترحيب بالضيف، واللباس التقليدي (صـ 48)."
+      },
+      {
+        id: "fb-5",
+        type: "fill_bank",
+        topic: "traditions",
+        topicLabel: "العادات والتقاليد الأردنية",
+        prompt: "تعكس الصور التي تُظهر العمل الجماعي في الحصاد والمساعدة المجتمعية قيَم _________ و_________.",
+        blanksCount: 2,
+        wordBank: ["المشاركة", "التعاون", "الجلوس", "المزارع"],
+        correctAnswers: ["المشاركة", "التعاون"],
+        explanation: "المشاركة والتعاون من العادات الأصيلة في المجتمع الأردني (صـ 48 و صـ 50)."
+      },
+      {
+        id: "fb-6",
+        type: "fill_bank",
+        topic: "community_safety",
+        topicLabel: "مكونات المجتمع، المعلم، أماكن اللعب الآمنة",
+        prompt: "يتكوّن المجتمع من _________، ومن أماكن اللعب الآمنة المخصّصة للأطفال _________ والحدائق العامة.",
+        blanksCount: 2,
+        wordBank: ["السكان", "الملاعب", "الطرقات", "الأسواق"],
+        correctAnswers: ["السكان", "الملاعب"],
+        explanation: "السكان من مكونات المجتمع، واللعب يكون في الأماكن الآمنة مثل الملاعب والحدائق لا في الطرقات."
+      },
+      {
+        id: "fb-7",
+        type: "fill_bank",
+        topic: "community_safety",
+        topicLabel: "مكونات المجتمع، المعلم، أماكن اللعب الآمنة",
+        prompt: "يحرص _________ على تربية الأبناء وتعليمهم وغرس القيم الحسنة في نفوسهم.",
+        blanksCount: 1,
+        wordBank: ["المعلم", "البائع", "الطاهي", "المحتاج"],
+        correctAnswers: ["المعلم"],
+        explanation: "للمعلم أهمية كبيرة في تعليم الطلبة وتوجيههم وبناء جيل واعٍ."
+      },
+
+      // ================= 2. صح وخطأ (✓ و ✗) =================
+      {
+        id: "tf-1",
+        type: "true_false",
+        topic: "education",
+        topicLabel: "أهمية التعليم للطفل",
+        prompt: "يساعد التعليم الطفل على تعلّم القيم والسلوك الصحيح.",
+        correctBoolean: true,
+        explanation: "عبارة صحيحة (✓): من أهمية التعليم للطفل تعلّم القيم والسلوك الصحيح (صـ 34)."
+      },
+      {
+        id: "tf-2",
+        type: "true_false",
+        topic: "education",
+        topicLabel: "أهمية التعليم للطفل",
+        prompt: "التعليم لا يساعد في كشف مواهب الطفل وقدراته.",
+        correctBoolean: false,
+        explanation: "عبارة خاطئة (✗): التعليم يساعد في كشف مواهب الطفل وقدراته (صـ 34)."
+      },
+      {
+        id: "tf-3",
+        type: "true_false",
+        topic: "traditions",
+        topicLabel: "العادات والتقاليد الأردنية",
+        prompt: "مساعدة المحتاج والترحيب بالضيف من العادات والتقاليد الأردنية.",
+        correctBoolean: true,
+        explanation: "عبارة صحيحة (✓): ورد في صفحة (48) أن من العادات والتقاليد الأردنية مساعدة المحتاج والترحيب بالضيف."
+      },
+      {
+        id: "tf-4",
+        type: "true_false",
+        topic: "traditions",
+        topicLabel: "العادات والتقاليد الأردنية",
+        prompt: "ارتداء الزي التراثي الشعبي يُعدّ من مظاهر العادات والتقاليد المرتبطة بالمجتمع الأردني.",
+        correctBoolean: true,
+        explanation: "عبارة صحيحة (✓): ارتداء الزي التراثي واللباس التقليدي من عادات المجتمع الأردني (صـ 48 و صـ 50)."
+      },
+      {
+        id: "tf-5",
+        type: "true_false",
+        topic: "community_safety",
+        topicLabel: "مكونات المجتمع، المعلم، أماكن اللعب الآمنة",
+        prompt: "اللعب في الشارع وسط السيارات يُعدّ من أماكن اللعب الآمنة.",
+        correctBoolean: false,
+        explanation: "عبارة خاطئة (✗): اللعب في الشارع خطر؛ أماكن اللعب الآمنة هي الساحات والحدائق والملاعب المخصصة."
+      },
+      {
+        id: "tf-6",
+        type: "true_false",
+        topic: "community_safety",
+        topicLabel: "مكونات المجتمع، المعلم، أماكن اللعب الآمنة",
+        prompt: "يُعدّ السكان من مكونات المجتمع الأساسية.",
+        correctBoolean: true,
+        explanation: "عبارة صحيحة (✓): السكان مكوّن أساسي من مكونات المجتمع."
+      },
+      {
+        id: "tf-7",
+        type: "true_false",
+        topic: "national_dates",
+        topicLabel: "التواريخ الوطنية الأردنية",
+        prompt: "يُصادف عيد الاستقلال في الخامس والعشرين من أيار عام 1946م.",
+        correctBoolean: true,
+        explanation: "عبارة صحيحة (✓): 25 أيار 1946 هو عيد الاستقلال (يُحفظ غيباً)."
+      },
+      {
+        id: "tf-8",
+        type: "true_false",
+        topic: "national_dates",
+        topicLabel: "التواريخ الوطنية الأردنية",
+        prompt: "يُصادف يوم العلم في 9 حزيران.",
+        correctBoolean: false,
+        explanation: "عبارة خاطئة (✗): يوم العلم في 16 نيسان، بينما 9 حزيران هو عيد الجلوس الملكي."
+      },
+
+      // ================= 3. اكتب اسم كل مهنة (الكلمات غير موجودة) =================
+      {
+        id: "pr-1",
+        type: "profession_write",
+        topic: "professions",
+        topicLabel: "المهن (بدون بنك كلمات)",
+        prompt: "أُعلّم الطلاب في المدرسة القراءة والكتابة والعلوم والقيم الحسنة. فمن أكون؟",
+        acceptedAnswers: ["المعلم", "معلم", "المعلّم", "معلّم"],
+        displayAnswer: "المعلم",
+        explanation: "المعلم هو من يعلّم الطلاب ويربّيهم في المدرسة."
+      },
+      {
+        id: "pr-2",
+        type: "profession_write",
+        topic: "professions",
+        topicLabel: "المهن (بدون بنك كلمات)",
+        prompt: "أفحص المرضى وأصف لهم الدواء وأعتني بصحتهم في المستشفى أو العيادة. فمن أكون؟",
+        acceptedAnswers: ["الطبيب", "طبيب"],
+        displayAnswer: "الطبيب",
+        explanation: "الطبيب هو من يعالج المرضى ويعتني بصحة الناس."
+      },
+      {
+        id: "pr-3",
+        type: "profession_write",
+        topic: "professions",
+        topicLabel: "المهن (بدون بنك كلمات)",
+        prompt: "أُعدّ الأطعمة والوجبات اللذيذة والآمنة في المطبخ أو المطعم. فمن أكون؟",
+        acceptedAnswers: ["الطاهي", "طاهي", "الطباخ", "طباخ"],
+        displayAnswer: "الطاهي",
+        explanation: "الطاهي هو من يقوم بتحضير وطهي الطعام."
+      },
+      {
+        id: "pr-4",
+        type: "profession_write",
+        topic: "professions",
+        topicLabel: "المهن (بدون بنك كلمات)",
+        prompt: "أزرع الأرض وأعتني بالمحاصيل والأشجار والزيتون والحصاد. فمن أكون؟",
+        acceptedAnswers: ["المزارع", "مزارع", "الفلاح", "فلاح"],
+        displayAnswer: "المزارع",
+        explanation: "المزارع هو من يزرع الأرض ويعتني بالمحاصيل."
+      },
+      {
+        id: "pr-5",
+        type: "profession_write",
+        topic: "professions",
+        topicLabel: "المهن (بدون بنك كلمات)",
+        prompt: "أعرض البضائع والسلع للناس وأبيعها لهم في المتجر أو السوق. فمن أكون؟",
+        acceptedAnswers: ["البائع", "بائع"],
+        displayAnswer: "البائع",
+        explanation: "البائع هو من يبيع السلع والبضائع للزبائن."
+      },
+      {
+        id: "pr-6",
+        type: "profession_write",
+        topic: "professions",
+        topicLabel: "المهن (بدون بنك كلمات)",
+        prompt: "أكتب الأكواد وأطوّر البرامج والتطبيقات باستخدام الحاسوب. فمن أكون؟",
+        acceptedAnswers: ["المبرمج", "مبرمج"],
+        displayAnswer: "المبرمج",
+        explanation: "المبرمج هو من يصمّم ويكتب البرامج والتطبيقات."
+      },
+      {
+        id: "pr-7",
+        type: "profession_write",
+        topic: "professions",
+        topicLabel: "المهن (بدون بنك كلمات)",
+        prompt: "أصمّم المباني والمشاريع الهندسية وأشرف على تنفيذها بدقة. فمن أكون؟",
+        acceptedAnswers: ["المهندس", "مهندس"],
+        displayAnswer: "المهندس",
+        explanation: "المهندس هو من يضع التصاميم والمخططات الهندسية ويشرف على تنفيذها."
+      },
+
+      // ================= 4. التواريخ الوطنية (حفظ غيباً) =================
+      {
+        id: "dt-1",
+        type: "dates_memorize",
+        topic: "national_dates",
+        topicLabel: "التواريخ الوطنية (حفظ غيباً)",
+        prompt: "اكتب اسم المناسبة الوطنية التي تُصادف بتاريخ: ( 25 أيار 1946 ) حفظاً غيباً:",
+        acceptedAnswers: ["عيد الاستقلال", "الاستقلال"],
+        displayAnswer: "عيد الاستقلال",
+        explanation: "25 أيار 1946 هو تاريخ عيد الاستقلال."
+      },
+      {
+        id: "dt-2",
+        type: "dates_memorize",
+        topic: "national_dates",
+        topicLabel: "التواريخ الوطنية (حفظ غيباً)",
+        prompt: "اكتب اسم المناسبة الوطنية التي تُصادف بتاريخ: ( 9 حزيران ) حفظاً غيباً:",
+        acceptedAnswers: ["عيد الجلوس الملكي", "عيد الجلوس", "الجلوس الملكي"],
+        displayAnswer: "عيد الجلوس الملكي",
+        explanation: "9 حزيران هو تاريخ عيد الجلوس الملكي."
+      },
+      {
+        id: "dt-3",
+        type: "dates_memorize",
+        topic: "national_dates",
+        topicLabel: "التواريخ الوطنية (حفظ غيباً)",
+        prompt: "اكتب اسم المناسبة الوطنية التي تُصادف بتاريخ: ( 16 نيسان ) حفظاً غيباً:",
+        acceptedAnswers: ["يوم العلم", "العلم"],
+        displayAnswer: "يوم العلم",
+        explanation: "16 نيسان هو تاريخ يوم العلم."
+      },
+      {
+        id: "dt-4",
+        type: "dates_memorize",
+        topic: "national_dates",
+        topicLabel: "التواريخ الوطنية (حفظ غيباً)",
+        prompt: "ما التاريخ الوطني الذي يوافق ( عيد الاستقلال )؟ اكتبه غيباً:",
+        acceptedAnswers: ["25 أيار 1946", "25 أيار", "٢٥ أيار ١٩٤٦", "٢٥ أيار", "25/5/1946", "25-5-1946"],
+        displayAnswer: "25 أيار 1946",
+        explanation: "عيد الاستقلال يوافق 25 أيار 1946."
+      },
+      {
+        id: "dt-5",
+        type: "dates_memorize",
+        topic: "national_dates",
+        topicLabel: "التواريخ الوطنية (حفظ غيباً)",
+        prompt: "ما التاريخ الوطني الذي يوافق ( عيد الجلوس الملكي )؟ اكتبه غيباً:",
+        acceptedAnswers: ["9 حزيران", "٩ حزيران", "9/6", "9-6"],
+        displayAnswer: "9 حزيران",
+        explanation: "عيد الجلوس الملكي يوافق 9 حزيران."
+      },
+      {
+        id: "dt-6",
+        type: "dates_memorize",
+        topic: "national_dates",
+        topicLabel: "التواريخ الوطنية (حفظ غيباً)",
+        prompt: "ما التاريخ الوطني الذي يوافق ( يوم العلم )؟ اكتبه غيباً:",
+        acceptedAnswers: ["16 نيسان", "١٦ نيسان", "16/4", "16-4"],
+        displayAnswer: "16 نيسان",
+        explanation: "يوم العلم يوافق 16 نيسان."
+      }
+    ];
+
+    // حالة التطبيق
+    const state = {
+      generatedQuestions: [],
+      userAnswers: {}, // { [questionId]: value }
+      checkedStatus: {}, // { [questionId]: boolean | null }
+      activeBlankIndex: {}, // { [questionId]: number }
+      showAnswerKey: false,
+      hideDateOccasions: false
+    };
+
+    // عناصر DOM
+    const questionsContainer = document.getElementById("questionsContainer");
+    const questionTypeFilter = document.getElementById("questionTypeFilter");
+    const topicFilter = document.getElementById("topicFilter");
+    const questionCountSelect = document.getElementById("questionCountSelect");
+    const generateBtn = document.getElementById("generateBtn");
+    const resetAnswersBtn = document.getElementById("resetAnswersBtn");
+    const toggleAnswerKeyBtn = document.getElementById("toggleAnswerKeyBtn");
+    const printBtn = document.getElementById("printBtn");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const answeredDisplay = document.getElementById("answeredDisplay");
+    const statusBanner = document.getElementById("statusBanner");
+    const toggleDatesVisibilityBtn = document.getElementById("toggleDatesVisibilityBtn");
+
+    /**
+     * تطبيع النص العربي للمقارنة العادلة (إزالة الهمزات والتشكيل وتوحيد الألف والياء والتاء المربوطة)
+     */
+    function normalizeArabic(text) {
+      if (!text) return "";
+      const easternToWestern = text.replace(/[٠-٩]/g, d => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]);
+      return easternToWestern
+        .replace(/[\u064B-\u065F\u0670]/g, "") // إزالة التشكيل
+        .replace(/[أإآا]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+    }
+
+    /**
+     * خلط مصفوفة عشوائياً (Fisher-Yates)
+     */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * عرض رسالة تنبيه للمستخدم (بديل آمن عن alert)
+     */
+    function showStatus(message, type = "info") {
+      statusBanner.classList.remove("hidden", "bg-teal-50", "text-teal-800", "border-teal-200", "bg-amber-50", "text-amber-800", "border-amber-200");
+      statusBanner.classList.add("border");
+      if (type === "warning") {
+        statusBanner.classList.add("bg-amber-50", "text-amber-800", "border-amber-200");
+      } else {
+        statusBanner.classList.add("bg-teal-50", "text-teal-800", "border-teal-200");
+      }
+      statusBanner.textContent = message;
+    }
+
+    /**
+     * توليد مجموعة جديدة من الأسئلة بناءً على الفلاتر
+     */
+    function generateQuestions() {
+      const selectedType = questionTypeFilter.value;
+      const selectedTopic = topicFilter.value;
+      const count = parseInt(questionCountSelect.value, 10) || 8;
+
+      let pool = QUESTION_BANK.filter(q => {
+        const typeMatch = selectedType === "all" || q.type === selectedType;
+        const topicMatch = selectedTopic === "all" || q.topic === selectedTopic;
+        return typeMatch && topicMatch;
+      });
+
+      if (pool.length === 0) {
+        // في حال عدم تطابق الفلترين معاً، نوسّع البحث حسب النوع أو الموضوع وننبّه المستخدم
+        pool = QUESTION_BANK.filter(q => (selectedType !== "all" && q.type === selectedType) || (selectedTopic !== "all" && q.topic === selectedTopic));
+        showStatus("تم توسيع نطاق الأسئلة المتاحة لتتوافق مع اختياراتك قدر الإمكان.", "warning");
+      } else {
+        statusBanner.classList.add("hidden");
+      }
+
+      const shuffled = shuffleArray(pool);
+      const selected = shuffled.slice(0, Math.min(count, shuffled.length));
+
+      state.generatedQuestions = selected;
+      state.userAnswers = {};
+      state.checkedStatus = {};
+      state.activeBlankIndex = {};
+
+      selected.forEach(q => {
+        if (q.type === "fill_bank") {
+          state.userAnswers[q.id] = Array(q.blanksCount).fill("");
+          state.activeBlankIndex[q.id] = 0;
+        } else if (q.type === "profession_write" || q.type === "dates_memorize") {
+          state.userAnswers[q.id] = "";
+        } else if (q.type === "true_false") {
+          state.userAnswers[q.id] = null;
+        }
+      });
+
+      updateScoreBoard();
+      renderQuestions();
+    }
+
+    /**
+     * تحديث عداد الدرجات والمحاولات
+     */
+    function updateScoreBoard() {
+      const total = state.generatedQuestions.length;
+      const checkedEntries = Object.values(state.checkedStatus).filter(v => v !== undefined && v !== null);
+      const correctCount = checkedEntries.filter(v => v === true).length;
+      scoreDisplay.textContent = `${correctCount} / ${total}`;
+      answeredDisplay.textContent = `${checkedEntries.length}`;
+    }
+
+    /**
+     * التحقق من إجابة سؤال معين
+     */
+    function checkSingleQuestion(question) {
+      const ans = state.userAnswers[question.id];
+
+      if (question.type === "true_false") {
+        if (ans === null || ans === undefined) {
+          showStatus("اختر (✓ صح) أو (✗ خطأ) أولاً قبل التحقق.", "warning");
+          return;
+        }
+        const isCorrect = ans === question.correctBoolean;
+        state.checkedStatus[question.id] = isCorrect;
+      } else if (question.type === "fill_bank") {
+        const arr = Array.isArray(ans) ? ans : [];
+        if (arr.some(item => !item || !item.trim())) {
+          showStatus("يرجى تعبئة جميع الفراغات من بنك الكلمات قبل التحقق.", "warning");
+          return;
+        }
+        const isCorrect = question.correctAnswers.every((expected, idx) =>
+          normalizeArabic(arr[idx]) === normalizeArabic(expected)
+        );
+        state.checkedStatus[question.id] = isCorrect;
+      } else if (question.type === "profession_write" || question.type === "dates_memorize") {
+        if (!ans || !ans.trim()) {
+          showStatus("يرجى كتابة الإجابة في الحقل المخصص قبل التحقق.", "warning");
+          return;
+        }
+        const normUser = normalizeArabic(ans);
+        const isCorrect = question.acceptedAnswers.some(acc => normalizeArabic(acc) === normUser);
+        state.checkedStatus[question.id] = isCorrect;
+      }
+
+      statusBanner.classList.add("hidden");
+      updateScoreBoard();
+      renderQuestions();
+    }
+
+    /**
+     * بناء شارة نوع السؤال
+     */
+    function getTypeBadge(type) {
+      switch (type) {
+        case "fill_bank":
+          return { text: "إملأ الفراغ (الكلمات موجودة)", cls: "bg-teal-100 text-teal-900 border-teal-200" };
+        case "true_false":
+          return { text: "صح وخطأ (✓ و ✗)", cls: "bg-emerald-100 text-emerald-900 border-emerald-200" };
+        case "profession_write":
+          return { text: "اكتب اسم المهنة (الكلمات غير موجودة)", cls: "bg-amber-100 text-amber-900 border-amber-200" };
+        case "dates_memorize":
+          return { text: "التواريخ الوطنية (حفظ غيباً)", cls: "bg-indigo-100 text-indigo-900 border-indigo-200" };
+        default:
+          return { text: "سؤال", cls: "bg-slate-100 text-slate-800 border-slate-200" };
+      }
+    }
+
+    /**
+     * رسم الأسئلة في الصفحة
+     */
+    function renderQuestions() {
+      questionsContainer.innerHTML = "";
+
+      if (state.generatedQuestions.length === 0) {
+        questionsContainer.innerHTML = `
+          <div class="card-elevated rounded-3xl p-8 text-center text-slate-600">
+            لا توجد أسئلة مطابقة للفلتر الحالي. جرّب اختيار "جميع الأنماط" أو "جميع الموضوعات".
+          </div>
+        `;
+        return;
+      }
+
+      state.generatedQuestions.forEach((q, idx) => {
+        const badge = getTypeBadge(q.type);
+        const checked = state.checkedStatus[q.id];
+        const card = document.createElement("article");
+        card.className = "card-elevated rounded-3xl p-5 sm:p-6 fade-in";
+
+        let borderHighlight = "";
+        if (checked === true) borderHighlight = "ring-2 ring-emerald-500/50 border-emerald-300";
+        if (checked === false) borderHighlight = "ring-2 ring-rose-500/40 border-rose-300";
+        card.className += ` ${borderHighlight}`;
+
+        // رأس السؤال
+        const headerHtml = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-teal-700 text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                ${idx + 1}
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold border ${badge.cls}">
+                ${badge.text}
+              </span>
+            </div>
+            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+              ${q.topicLabel}
+            </span>
+          </div>
+        `;
+
+        // جسم السؤال حسب النوع
+        let bodyHtml = "";
+
+        if (q.type === "fill_bank") {
+          const blanks = state.userAnswers[q.id] || Array(q.blanksCount).fill("");
+          const activeIdx = state.activeBlankIndex[q.id] ?? 0;
+          const parts = q.prompt.split("_________");
+
+          let sentenceHtml = `<div class="text-base sm:text-lg font-bold text-slate-900 leading-loose mb-4">`;
+          for (let i = 0; i < parts.length; i++) {
+            sentenceHtml += `<span>${parts[i]}</span>`;
+            if (i < q.blanksCount) {
+              const filledVal = blanks[i];
+              const isSelectedSlot = activeIdx === i;
+              sentenceHtml += `
+                <button
+                  type="button"
+                  data-qid="${q.id}"
+                  data-blank-idx="${i}"
+                  class="blank-slot inline-flex items-center justify-center min-w-[115px] mx-1 px-3 py-1 rounded-xl border-2 text-sm sm:text-base font-extrabold transition cursor-pointer ${
+                    isSelectedSlot
+                      ? "border-teal-600 bg-teal-50 text-teal-900 ring-2 ring-teal-300"
+                      : filledVal
+                      ? "border-slate-400 bg-slate-100 text-slate-900"
+                      : "border-dashed border-slate-400 bg-slate-50 text-slate-400"
+                  }"
+                >
+                  ${filledVal ? filledVal : `فراغ (${i + 1})`}
+                </button>
+              `;
+            }
+          }
+          sentenceHtml += `</div>`;
+
+          // بنك الكلمات (موجود كما في الملاحظات)
+          const bankChipsHtml = q.wordBank
+            .map(word => {
+              const isUsedInQuestion = blanks.includes(word);
+              return `
+                <button
+                  type="button"
+                  data-qid="${q.id}"
+                  data-word="${word}"
+                  class="word-chip px-3.5 py-2 rounded-xl border text-sm font-bold cursor-pointer ${
+                    isUsedInQuestion
+                      ? "selected"
+                      : "bg-white text-slate-800 border-slate-300"
+                  }"
+                >
+                  ${word}
+                </button>
+              `;
+            })
+            .join("");
+
+          bodyHtml = `
+            ${sentenceHtml}
+            <div class="bg-teal-50/70 border border-teal-200/80 rounded-2xl p-3.5">
+              <div class="text-xs font-extrabold text-teal-900 mb-2">
+                بنك الكلمات (اضغط على الفراغ ثم اختر الكلمة، أو اضغط على الكلمة لتعبئة الفراغ النشط):
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${bankChipsHtml}
+              </div>
+            </div>
+          `;
+        } else if (q.type === "true_false") {
+          const currentVal = state.userAnswers[q.id];
+          bodyHtml = `
+            <p class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-4">
+              ${q.prompt}
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <button
+                type="button"
+                data-qid="${q.id}"
+                data-tf="true"
+                class="tf-btn px-5 py-2.5 rounded-xl border-2 font-extrabold text-sm sm:text-base transition cursor-pointer ${
+                  currentVal === true
+                    ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
+                    : "bg-white text-emerald-800 border-emerald-300 hover:bg-emerald-50"
+                }"
+              >
+                ✓ صح
+              </button>
+              <button
+                type="button"
+                data-qid="${q.id}"
+                data-tf="false"
+                class="tf-btn px-5 py-2.5 rounded-xl border-2 font-extrabold text-sm sm:text-base transition cursor-pointer ${
+                  currentVal === false
+                    ? "bg-rose-600 text-white border-rose-600 shadow-sm"
+                    : "bg-white text-rose-800 border-rose-300 hover:bg-rose-50"
+                }"
+              >
+                ✗ خطأ
+              </button>
+            </div>
+          `;
+        } else if (q.type === "profession_write" || q.type === "dates_memorize") {
+          const val = state.userAnswers[q.id] || "";
+          const placeholderText =
+            q.type === "profession_write"
+              ? "اكتب اسم المهنة هنا بدون مساعدة من قائمة كلمات..."
+              : "اكتب الإجابة غيباً هنا...";
+          bodyHtml = `
+            <p class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-3.5">
+              ${q.prompt}
+            </p>
+            <div class="max-w-md">
+              <input
+                type="text"
+                data-qid="${q.id}"
+                value="${val.replace(/"/g, "&quot;")}"
+                placeholder="${placeholderText}"
+                class="text-answer-input w-full rounded-xl border-2 border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 px-4 py-2.5 text-sm sm:text-base font-bold text-slate-900 bg-white outline-none transition"
+              />
+            </div>
+          `;
+        }
+
+        // زر التحقق الفردي + التغذية الراجعة ومفتاح الإجابة
+        let feedbackHtml = "";
+        if (checked === true) {
+          feedbackHtml = `
+            <div class="mt-3.5 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-sm font-bold text-emerald-900">
+              ✅ إجابة صحيحة! ${q.explanation}
+            </div>
+          `;
+        } else if (checked === false) {
+          feedbackHtml = `
+            <div class="mt-3.5 rounded-xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-sm font-bold text-rose-900">
+              ❌ إجابة غير صحيحة. ${q.explanation}
+            </div>
+          `;
+        }
+
+        let answerKeyHtml = "";
+        if (state.showAnswerKey) {
+          const answerText =
+            q.type === "true_false"
+              ? q.correctBoolean
+                ? "✓ صح"
+                : "✗ خطأ"
+              : q.type === "fill_bank"
+              ? q.correctAnswers.join(" — ")
+              : q.displayAnswer;
+
+          answerKeyHtml = `
+            <div class="mt-3 rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs sm:text-sm font-bold text-amber-950">
+              💡 الإجابة النموذجية: <span class="underline">${answerText}</span> — <span class="font-semibold">${q.explanation}</span>
+            </div>
+          `;
+        }
+
+        const footerActionsHtml = `
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 no-print">
+            <button
+              type="button"
+              data-check-qid="${q.id}"
+              class="check-single-btn px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              تحقق من إجابتي
+            </button>
+          </div>
+          ${feedbackHtml}
+          ${answerKeyHtml}
+        `;
+
+        card.innerHTML = headerHtml + bodyHtml + footerActionsHtml;
+        questionsContainer.appendChild(card);
+      });
+
+      bindQuestionEvents();
+    }
+
+    /**
+     * ربط الأحداث التفاعلية للعناصر المولّدة
+     */
+    function bindQuestionEvents() {
+      // اختيار خانة فراغ في أسئلة بنك الكلمات
+      document.querySelectorAll(".blank-slot").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-qid");
+          const bIdx = parseInt(btn.getAttribute("data-blank-idx"), 10);
+          state.activeBlankIndex[qid] = bIdx;
+          // إذا كان الفراغ معبأً، يمكن تفريغه بالنقر عليه
+          if (state.userAnswers[qid] && state.userAnswers[qid][bIdx]) {
+            state.userAnswers[qid][bIdx] = "";
+            delete state.checkedStatus[qid];
+            updateScoreBoard();
+          }
+          renderQuestions();
+        });
+      });
+
+      // النقر على كلمة في بنك الكلمات
+      document.querySelectorAll(".word-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const qid = chip.getAttribute("data-qid");
+          const word = chip.getAttribute("data-word");
+          const q = state.generatedQuestions.find(item => item.id === qid);
+          if (!q) return;
+
+          const currentArr = [...(state.userAnswers[qid] || Array(q.blanksCount).fill(""))];
+          let targetIdx = state.activeBlankIndex[qid] ?? 0;
+
+          // إذا كانت الكلمة مختارة مسبقاً في أحد الفراغات، نزيلها (تبديل)
+          const existingIdx = currentArr.indexOf(word);
+          if (existingIdx !== -1) {
+            currentArr[existingIdx] = "";
+            state.userAnswers[qid] = currentArr;
+            delete state.checkedStatus[qid];
+            updateScoreBoard();
+            renderQuestions();
+            return;
+          }
+
+          if (targetIdx >= q.blanksCount) targetIdx = 0;
+          currentArr[targetIdx] = word;
+          state.userAnswers[qid] = currentArr;
+
+          // نقل المؤشر تلقائياً للفراغ الفارغ التالي إن وُجد
+          const nextEmpty = currentArr.findIndex((val, i) => i > targetIdx && !val);
+          if (nextEmpty !== -1) {
+            state.activeBlankIndex[qid] = nextEmpty;
+          } else {
+            const firstEmpty = currentArr.findIndex(val => !val);
+            state.activeBlankIndex[qid] = firstEmpty !== -1 ? firstEmpty : 0;
+          }
+
+          delete state.checkedStatus[qid];
+          updateScoreBoard();
+          renderQuestions();
+        });
+      });
+
+      // أزرار صح وخطأ
+      document.querySelectorAll(".tf-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-qid");
+          const val = btn.getAttribute("data-tf") === "true";
+          state.userAnswers[qid] = val;
+          delete state.checkedStatus[qid];
+          updateScoreBoard();
+          renderQuestions();
+        });
+      });
+
+      // حقول الكتابة المباشرة (المهن بدون كلمات + التواريخ حفظ غيباً)
+      document.querySelectorAll(".text-answer-input").forEach(input => {
+        input.addEventListener("input", () => {
+          const qid = input.getAttribute("data-qid");
+          state.userAnswers[qid] = input.value;
+          if (state.checkedStatus[qid] !== undefined) {
+            delete state.checkedStatus[qid];
+            updateScoreBoard();
+          }
+        });
+
+        input.addEventListener("keydown", e => {
+          if (e.key === "Enter") {
+            const qid = input.getAttribute("data-qid");
+            const q = state.generatedQuestions.find(item => item.id === qid);
+            if (q) checkSingleQuestion(q);
+          }
+        });
+      });
+
+      // أزرار التحقق الفردي
+      document.querySelectorAll(".check-single-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-check-qid");
+          const q = state.generatedQuestions.find(item => item.id === qid);
+          if (q) checkSingleQuestion(q);
+        });
+      });
+    }
+
+    // أحداث شريط التحكم الرئيسي
+    generateBtn.addEventListener("click", generateQuestions);
+
+    resetAnswersBtn.addEventListener("click", () => {
+      state.generatedQuestions.forEach(q => {
+        if (q.type === "fill_bank") {
+          state.userAnswers[q.id] = Array(q.blanksCount).fill("");
+          state.activeBlankIndex[q.id] = 0;
+        } else if (q.type === "profession_write" || q.type === "dates_memorize") {
+          state.userAnswers[q.id] = "";
+        } else if (q.type === "true_false") {
+          state.userAnswers[q.id] = null;
+        }
+      });
+      state.checkedStatus = {};
+      statusBanner.classList.add("hidden");
+      updateScoreBoard();
+      renderQuestions();
+    });
+
+    toggleAnswerKeyBtn.addEventListener("click", () => {
+      state.showAnswerKey = !state.showAnswerKey;
+      toggleAnswerKeyBtn.textContent = state.showAnswerKey ? "إخفاء الإجابات" : "إظهار الإجابات";
+      renderQuestions();
+    });
+
+    toggleDatesVisibilityBtn.addEventListener("click", () => {
+      state.hideDateOccasions = !state.hideDateOccasions;
+      document.querySelectorAll(".date-occasion").forEach(el => {
+        if (state.hideDateOccasions) {
+          el.classList.add("blur-sm", "select-none");
+        } else {
+          el.classList.remove("blur-sm", "select-none");
+        }
+      });
+      toggleDatesVisibilityBtn.textContent = state.hideDateOccasions
+        ? "إظهار المناسبات للتأكيد"
+        : "إخفاء المناسبات لاختبار الحفظ الغيبي";
+    });
+
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+
+    // التوليد الأولي عند تحميل الصفحة
+    generateQuestions();
+  </script>
+</body>
+</html>
