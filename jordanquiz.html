@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مولّد الأسئلة التفاعلي - الدراسات الاجتماعية (الأردن)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+  :root {
+    --primary: #1e3a5f;
+    --secondary: #2b6cb0;
+    --accent: #c53030;
+    --success: #2f855a;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --text: #1a202c;
+    --muted: #4a5568;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7; }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff; padding: 28px 20px; text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  header h1 { margin: 0 0 8px; font-size: 1.8rem; font-weight: 800; }
+  header p { margin: 0; opacity: 0.9; font-size: 1rem; }
+  .container { max-width: 900px; margin: 25px auto; padding: 0 16px; }
+  .controls-card {
+    background: var(--card); border-radius: 14px; padding: 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 24px;
+    border: 1px solid var(--border);
+  }
+  .grid-controls {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px; margin-bottom: 18px;
+  }
+  label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--primary); font-size: 0.95rem; }
+  select, input {
+    width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+    border-radius: 8px; font-size: 0.95rem; background: #fff;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+  button {
+    padding: 11px 20px; border: none; border-radius: 8px; font-weight: 700;
+    cursor: pointer; font-size: 0.95rem; transition: 0.2s;
+  }
+  .btn-primary { background: var(--secondary); color: #fff; }
+  .btn-primary:hover { background: var(--primary); }
+  .btn-outline { background: #edf2f7; color: var(--primary); }
+  .btn-outline:hover { background: #e2e8f0; }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-success:hover { background: #276749; }
+  .question-card {
+    background: var(--card); border-radius: 12px; padding: 20px;
+    margin-bottom: 16px; border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .q-badge {
+    background: #ebf8ff; color: var(--secondary); padding: 3px 10px;
+    border-radius: 20px; font-size: 0.8rem; font-weight: 700;
+  }
+  .q-text { font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; color: var(--primary); }
+  .options { display: grid; gap: 10px; }
+  .option-label {
+    display: flex; align-items: center; gap: 10px; padding: 11px 14px;
+    border: 1.5px solid var(--border); border-radius: 9px; cursor: pointer;
+    transition: 0.15s; font-weight: 600;
+  }
+  .option-label:hover { background: #f7fafc; border-color: var(--secondary); }
+  .option-label input { width: auto; margin: 0; }
+  .correct { background: #f0fff4 !important; border-color: var(--success) !important; color: #22543d; }
+  .wrong { background: #fff5f5 !important; border-color: var(--accent) !important; color: #742a2a; }
+  .feedback {
+    margin-top: 10px; padding: 10px 14px; border-radius: 8px; font-size: 0.9rem;
+    background: #edf2f7; color: var(--text); display: none;
+  }
+  .score-box {
+    background: var(--primary); color: #fff; padding: 20px; border-radius: 12px;
+    text-align: center; margin-bottom: 20px; display: none;
+  }
+  .score-box h2 { margin: 0 0 6px; font-size: 1.5rem; }
+  @media print {
+    .controls-card, .btn-group, .score-box, header p { display: none !important; }
+    body { background: #fff; }
+    .question-card { break-inside: avoid; border: 1px solid #ccc; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>مولّد الأسئلة التفاعلي — الدراسات الاجتماعية</h1>
+  <p>بنك أسئلة شامل: معالم المحافظات، أشكال سطح الأرض، السكان، والمصطلحات</p>
+</header>
+
+<div class="container">
+  <div class="controls-card">
+    <div class="grid-controls">
+      <div>
+        <label for="topicFilter">اختر المحور:</label>
+        <select id="topicFilter">
+          <option value="all">جميع المحاور (شامل)</option>
+          <option value="landmarks">المعالم التاريخية والحضارية</option>
+          <option value="geography">أشكال سطح الأرض في الأردن</option>
+          <option value="population">السكان والتوزع السكاني</option>
+          <option value="terms">المصطلحات والمفاهيم</option>
+        </select>
+      </div>
+      <div>
+        <label for="qCount">عدد الأسئلة:</label>
+        <select id="qCount">
+          <option value="10">10 أسئلة</option>
+          <option value="15">15 سؤالاً</option>
+          <option value="20">20 سؤالاً</option>
+          <option value="all" selected>جميع أسئلة المحور</option>
+        </select>
+      </div>
+      <div>
+        <label for="modeSelect">وضع العرض:</label>
+        <select id="modeSelect">
+          <option value="quiz">اختبار تفاعلي للطالب</option>
+          <option value="worksheet">ورقة عمل للطباعة (بدون إجابات)</option>
+          <option value="key">نموذج إجابة للمعلم</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="btn-primary" onclick="generateQuiz()">توليد أسئلة جديدة (خلط عشوائي)</button>
+      <button class="btn-success" id="submitBtn" onclick="gradeQuiz()">تصحيح الاختبار وعرض النتيجة</button>
+      <button class="btn-outline" onclick="window.print()">طباعة / حفظ PDF</button>
+    </div>
+  </div>
+
+  <div class="score-box" id="scoreBox"></div>
+  <div id="quizContainer"></div>
+</div>
+
+<script>
+const questionBank = [
+  // المعالم التاريخية والحضارية
+  { topic: "landmarks", topicName: "المعالم التاريخية", q: "أكبر محافظات الأردن مساحة هي محافظة:", options: ["معان", "العاصمة", "إربد", "المفرق"], answer: "معان", note: "تعد محافظة معان أكبر محافظات المملكة الأردنية الهاشمية مساحةً." },
+  { topic: "landmarks", topicName: "المعالم التاريخية", q: "أُنشئت محطة شمس معان للطاقة الشمسية في عام:", options: ["2016م", "2010م", "2020م", "2005م"], answer: "2016م", note: "تم افتتاح محطة شمس معان للطاقة الشمسية عام 2016م." },
+  { topic: "landmarks", topicName: "المعالم التاريخية", q: "الموقع الذي أُدرج على لائحة التراث العالمي عام 1985م، ثم اختير إحدى عجائب الدنيا السبع:", options: ["البترا", "قلعة الشوبك", "الهيشة", "أم قيس"], answer: "البترا", note: "أُدرجت البترا على لائحة التراث العالمي عام 1985م واختيرت ضمن عجائب الدنيا السبع الجديدة." },
+  { topic: "landmarks", topicName: "المعالم التاريخية", q: "من أهم المعالم الأثرية في مدينة البترا:", options: ["الخزنة والدير والمحكمة", "المدرج الروماني وجبل القلعة", "بيت عرار وبيت راس", "موقع الشعلة ونفق اليرموك"], answer: "الخزنة والدير والمحكمة", note: "تضم البترا معالم بارزة منها: الخزنة، الدير، والمحكمة." },
+  { topic: "landmarks", topicName: "المعالم التاريخية", q: "أي من المعالم الآتية يقع في محافظة معان؟", options: ["جامعة الحسين بن طلال وقلعة الشوبك", "جامعة اليرموك وبيت عرار", "المدرج الروماني وجبل القلعة", "المسرح الجنوبي في أم قيس"], answer: "جامعة الحسين بن طلال وقلعة الشوبك", note: "تقع البترا وقلعة الشوبك وجامعة الحسين بن طلال في محافظة معان." },
+  { topic: "landmarks", topicName: "المعالم التاريخية", q: "أي من المعالم الآتية يقع في محافظة العاصمة؟", options: ["مدينة الحسين للشباب والمدرج الروماني وجبل القلعة", "جامعة الحسين بن طلال وقلعة الشوبك", "بيت عرار الثقافي وبلدة بيت راس", "موقع الشعلة وأم قيس"], answer: "مدينة الحسين للشباب والمدرج الروماني وجبل القلعة", note: "من أبرز معالم العاصمة: مدينة الحسين للشباب، المدرج الروماني، وجبل القلعة." },
+  { topic: "landmarks", topicName: "المعالم التاريخية", q: "صرح يوفر تجارب تعليمية ومعرفية وبيئة للتعلم التفاعلي، حيث يستكشف الأطفال المعرفة عن طريق اللعب:", options: ["متحف الأطفال", "متحف عرار", "متحف الحياة الشعبية", "متحف دار السرايا"], answer: "متحف الأطفال", note: "متحف الأطفال يتيح التعلم التفاعلي الاستكشافي عن طريق اللعب." },
+  { topic: "landmarks", topicName: "المعالم التاريخية", q: "يقع مقام الصحابي معاذ بن جبل رضي الله عنه في محافظة:", options: ["إربد", "معان", "مأدبا", "عمان"], answer: "إربد", note: "يقع مقام معاذ بن جبل في الشونة الشمالية التابعة لمحافظة إربد." },
+  { topic: "landmarks", topicName: "المعالم التاريخية", q: "يعود متحف دار السرايا في إربد إلى فترة الحكم:", options: ["العثماني", "الروماني", "اليوناني", "الأموي"], answer: "العثماني", note: "بُنيت دار السرايا في إربد في العهد العثماني." },
+  { topic: "landmarks", topicName: "المعالم التاريخية", q: "أُطلق اسم (فيلادلفيا) قديماً على مدينة:", options: ["عمان", "معان", "إربد", "مأدبا"], answer: "عمان", note: "عُرفت عمّان في العصرين اليوناني والروماني باسم فيلادلفيا." },
+  { topic: "landmarks", topicName: "المعالم التاريخية", q: "أُطلق اسم (جدارا) قديماً على:", options: ["أم قيس", "طبقة فحل", "إربد", "جرش"], answer: "أم قيس", note: "جدارا هو الاسم التاريخي لمدينة أم قيس في محافظة إربد." },
+  { topic: "landmarks", topicName: "المعالم التاريخية", q: "تقع جامعة اليرموك في محافظة:", options: ["إربد", "معان", "عمان", "الكرك"], answer: "إربد", note: "تقع جامعة اليرموك في مدينة إربد شمال الأردن." },
+  { topic: "landmarks", topicName: "المعالم التاريخية", q: "سُميت جامعة اليرموك بهذا الاسم نسبةً إلى:", options: ["معركة اليرموك التي حدثت على ضفاف نهر اليرموك", "أطول نفق مائي في العالم", "بلدة بيت راس التاريخية", "الشاعر مصطفى وهبي التل"], answer: "معركة اليرموك التي حدثت على ضفاف نهر اليرموك", note: "سُميت نسبة لمعركة اليرموك الخالدة شمال الأردن." },
+  { topic: "landmarks", topicName: "المعالم التاريخية", q: "أُقيم موقع الشعلة تخليداً لمعركة:", options: ["اليرموك", "أجنادين", "القادسية", "مؤتة"], answer: "اليرموك", note: "أُقيم موقع الشعلة تخليداً لذكرى معركة اليرموك." },
+  { topic: "landmarks", topicName: "المعالم التاريخية", q: "الاسم القديم لبلدة بيت راس في محافظة إربد هو:", options: ["كابيتولياس", "جدارا", "فيلادلفيا", "ربة عمون"], answer: "كابيتولياس", note: "عُرفت بيت راس قديماً باسم كابيتولياس وكانت إحدى مدن الديكابولس." },
+
+  // أشكال سطح الأرض
+  { topic: "geography", topicName: "سطح الأرض", q: "أعلى قمة جبلية في الأردن هي قمة جبل:", options: ["أم الدامي", "أم الدرج", "التنور", "رم"], answer: "أم الدامي", note: "جبل أم الدامي في العقبة هو أعلى قمة جبلية في الأردن (1854م)." },
+  { topic: "geography", topicName: "سطح الأرض", q: "منطقة منخفضة عن مستوى سطح البحر، تمتد على طول الحدود الغربية للأردن:", options: ["الأغوار الأردنية", "سهول إربد", "سهول مادبا", "هضبة مؤاب"], answer: "الأغوار الأردنية", note: "تمتد الأغوار الأردنية على طول الحدود الغربية وتنخفض عن مستوى سطح البحر." },
+  { topic: "geography", topicName: "سطح الأرض", q: "الميناء البحري الوحيد في الأردن هو:", options: ["العقبة", "الرمثا", "معان", "البلقاء"], answer: "العقبة", note: "تقع العقبة على ساحل البحر الأحمر وهي المنفذ البحري الوحيد للأردن." },
+  { topic: "geography", topicName: "سطح الأرض", q: "العلاقة بين الارتفاع عن مستوى سطح البحر ودرجة الحرارة هي:", options: ["كلما زاد الارتفاع انخفضت درجة الحرارة", "كلما زاد الارتفاع ارتفعت درجة الحرارة", "تبقى درجة الحرارة ثابتة", "لا توجد علاقة بينهما"], answer: "كلما زاد الارتفاع انخفضت درجة الحرارة", note: "تنخفض درجات الحرارة كلما ارتفعنا عن مستوى سطح البحر." },
+  { topic: "geography", topicName: "سطح الأرض", q: "من الأمثلة على السهول في الأردن:", options: ["سهول حوران في إربد وسهول مادبا", "هضبة البادية الأردنية", "جبال عجلون وجبال الشراة", "الأغوار الأردنية"], answer: "سهول حوران في إربد وسهول مادبا", note: "سهول حوران ومادبا من أبرز السهول الخصبة في الأردن." },
+  { topic: "geography", topicName: "سطح الأرض", q: "من الأمثلة على الجبال في الأردن:", options: ["جبال عجلون وجبال الشراة", "سهول حوران ومادبا", "هضبة البادية الأردنية", "الأغوار الأردنية"], answer: "جبال عجلون وجبال الشراة", note: "تمتد المرتفعات الجبلية في الأردن مثل جبال عجلون وجبال الشراة." },
+
+  // السكان والتوزع السكاني
+  { topic: "population", topicName: "السكان", q: "من أسباب ازدياد عدد السكان في الأردن:", options: ["الزيادة الطبيعية والهجرات", "انخفاض المواليد وارتفاع الوفيات", "قلة الخدمات الصحية", "المناخ الجاف"], answer: "الزيادة الطبيعية والهجرات", note: "يزداد سكان الأردن بسبب الزيادة الطبيعية (ارتفاع المواليد وانخفاض الوفيات) والهجرات." },
+  { topic: "population", topicName: "السكان", q: "الفئة العمرية التي تقل أعمار أفرادها عن (15) عاماً هي فئة:", options: ["الأطفال", "الشباب", "كبار السن", "الشيخوخة"], answer: "الأطفال", note: "تشمل فئة الأطفال من تقل أعمارهم عن 15 عاماً." },
+  { topic: "population", topicName: "السكان", q: "المحافظة التي تحتل المرتبة الأولى من حيث عدد السكان في الأردن هي:", options: ["عمان", "الزرقاء", "إربد", "البلقاء"], answer: "عمان", note: "تحتل العاصمة عمّان المرتبة الأولى سكانياً في المملكة." },
+  { topic: "population", topicName: "السكان", q: "يتركز معظم سكان الأردن في محافظات:", options: ["العاصمة والزرقاء وإربد", "إربد والزرقاء والعقبة", "العاصمة وجرش والمفرق", "الكرك والطفيلة وعجلون"], answer: "العاصمة والزرقاء وإربد", note: "يتركز معظم سكان الأردن في محافظات العاصمة والزرقاء وإربد." },
+  { topic: "population", topicName: "السكان", q: "من العوامل الطبيعية المؤثرة في قلة التركز السكاني في المناطق الجنوبية الشرقية للأردن:", options: ["المناخ الجاف", "توافر الخدمات", "حركة النقل والمواصلات", "التربة الخصبة"], answer: "المناخ الجاف", note: "يؤدي المناخ الصحراوي الجاف إلى قلة التركز السكاني في البادية الجنوبية الشرقية." },
+  { topic: "population", topicName: "السكان", q: "من العوامل البشرية المؤثرة في التوزع السكاني:", options: ["وفرة الخدمات ووسائل النقل والخدمات الصحية", "المناخ وتنوع سطح الأرض", "الارتفاع عن مستوى سطح البحر", "الأغوار والهضاب"], answer: "وفرة الخدمات ووسائل النقل والخدمات الصحية", note: "العوامل البشرية تشمل وفرة الخدمات، وسائل النقل، التنمية، والخدمات الصحية." },
+  { topic: "population", topicName: "السكان", q: "تبلغ نسبة الذكور والإناث في التركيب النوعي للمجتمع الأردني:", options: ["53% ذكور و 47% إناث", "50% ذكور و 50% إناث", "47% ذكور و 53% إناث", "60% ذكور و 40% إناث"], answer: "53% ذكور و 47% إناث", note: "يتوزع التركيب النوعي في الأردن بواقع 53% للذكور و47% للإناث." },
+
+  // المصطلحات والمفاهيم
+  { topic: "terms", topicName: "المصطلحات", q: "الفرق بين عدد المواليد وعدد الوفيات الطبيعية يُسمى:", options: ["الزيادة الطبيعية", "التعداد السكاني", "التركيب النوعي", "التوزع السكاني"], answer: "الزيادة الطبيعية", note: "الزيادة الطبيعية هي الفرق بين عدد المواليد وعدد الوفيات." },
+  { topic: "terms", topicName: "المصطلحات", q: "عملية إحصائية شاملة لسكان الدولة والمقيمين فيها توفر بيانات تفصيلية عن أعدادهم وتوزعهم:", options: ["التعداد السكاني", "التركيب العمري", "المجتمعات الفتية", "الزيادة الطبيعية"], answer: "التعداد السكاني", note: "التعداد السكاني هو الحصر الإحصائي الشامل للسكان وخصائصهم." },
+  { topic: "terms", topicName: "المصطلحات", q: "تقسيم السكان حسب الفئات العمرية (أطفال، شباب، كبار سن) يُسمى:", options: ["التركيب العمري للسكان", "التركيب النوعي للسكان", "التوزع السكاني", "التعداد السكاني"], answer: "التركيب العمري للسكان", note: "التركيب العمري هو تصنيف السكان وفق أعمارهم." },
+  { topic: "terms", topicName: "المصطلحات", q: "تقسيم السكان إلى ذكور وإناث يُسمى:", options: ["التركيب النوعي", "التركيب العمري", "المجتمعات الهرمة", "التوزع السكاني"], answer: "التركيب النوعي", note: "التركيب النوعي يبين نسبة الذكور إلى الإناث في المجتمع." },
+  { topic: "terms", topicName: "المصطلحات", q: "المجتمعات التي ترتفع فيها نسبة الأطفال وصغار السن تُسمى:", options: ["المجتمعات الفتية", "المجتمعات الهرمة", "المجتمعات الصناعية", "المجتمعات الريفية"], answer: "المجتمعات الفتية", note: "المجتمعات الفتية تتميز بارتفاع نسبة صغار السن، بينما الهرمة ترتفع فيها نسبة كبار السن." },
+  { topic: "terms", topicName: "المصطلحات", q: "مصطلح يمثل كيفية انتشار السكان في مساحة أو منطقة معينة:", options: ["التوزع السكاني", "التعداد السكاني", "الزيادة الطبيعية", "التركيب النوعي"], answer: "التوزع السكاني", note: "التوزع السكاني يوضح نمط انتشار السكان وتمركزهم الجغرافي." },
+  { topic: "terms", topicName: "المصطلحات", q: "أراضٍ مرتفعة عن مستوى سطح البحر ولها قمة:", options: ["الجبال", "السهول", "الهضاب", "الأغوار"], answer: "الجبال", note: "الجبل أرض مرتفعة عن مستوى سطح البحر ولها قمة." },
+  { topic: "terms", topicName: "المصطلحات", q: "أراضٍ مرتفعة مستوية السطح:", options: ["الهضاب", "الجبال", "الأغوار", "السهول"], answer: "الهضاب", note: "الهضاب أراضٍ مرتفعة ولكن سطحها مستوٍ أو شبه مستوٍ." },
+  { topic: "terms", topicName: "المصطلحات", q: "أطول نفق مائي في العالم ويتراوح طوله بين (140 - 170) كيلومتراً:", options: ["نفق اليرموك", "نفق العقبة", "نفق عمان", "نفق البترا"], answer: "نفق اليرموك", note: "نفق اليرموك في شمال الأردن يمتد بطول 140 إلى 170 كم." },
+  { topic: "terms", topicName: "المصطلحات", q: "اسم أطلقه العمونيون على مدينة عمّان قديماً:", options: ["ربة عمون", "فيلادلفيا", "جدارا", "كابيتولياس"], answer: "ربة عمون", note: "ربة عمون (دار الملك) هو الاسم الذي أطلقه العمونيون على عمّان." },
+  { topic: "terms", topicName: "المصطلحات", q: "قلعة معناها (الجبل الملوكي) وتقع في الشوبك بمحافظة معان:", options: ["مونتريال", "عجلون", "الكرك", "الربض"], answer: "مونتريال", note: "قلعة مونتريال (الشوبك) تعني الجبل الملوكي." }
+];
+
+let currentQuestions = [];
+
+function shuffle(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function generateQuiz() {
+  const topic = document.getElementById('topicFilter').value;
+  const countVal = document.getElementById('qCount').value;
+  const mode = document.getElementById('modeSelect').value;
+  const container = document.getElementById('quizContainer');
+  const scoreBox = document.getElementById('scoreBox');
+  const submitBtn = document.getElementById('submitBtn');
+
+  scoreBox.style.display = 'none';
+  submitBtn.style.display = (mode === 'quiz') ? 'inline-block' : 'none';
+
+  let filtered = (topic === 'all') ? questionBank : questionBank.filter(q => q.topic === topic);
+  filtered = shuffle(filtered);
+
+  if (countVal !== 'all') {
+    filtered = filtered.slice(0, parseInt(countVal));
+  }
+
+  currentQuestions = filtered.map(q => ({
+    ...q,
+    shuffledOptions: shuffle(q.options)
+  }));
+
+  container.innerHTML = '';
+  const letters = ['أ', 'ب', 'ج', 'د'];
+
+  currentQuestions.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+
+    let optionsHTML = '';
+    item.shuffledOptions.forEach((opt, oIdx) => {
+      const isCorrect = (opt === item.answer);
+      const highlightClass = (mode === 'key' && isCorrect) ? 'correct' : '';
+      const checkedAttr = (mode === 'key' && isCorrect) ? 'checked' : '';
+      const disabledAttr = (mode !== 'quiz') ? 'disabled' : '';
+
+      optionsHTML += `
+        <label class="option-label ${highlightClass}" id="lbl-${idx}-${oIdx}">
+          <input type="radio" name="q${idx}" value="${opt}" ${checkedAttr} ${disabledAttr}>
+          <span><strong>${letters[oIdx]}-</strong> ${opt}</span>
+        </label>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span style="font-weight:800; color:var(--secondary);">السؤال ${idx + 1}</span>
+        <span class="q-badge">${item.topicName}</span>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="options">${optionsHTML}</div>
+      <div class="feedback" id="fb-${idx}" style="${mode === 'key' ? 'display:block;' : ''}">
+        <strong>الإجابة الصحيحة:</strong> ${item.answer} — ${item.note}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function gradeQuiz() {
+  let score = 0;
+  currentQuestions.forEach((item, idx) => {
+    const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+    const fb = document.getElementById(`fb-${idx}`);
+    fb.style.display = 'block';
+
+    item.shuffledOptions.forEach((opt, oIdx) => {
+      const lbl = document.getElementById(`lbl-${idx}-${oIdx}`);
+      lbl.classList.remove('correct', 'wrong');
+      if (opt === item.answer) {
+        lbl.classList.add('correct');
+      } else if (selected && selected.value === opt) {
+        lbl.classList.add('wrong');
+      }
+    });
+
+    if (selected && selected.value === item.answer) {
+      score++;
+    }
+  });
+
+  const total = currentQuestions.length;
+  const pct = Math.round((score / total) * 100);
+  const scoreBox = document.getElementById('scoreBox');
+  scoreBox.style.display = 'block';
+  scoreBox.innerHTML = `
+    <h2>النتيجة النهائية: ${score} من ${total} (${pct}%)</h2>
+    <p>${pct >= 80 ? 'أداء ممتاز! أحسنت.' : pct >= 50 ? 'جيد جداً، راجع الملاحظات أسفل الأسئلة لتعزيز إجاباتك.' : 'تحتاج إلى مراجعة الملخص والمحاولة مرة أخرى.'}</p>
+  `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.onload = generateQuiz;
+</script>
+</body>
+</html>
