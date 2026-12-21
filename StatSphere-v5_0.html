@@ -1,0 +1,2546 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StatSphere — Expanded Statistics &amp; Probability Platform</title>
+<style>
+  :root {
+    --bg: #121826;
+    --surface: #1b2436;
+    --surface-2: #243046;
+    --surface-3: #2e3d57;
+    --primary: #52b788;
+    --secondary: #5aa9e6;
+    --accent: #e0a96d;
+    --pink: #d47fa6;
+    --purple: #9d8df1;
+    --blue: #6b9ac4;
+    --text: #edf2f7;
+    --muted: #a0aec0;
+    --border: #364561;
+    --shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  body.rtl {
+    direction: rtl;
+  }
+
+  header {
+    background:
+      radial-gradient(circle at 15% 20%, rgba(90, 169, 230, 0.14), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(157, 141, 241, 0.14), transparent 42%),
+      linear-gradient(135deg, #1b2436 0%, #161e2e 55%, #182b2c 100%);
+    padding: 1.35rem 1.5rem 1.15rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .top-bar {
+    max-width: 1360px;
+    margin: 0 auto 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-size: clamp(1.65rem, 2.9vw, 2.2rem);
+    letter-spacing: -0.5px;
+  }
+
+  h1 span.grad {
+    background: linear-gradient(90deg, #74c69d, #7fc8f8, #b8b8ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(16, 185, 129, 0.14);
+    color: #95d5b2;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    padding: 0.25rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .lang-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--secondary);
+    padding: 0.38rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .lang-btn:hover {
+    background: var(--secondary);
+    color: #04202e;
+  }
+
+  .horizontal-stepper {
+    max-width: 1360px;
+    margin: 0 auto 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
+  }
+
+  .step-pill {
+    background: rgba(17, 28, 51, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.48rem 0.75rem;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .step-pill:hover {
+    border-color: var(--secondary);
+    color: var(--text);
+  }
+
+  .step-pill.active {
+    background: linear-gradient(90deg, #64b6ac, #7fc8f8);
+    color: #042018;
+    border-color: transparent;
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.28);
+  }
+
+  .progress-track {
+    max-width: 1360px;
+    margin: 0 auto;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 16.66%;
+    background: linear-gradient(90deg, #74c69d, #7fc8f8, #b8b8ff);
+    transition: width 0.35s ease;
+  }
+
+  main {
+    max-width: 1360px;
+    margin: 1.6rem auto;
+    padding: 0 1.25rem;
+  }
+
+  .panel {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.5rem;
+    margin-bottom: 1.35rem;
+    box-shadow: var(--shadow);
+  }
+
+  .card-header-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .card h2 {
+    font-size: 1.35rem;
+    color: #8ecae6;
+    margin-bottom: 0.25rem;
+  }
+
+  .card h3 {
+    font-size: 1.06rem;
+    color: #f8fafc;
+    margin-bottom: 0.45rem;
+  }
+
+  .card p.sub {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .pdf-btn {
+    background: linear-gradient(90deg, #d99b66, #c97b9c);
+    color: #ffffff;
+    border: none;
+    padding: 0.52rem 1rem;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.25);
+    transition: transform 0.18s ease, filter 0.18s ease;
+  }
+
+  .pdf-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+
+  .pdf-btn.secondary-pdf {
+    background: linear-gradient(90deg, #8c82d8, #6b9ac4);
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.25);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 1.15rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.1rem;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.95rem;
+  }
+
+  /* Mathematical Typography */
+  .math-expr, .math-inline {
+    font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+    font-variant-numeric: lining-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .xbar {
+    display: inline-block;
+    border-top: 1.6px solid currentColor;
+    line-height: 0.92;
+    padding-top: 1px;
+    font-style: italic;
+  }
+
+  .mvar {
+    font-style: italic;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 0.2rem;
+    line-height: 1.12;
+  }
+  .frac .num {
+    padding: 0 0.25rem 0.12rem;
+    border-bottom: 1.65px solid currentColor;
+    text-align: center;
+  }
+  .frac .den {
+    padding: 0.12rem 0.25rem 0;
+    text-align: center;
+  }
+
+  .sqrt {
+    display: inline-flex;
+    align-items: stretch;
+    vertical-align: middle;
+    margin: 0 0.14rem;
+  }
+  .sqrt::before {
+    content: "√";
+    font-size: 1.16em;
+    line-height: 1;
+    padding-right: 0.08rem;
+  }
+  .sqrt .radicand {
+    border-top: 1.65px solid currentColor;
+    padding-top: 0.1rem;
+    padding-right: 0.18rem;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Structured Example & Reference Tables */
+  .ex-table-wrap {
+    margin: 0.55rem 0;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #141c2b;
+  }
+
+  table.ex-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    direction: ltr;
+  }
+
+  table.ex-table th {
+    background: #1f2d46;
+    color: #8ecae6;
+    font-weight: 700;
+    padding: 0.45rem 0.65rem;
+    border-bottom: 1px solid #3b4e70;
+    text-align: center;
+  }
+
+  table.ex-table td {
+    padding: 0.42rem 0.65rem;
+    border-bottom: 1px solid #26344d;
+    color: #e2e8f0;
+    text-align: center;
+    font-family: 'Cambria Math', 'STIX Two Math', 'Segoe UI', sans-serif;
+  }
+
+  table.ex-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  table.ex-table tr.total-row td {
+    background: rgba(82, 183, 136, 0.12);
+    font-weight: 700;
+    color: #b7e4c7;
+  }
+
+  /* Formula & Summary Cards */
+  .formula-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--secondary);
+    border-radius: 15px;
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .formula-card.prob-accent {
+    border-top-color: var(--purple);
+  }
+
+  .formula-card .f-lec {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #95d5b2;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .formula-card .f-title {
+    font-weight: 800;
+    color: #8ecae6;
+    font-size: 1.02rem;
+  }
+
+  .formula-box {
+    background: #141c2b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 0.68rem 0.8rem;
+    font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+    font-variant-numeric: lining-nums;
+    font-size: 1.03rem;
+    color: #f3d58d;
+    direction: ltr;
+    text-align: center;
+  }
+
+  .formula-vars {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    background: rgba(15, 23, 42, 0.65);
+    border-radius: 8px;
+    padding: 0.5rem 0.7rem;
+  }
+
+  .formula-ex {
+    font-size: 0.85rem;
+    color: #b7e4c7;
+    border-inline-start: 3px solid var(--primary);
+    padding-inline-start: 0.6rem;
+  }
+
+  .lecture-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .lecture-card .lec-num {
+    display: inline-block;
+    background: rgba(139, 92, 246, 0.22);
+    color: #c8b6ff;
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    padding: 0.18rem 0.68rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+  }
+
+  .lecture-card ul {
+    padding-inline-start: 1.15rem;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+  }
+
+  .lecture-card li {
+    margin-bottom: 0.38rem;
+  }
+
+  .worked-mini {
+    background: #141c2b;
+    border: 1px solid #2b3f66;
+    border-radius: 10px;
+    padding: 0.72rem 0.85rem;
+    font-size: 0.86rem;
+    color: #cbd5e1;
+  }
+
+  .worked-mini strong.wk-lbl {
+    color: #e9c46a;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .pitfall-mini {
+    background: rgba(212, 127, 166, 0.11);
+    border: 1px solid rgba(236, 72, 153, 0.38);
+    border-radius: 10px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+    color: #f2c6de;
+  }
+
+  /* Worksheet Bank */
+  .ws-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.9rem 1.05rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .ws-question-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.1rem 1.2rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .ws-q-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .ws-q-badge {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #e9c46a;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    padding: 0.16rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .ws-q-text {
+    font-size: 1.01rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 0.75rem;
+  }
+
+  .ws-data-box {
+    background: #141c2b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 0.65rem 0.85rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.92rem;
+    color: #8ecae6;
+    direction: ltr;
+  }
+
+  .ws-opts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.6rem;
+  }
+
+  .ws-opt {
+    background: #182132;
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 0.64rem 0.85rem;
+    border-radius: 10px;
+    text-align: start;
+    font-size: 0.93rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ws-opt:hover {
+    border-color: var(--secondary);
+    background: var(--surface-3);
+  }
+
+  .ws-opt .circle-let {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    border: 1.5px solid #64748b;
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .ws-opt.correct {
+    border-color: var(--primary);
+    background: rgba(82, 183, 136, 0.18);
+    color: #b7e4c7;
+  }
+
+  .ws-opt.correct .circle-let {
+    background: var(--primary);
+    color: #042018;
+    border-color: var(--primary);
+  }
+
+  .ws-opt.wrong {
+    border-color: var(--pink);
+    background: rgba(212, 127, 166, 0.18);
+    color: #f2c6de;
+  }
+
+  .ws-opt.wrong .circle-let {
+    background: var(--pink);
+    color: #ffffff;
+    border-color: var(--pink);
+  }
+
+  .ws-sol {
+    margin-top: 0.7rem;
+    background: rgba(157, 141, 241, 0.12);
+    border-inline-start: 3px solid var(--purple);
+    padding: 0.6rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.89rem;
+    color: #e2d9f3;
+    display: none;
+  }
+
+  .ws-sol.visible {
+    display: block;
+  }
+
+  /* Labs & Games */
+  .stat-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.9rem;
+    text-align: center;
+  }
+
+  .stat-box .lbl {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-weight: 700;
+  }
+
+  .stat-box .val {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: 0.2rem;
+  }
+
+  canvas {
+    width: 100%;
+    background: #141c2b;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: block;
+  }
+
+  #labCanvas { cursor: crosshair; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    margin-top: 0.95rem;
+  }
+
+  button.action {
+    background: var(--secondary);
+    color: #052536;
+    border: none;
+    padding: 0.52rem 1rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  button.action:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  button.action.emerald { background: var(--primary); color: #05261c; }
+  button.action.warn { background: var(--accent); color: #2b1700; }
+  button.action.purple { background: var(--purple); color: #ffffff; }
+  button.action.pink { background: var(--pink); color: #ffffff; }
+  button.action.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+  .slider-group {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.8rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .slider-group label {
+    font-size: 0.86rem;
+    color: #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+  }
+
+  input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+  select, input[type="number"] {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.8rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+
+  .game-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.15rem;
+  }
+
+  .quest-banner {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(236, 72, 153, 0.14));
+    border: 1px solid rgba(139, 92, 246, 0.5);
+    border-radius: 14px;
+    padding: 1.05rem 1.2rem;
+    margin-top: 1rem;
+  }
+
+  .bell-preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.8rem;
+    padding: 0.6rem 0.8rem;
+    background: #141c2b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+  }
+
+  .bell-readout-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.65rem;
+    margin-top: 0.8rem;
+  }
+
+  .bell-mini-stat {
+    background: #141c2b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+    text-align: center;
+  }
+
+  .bell-mini-stat .b-lbl {
+    font-size: 0.74rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .bell-mini-stat .b-val {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #8ecae6;
+    font-family: 'Cambria Math', 'STIX Two Math', serif;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 1.9rem 1rem;
+    font-size: 0.88rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2.3rem;
+  }
+
+  /* PRINT STYLESHEET */
+  #printSheet { display: none; }
+
+  @media print {
+    body {
+      background: #ffffff !important;
+      color: #111827 !important;
+      font-size: 10.5pt;
+    }
+    header, main, footer { display: none !important; }
+    #printSheet {
+      display: block !important;
+      padding: 11mm 13mm;
+      color: #111827;
+    }
+    .p-header {
+      border-bottom: 2px solid #0f766e;
+      padding-bottom: 7px;
+      margin-bottom: 12px;
+    }
+    .p-header h1 { font-size: 17pt; color: #0f172a; margin-bottom: 3px; }
+    .p-meta { font-size: 9pt; color: #475569; }
+    .p-student-bar {
+      display: flex;
+      justify-content: space-between;
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 9.5pt;
+    }
+    .p-section {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      page-break-inside: avoid;
+    }
+    .p-section h3 { color: #0f766e; font-size: 11.5pt; margin-bottom: 4px; }
+    .p-formula {
+      background: #f1f5f9;
+      border: 1px solid #94a3b8;
+      padding: 5px 8px;
+      border-radius: 5px;
+      font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+      font-variant-numeric: lining-nums;
+      font-weight: bold;
+      margin: 4px 0;
+      direction: ltr;
+      text-align: center;
+    }
+    .p-q-block {
+      border-bottom: 1px dashed #cbd5e1;
+      padding: 7px 0;
+      page-break-inside: avoid;
+    }
+    .p-opts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3px 14px;
+      margin-top: 4px;
+      font-size: 9.8pt;
+    }
+    .p-key-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 9pt;
+    }
+    .p-key-table th, .p-key-table td {
+      border: 1px solid #94a3b8;
+      padding: 4px 6px;
+      text-align: left;
+    }
+    .p-key-table th { background: #e2e8f0; }
+    table.ex-table th { background: #e2e8f0 !important; color: #0f172a !important; }
+    table.ex-table td { color: #111827 !important; background: #ffffff !important; }
+    .ex-table-wrap { border-color: #94a3b8 !important; background: #ffffff !important; }
+  }
+
+  @media (max-width: 1050px) {
+    .horizontal-stepper { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .horizontal-stepper { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <div class="brand-row">
+      <h1>Stat<span class="grad">Sphere</span></h1>
+      <span class="badge" id="topBadge">Expanded Statistics &amp; Probability Hub • Tables, Probability, Summaries, Formulas &amp; Question Bank</span>
+    </div>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">العربية / English</button>
+  </div>
+
+  <div class="horizontal-stepper" role="tablist">
+    <button class="step-pill active" id="step-formulas" onclick="goStep('formulas', 1, this)">① <span data-i18n="sFormulas">Formulas (PDF)</span></button>
+    <button class="step-pill" id="step-summaries" onclick="goStep('summaries', 2, this)">② <span data-i18n="sSummaries">Summaries (PDF)</span></button>
+    <button class="step-pill" id="step-probability" onclick="goStep('probability', 3, this)">③ <span data-i18n="sProbability">Probability Lab</span></button>
+    <button class="step-pill" id="step-worksheets" onclick="goStep('worksheets', 4, this)">④ <span data-i18n="sWorksheets">Question Bank</span></button>
+    <button class="step-pill" id="step-labs" onclick="goStep('labs', 5, this)">⑤ <span data-i18n="sLabs">Data Labs</span></button>
+    <button class="step-pill" id="step-games" onclick="goStep('games', 6, this)">⑥ <span data-i18n="sGames">Stat Games</span></button>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressBar"></div>
+  </div>
+</header>
+
+<main>
+  <!-- ① EXPANDED FORMULAS (DESCRIPTIVE + PROBABILITY) -->
+  <section id="tab-formulas" class="panel active">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2 data-i18n="fTitle">Comprehensive Statistics &amp; Probability Formula Reference</h2>
+          <p class="sub" data-i18n="fSub">Complete formulas for Descriptive Statistics and Probability (Sample Space, Complement, Intersection &amp; Venn Diagrams, Union, Conditional Probability, Permutations &amp; Combinations, and Binomial Distribution) with structured tables and PDF export.</p>
+        </div>
+        <div class="header-actions">
+          <button class="pdf-btn" onclick="exportPdfSection('formulas')">⬇ Download Formulas PDF</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="formulasContainer"></div>
+    </div>
+  </section>
+
+  <!-- ② EXPANDED SUMMARIES WITH TABLES IN EVERY EXAMPLE -->
+  <section id="tab-summaries" class="panel">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2 data-i18n="sumTitle">Expanded Study Summaries &amp; Tabular Worked Examples</h2>
+          <p class="sub" data-i18n="sumSub">Detailed summaries across Descriptive Statistics and Probability, with organized tables in every worked example and exam pitfall notes.</p>
+        </div>
+        <div class="header-actions">
+          <button class="pdf-btn" onclick="exportPdfSection('summaries')">⬇ Download Summaries PDF</button>
+        </div>
+      </div>
+
+      <div class="grid-2" id="summariesContainer"></div>
+    </div>
+  </section>
+
+  <!-- ③ INTERACTIVE PROBABILITY MODULE (VENN DIAGRAMS, CONDITIONAL, nPr/nCr & BINOMIAL) -->
+  <section id="tab-probability" class="panel">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2>Interactive Venn Diagram, Union, Intersection &amp; Conditional Probability Lab</h2>
+          <p class="sub">Explore Sample Space (<span class="mvar">S</span>), Complement (<span class="mvar">A′</span>), Intersection (<span class="mvar">A ∩ B</span>), Union (<span class="mvar">A ∪ B</span>), and Conditional Probability (<span class="mvar">P(A | B)</span>) using an interactive two-event Venn diagram and contingency table.</p>
+        </div>
+        <span class="badge">Venn &amp; Conditional Probability</span>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <canvas id="vennCanvas" width="600" height="310"></canvas>
+          <div class="controls">
+            <button class="action emerald" id="vennMode-union" onclick="setVennMode('union')">Highlight Union (A ∪ B)</button>
+            <button class="action" id="vennMode-inter" onclick="setVennMode('inter')">Highlight Intersection (A ∩ B)</button>
+            <button class="action warn" id="vennMode-compA" onclick="setVennMode('compA')">Highlight Complement (A′)</button>
+            <button class="action purple" id="vennMode-condAB" onclick="setVennMode('condAB')">Focus Given B (P(A | B))</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="grid-2" style="margin-bottom:0.8rem;">
+            <div class="slider-group">
+              <label><span>P(A) — Event A Probability</span><strong id="paVal">0.50</strong></label>
+              <input type="range" id="paSlider" min="0.10" max="0.80" step="0.05" value="0.50" oninput="drawVenn()">
+            </div>
+            <div class="slider-group">
+              <label><span>P(B) — Event B Probability</span><strong id="pbVal">0.40</strong></label>
+              <input type="range" id="pbSlider" min="0.10" max="0.80" step="0.05" value="0.40" oninput="drawVenn()">
+            </div>
+          </div>
+
+          <div class="slider-group" style="margin-bottom:0.85rem;">
+            <label><span>P(A ∩ B) — Intersection Probability</span><strong id="pabVal">0.20</strong></label>
+            <input type="range" id="pabSlider" min="0.00" max="0.40" step="0.05" value="0.20" oninput="drawVenn()">
+          </div>
+
+          <div class="ex-table-wrap">
+            <table class="ex-table" id="vennCalcTable">
+              <thead>
+                <tr>
+                  <th>Probability Quantity</th>
+                  <th>Formula</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody id="vennTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2>Permutations (ⁿPᵣ), Combinations (ⁿCᵣ) &amp; Binomial Probability Calculator</h2>
+          <p class="sub">Compute ordered arrangements (Permutations), unordered selections (Combinations), and Binomial probabilities <span class="mvar">P(X = k)</span> with full step-by-step table breakdown.</p>
+        </div>
+        <span class="badge">Counting &amp; Binomial</span>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:1rem;">
+        <div class="slider-group">
+          <label><span>Total Items (n)</span><strong id="combNVal">6</strong></label>
+          <input type="range" id="combNSlider" min="1" max="12" value="6" oninput="updateCombinatorics()">
+        </div>
+        <div class="slider-group">
+          <label><span>Selected / Successes (r or k)</span><strong id="combRVal">2</strong></label>
+          <input type="range" id="combRSlider" min="0" max="12" value="2" oninput="updateCombinatorics()">
+        </div>
+        <div class="slider-group">
+          <label><span>Success Probability (p)</span><strong id="binPVal">0.40</strong></label>
+          <input type="range" id="binPSlider" min="0.05" max="0.95" step="0.05" value="0.40" oninput="updateCombinatorics()">
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:1rem;">
+        <div class="stat-box">
+          <div class="lbl">Permutations (ⁿPᵣ)</div>
+          <div class="val" id="nprOut" style="color:var(--secondary);">30</div>
+        </div>
+        <div class="stat-box">
+          <div class="lbl">Combinations (ⁿCᵣ)</div>
+          <div class="val" id="ncrOut" style="color:var(--primary);">15</div>
+        </div>
+        <div class="stat-box">
+          <div class="lbl">Binomial P(X = k)</div>
+          <div class="val" id="binPkOut" style="color:var(--accent);">0.3686</div>
+        </div>
+        <div class="stat-box">
+          <div class="lbl">Binomial μ = np , σ</div>
+          <div class="val" id="binMeanSdOut" style="color:var(--purple); font-size:1.2rem;">2.40 / 1.20</div>
+        </div>
+      </div>
+
+      <div class="ex-table-wrap">
+        <table class="ex-table">
+          <thead>
+            <tr>
+              <th>k (Successes)</th>
+              <th>Combination ⁿCₖ</th>
+              <th>pᵏ</th>
+              <th>(1 − p)ⁿ⁻ᵏ</th>
+              <th>Binomial P(X = k)</th>
+            </tr>
+          </thead>
+          <tbody id="binomialDistBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ EXPANDED QUESTION BANK (80 MULTIPLE-CHOICE QUESTIONS: DESCRIPTIVE + PROBABILITY) -->
+  <section id="tab-worksheets" class="panel">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2 data-i18n="wsTitle">Expanded Multiple-Choice Question Bank (80 Questions)</h2>
+          <p class="sub" data-i18n="wsSub">80 multiple-choice questions covering Descriptive Statistics and Probability (Sample Space, Complement, Intersection &amp; Venn Diagrams, Union, Conditional Probability, Permutations &amp; Combinations, and Binomial Distribution) with data tables and PDF export.</p>
+        </div>
+        <div class="header-actions">
+          <button class="pdf-btn" onclick="exportPdfSection('worksheet_student')">⬇ Download Question Bank PDF</button>
+          <button class="pdf-btn secondary-pdf" onclick="exportPdfSection('worksheet_key')">⬇ Question Bank + Answer Key PDF</button>
+        </div>
+      </div>
+
+      <div class="ws-toolbar">
+        <div class="controls" style="margin-top:0;">
+          <label for="lectureFilter" style="font-weight:700; font-size:0.9rem;">Filter Topic:</label>
+          <select id="lectureFilter" onchange="renderWorksheetList()">
+            <option value="all">All Topics (80 Questions)</option>
+            <option value="1">Topic 1: Data Types &amp; Sampling (Q1–Q4)</option>
+            <option value="2">Topic 2: Raw Data Centre &amp; Spread (Q5–Q12)</option>
+            <option value="3">Topic 3: Percentiles, Quartiles &amp; IQR (Q13–Q18)</option>
+            <option value="4">Topic 4: Grouped Mean, Variance &amp; SD (Q19–Q24)</option>
+            <option value="5">Topic 5: Grouped Median &amp; Mode (Q25–Q31)</option>
+            <option value="6">Topic 6: Skewness &amp; Outliers (Q32–Q44)</option>
+            <option value="7">Topic 7: Linear Transformation (Q45–Q50)</option>
+            <option value="8">Topic 8: The Empirical Rule (Q51–Q56)</option>
+            <option value="9">Topic 9: Sample Space, Complement, Venn, Union &amp; Conditional (Q57–Q68)</option>
+            <option value="10">Topic 10: Permutations, Combinations &amp; Binomial (Q69–Q80)</option>
+          </select>
+        </div>
+
+        <div class="controls" style="margin-top:0;">
+          <button class="action purple" onclick="toggleAllSolutions()">Show / Hide All Solutions</button>
+          <button class="action ghost" onclick="resetWorksheetProgress()">Reset Answers</button>
+          <span class="badge" id="wsScoreBadge">Score: 0 / 80</span>
+        </div>
+      </div>
+
+      <div id="worksheetListContainer"></div>
+    </div>
+  </section>
+
+  <!-- ⑤ INTERACTIVE DATA LABS -->
+  <section id="tab-labs" class="panel">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2>Interactive Data Shaping Lab</h2>
+          <p class="sub">Drag points along the number line, click to add points, or double-click a point to remove it. Watch Mean (<span class="xbar">x</span>), Median (<span class="mvar">x̃</span>), IQR, and SD (<span class="mvar">s</span>) update live.</p>
+        </div>
+        <span class="badge">Live Boxplot + ±1s Band</span>
+      </div>
+
+      <canvas id="labCanvas" width="1100" height="260"></canvas>
+
+      <div class="controls">
+        <button class="action emerald" onclick="resetLab()">Reset Sample</button>
+        <button class="action warn" onclick="addOutlier()">+ Right Outlier</button>
+        <button class="action pink" onclick="addLeftOutlier()">+ Left Outlier</button>
+        <button class="action purple" onclick="generateSymmetric()">Symmetric Set</button>
+        <button class="action ghost" onclick="addRandomPoint()">+ Random Point</button>
+        <span id="skewBadge" style="margin-inline-start:auto; font-weight:800; color:#fbbf24;">Shape: Nearly Symmetric</span>
+      </div>
+
+      <div class="grid-4" style="margin-top:1.1rem;">
+        <div class="stat-box"><div class="lbl">Sample Size (n)</div><div class="val" id="statN">8</div></div>
+        <div class="stat-box"><div class="lbl">Mean (<span class="xbar">x</span>)</div><div class="val" id="statMean" style="color:var(--secondary);">50.0</div></div>
+        <div class="stat-box"><div class="lbl">Median (x̃)</div><div class="val" id="statMedian" style="color:var(--accent);">50.0</div></div>
+        <div class="stat-box"><div class="lbl">SD (s) / IQR</div><div class="val" id="statSD" style="color:var(--pink); font-size:1.35rem;">14.1 / 21.0</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2>Sampling Distribution Lab (Central Limit Intuition)</h2>
+          <p class="sub">Draw repeated random samples of size <span class="mvar">n</span> from a right-skewed population and inspect the distribution of sample means (<span class="xbar">x</span>).</p>
+        </div>
+        <span class="badge">CLT Simulation Lab</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <div class="slider-group">
+          <label><span>Sample Size (n)</span><strong id="sampleNVal">15</strong></label>
+          <input type="range" id="sampleNSlider" min="2" max="50" value="15" oninput="updateSampleNLabel()">
+        </div>
+        <div class="controls" style="margin-top:0;">
+          <button class="action emerald" onclick="drawSamples(25)">Draw 25 Samples</button>
+          <button class="action" onclick="drawSamples(100)">Draw 100 Samples</button>
+          <button class="action ghost" onclick="clearSamples()">Clear</button>
+        </div>
+      </div>
+
+      <canvas id="sampCanvas" width="1100" height="195"></canvas>
+
+      <div class="grid-3" style="margin-top:1rem;">
+        <div class="stat-box"><div class="lbl">Samples Drawn</div><div class="val" id="sampCount">0</div></div>
+        <div class="stat-box"><div class="lbl">Mean of <span class="xbar">x</span></div><div class="val" id="sampGrandMean" style="color:var(--secondary);">—</div></div>
+        <div class="stat-box"><div class="lbl">Std. Error (SE)</div><div class="val" id="sampSE" style="color:var(--accent);">—</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ STATISTICAL & PROBABILITY GAMES -->
+  <section id="tab-games" class="panel">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2 data-i18n="gTitle">Interactive Statistics &amp; Probability Games Arcade (7 Games)</h2>
+          <p class="sub" data-i18n="gSub">Seven interactive games covering Bell Curve Probabilities, Outlier Fences, Linear Transformations, Grouped Data Boundaries, Histograms, Speed Blitz, and Probability &amp; Counting Challenges.</p>
+        </div>
+        <div class="header-actions">
+          <span class="badge" id="totalArcadeScore">Total Arcade XP: 0</span>
+        </div>
+      </div>
+
+      <div class="ws-toolbar" style="margin-bottom:1.25rem;">
+        <div class="controls" style="margin-top:0;">
+          <button class="action emerald" id="gbtn-1" onclick="switchGame(1)">① Bell Curve Quest</button>
+          <button class="action ghost" id="gbtn-2" onclick="switchGame(2)">② Outlier Hunter</button>
+          <button class="action ghost" id="gbtn-3" onclick="switchGame(3)">③ Linear Transform</button>
+          <button class="action ghost" id="gbtn-4" onclick="switchGame(4)">④ Grouped Arena</button>
+          <button class="action ghost" id="gbtn-5" onclick="switchGame(5)">⑤ Shape Detective</button>
+          <button class="action ghost" id="gbtn-6" onclick="switchGame(6)">⑥ Speed Blitz</button>
+          <button class="action ghost" id="gbtn-7" onclick="switchGame(7)">⑦ Probability &amp; Binomial Quest</button>
+        </div>
+      </div>
+
+      <!-- GAME 1: BELL CURVE PROBABILITY QUEST -->
+      <div class="game-card" id="game-box-1">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.65rem;">
+          <h3>Game 1: Bell Curve Probability Quest (Empirical Rule &amp; Normal Area)</h3>
+          <span class="badge" id="g1ScoreBadge">Game 1 Score: 0</span>
+        </div>
+        <p class="sub" style="margin-bottom:0.8rem;">Drag the vertical boundary markers directly on the curve, use the sliders, or snap to Empirical Rule intervals (<span class="mvar">μ</span> ± 1<span class="mvar">σ</span>, <span class="mvar">μ</span> ± 2<span class="mvar">σ</span>, <span class="mvar">μ</span> ± 3<span class="mvar">σ</span>) to complete each mission.</p>
+
+        <canvas id="bellCanvas" width="1100" height="290" style="cursor:ew-resize;"></canvas>
+
+        <div class="bell-preset-bar">
+          <span style="font-size:0.84rem; font-weight:700; color:#8ecae6; margin-inline-end:0.35rem;">Quick Snap Intervals:</span>
+          <button class="action ghost" style="padding:0.35rem 0.7rem; font-size:0.8rem;" onclick="snapBellPreset('pm1')">μ ± 1σ (68.27%)</button>
+          <button class="action ghost" style="padding:0.35rem 0.7rem; font-size:0.8rem;" onclick="snapBellPreset('pm2')">μ ± 2σ (95.45%)</button>
+          <button class="action ghost" style="padding:0.35rem 0.7rem; font-size:0.8rem;" onclick="snapBellPreset('pm3')">μ ± 3σ (99.73%)</button>
+          <button class="action ghost" style="padding:0.35rem 0.7rem; font-size:0.8rem;" onclick="snapBellPreset('half2')">μ to μ + 2σ (47.72%)</button>
+          <button class="action ghost" style="padding:0.35rem 0.7rem; font-size:0.8rem;" onclick="snapBellPreset('left1')">Below μ − 1σ (15.87%)</button>
+          <button class="action ghost" style="padding:0.35rem 0.7rem; font-size:0.8rem;" onclick="snapBellPreset('left2')">Below μ − 2σ (2.28%)</button>
+        </div>
+
+        <div class="bell-readout-strip">
+          <div class="bell-mini-stat">
+            <div class="b-lbl">Standard Score z₁ = (X₁ − μ) / σ</div>
+            <div class="b-val" id="z1Readout">−1.00</div>
+          </div>
+          <div class="bell-mini-stat">
+            <div class="b-lbl">Standard Score z₂ = (X₂ − μ) / σ</div>
+            <div class="b-val" id="z2Readout">+1.00</div>
+          </div>
+          <div class="bell-mini-stat">
+            <div class="b-lbl">Exact Normal Area P(X₁ ≤ X ≤ X₂)</div>
+            <div class="b-val" id="probVal" style="color:#52b788;">68.27%</div>
+          </div>
+          <div class="bell-mini-stat">
+            <div class="b-lbl">Empirical Rule Approximation</div>
+            <div class="b-val" id="empApproxReadout" style="color:#e9c46a;">~68%</div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top:0.85rem;">
+          <div class="slider-group">
+            <label><span>Mean (μ)</span><strong id="muVal">100</strong></label>
+            <input type="range" id="muSlider" min="60" max="140" value="100" oninput="onMuSdChange()">
+          </div>
+          <div class="slider-group">
+            <label><span>Std. Dev (σ)</span><strong id="sdVal">15</strong></label>
+            <input type="range" id="sdSlider" min="5" max="25" value="15" oninput="onMuSdChange()">
+          </div>
+          <div class="slider-group">
+            <label><span>Lower Bound (X₁)</span><strong id="x1Val">85</strong></label>
+            <input type="range" id="x1Slider" min="10" max="190" step="0.5" value="85" oninput="drawBell()">
+          </div>
+          <div class="slider-group">
+            <label><span>Upper Bound (X₂)</span><strong id="x2Val">115</strong></label>
+            <input type="range" id="x2Slider" min="10" max="190" step="0.5" value="115" oninput="drawBell()">
+          </div>
+        </div>
+
+        <div class="quest-banner">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+            <div>
+              <strong style="color:#c8b6ff;" id="questTargetLabel">Mission 1 of 6: Match ~95.45% (μ ± 2σ Symmetric Interval)</strong>
+              <p id="questPrompt" style="font-size:0.92rem; margin-top:0.2rem;">Set X₁ = μ − 2σ and X₂ = μ + 2σ so the shaded probability is ~95.45%.</p>
+            </div>
+            <div class="controls" style="margin-top:0;">
+              <button class="action purple" onclick="checkQuest()">Verify Area</button>
+              <button class="action ghost" onclick="newQuestChallenge()">Next Mission</button>
+            </div>
+          </div>
+          <div id="questStatus" style="margin-top:0.55rem; font-weight:700; font-size:0.9rem;"></div>
+        </div>
+      </div>
+
+      <!-- GAME 2: OUTLIER HUNTER -->
+      <div class="game-card" id="game-box-2" style="display:none;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.65rem;">
+          <h3>Game 2: Outlier Hunter (1.5 × IQR Fence Detective)</h3>
+          <span class="badge" id="g2ScoreBadge">Game 2 Score: 0</span>
+        </div>
+        <p class="sub" style="margin-bottom:0.85rem;">Inspect the sorted dataset, compute Q₁, Q₃, and IQR = Q₃ − Q₁, then click ALL outlier values outside [Q₁ − 1.5·IQR, Q₃ + 1.5·IQR] (or click "No Outliers").</p>
+        <div class="ws-data-box" id="outlierDatasetBox" style="font-size:1.05rem; text-align:center; padding:0.9rem;"></div>
+        <div class="controls" id="outlierButtonsRow" style="justify-content:center; margin-bottom:0.9rem;"></div>
+        <div class="controls" style="justify-content:center;">
+          <button class="action emerald" onclick="submitOutlierHunt()">Check Selection</button>
+          <button class="action ghost" onclick="nextOutlierRound()">New Dataset</button>
+        </div>
+        <div id="outlierFeedback" style="margin-top:0.8rem; font-weight:700; text-align:center;"></div>
+      </div>
+
+      <!-- GAME 3: LINEAR TRANSFORMATION -->
+      <div class="game-card" id="game-box-3" style="display:none;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.65rem;">
+          <h3>Game 3: Linear Transformation Challenge (Y = aX + b)</h3>
+          <span class="badge" id="g3ScoreBadge">Game 3 Score: 0</span>
+        </div>
+        <div class="ws-data-box" id="linTransPromptBox" style="font-size:1rem;"></div>
+        <div class="ws-opts-grid" id="linTransChoices"></div>
+        <div id="linTransFeedback" style="margin-top:0.8rem; font-weight:700;"></div>
+      </div>
+
+      <!-- GAME 4: GROUPED DATA ARENA -->
+      <div class="game-card" id="game-box-4" style="display:none;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.65rem;">
+          <h3>Game 4: Grouped Data &amp; Real Boundaries Arena</h3>
+          <span class="badge" id="g4ScoreBadge">Game 4 Score: 0</span>
+        </div>
+        <div class="ws-data-box" id="groupedGameBox" style="font-size:0.98rem;"></div>
+        <div class="ws-opts-grid" id="groupedGameChoices"></div>
+        <div id="groupedGameFeedback" style="margin-top:0.8rem; font-weight:700;"></div>
+      </div>
+
+      <!-- GAME 5: HISTOGRAM & SKEWNESS DETECTIVE -->
+      <div class="game-card" id="game-box-5" style="display:none;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.65rem;">
+          <h3>Game 5: Visual Histogram &amp; Skewness Detective</h3>
+          <span class="badge" id="g5ScoreBadge">Game 5 Score: 0</span>
+        </div>
+        <canvas id="histGameCanvas" width="1100" height="200" style="margin-bottom:0.85rem;"></canvas>
+        <p id="histGameQuestion" style="font-size:1.02rem; font-weight:700; margin-bottom:0.75rem;"></p>
+        <div class="ws-opts-grid" id="histGameChoices"></div>
+        <div id="histGameFeedback" style="margin-top:0.8rem; font-weight:700;"></div>
+      </div>
+
+      <!-- GAME 6: SPEED STREAK BLITZ -->
+      <div class="game-card" id="game-box-6" style="display:none;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.65rem;">
+          <h3>Game 6: Speed Streak Blitz</h3>
+          <div style="display:flex; gap:0.5rem; align-items:center;">
+            <span class="badge" id="blitzStreakBadge">Streak: 0 🔥</span>
+            <span class="badge" id="blitzScoreBadge">Game 6 Score: 0</span>
+          </div>
+        </div>
+        <div class="ws-data-box" id="blitzPrompt" style="font-size:1.05rem; text-align:center; padding:1rem;"></div>
+        <div class="controls" id="blitzChoices" style="justify-content:center;"></div>
+        <div id="blitzFeedback" style="margin-top:0.85rem; font-weight:700; text-align:center;"></div>
+      </div>
+
+      <!-- GAME 7: PROBABILITY, CONDITIONAL, PERMUTATIONS, COMBINATIONS & BINOMIAL QUEST -->
+      <div class="game-card" id="game-box-7" style="display:none;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.65rem;">
+          <h3>Game 7: Probability, Conditional, Counting &amp; Binomial Quest</h3>
+          <span class="badge" id="g7ScoreBadge">Game 7 Score: 0</span>
+        </div>
+        <p class="sub" style="margin-bottom:0.85rem;">Solve interactive problems on Union, Intersection, Conditional Probability, Permutations (ⁿPᵣ), Combinations (ⁿCᵣ), and Binomial Probabilities.</p>
+        <div class="ws-data-box" id="probGameBox" style="font-size:1rem;"></div>
+        <div class="ws-opts-grid" id="probGameChoices"></div>
+        <div id="probGameFeedback" style="margin-top:0.8rem; font-weight:700;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="printSheet"></div>
+
+<footer>
+  <p id="footerText">StatSphere • Interactive Statistics &amp; Probability Hub — Dr. Islam Waleed Alsaraireh, Aqaba University of Technology</p>
+</footer>
+
+<script>
+// --- MATHEMATICAL FORMATTING HELPERS ---
+const frac = (num, den) => `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+const sqrt = (rad) => `<span class="sqrt"><span class="radicand">${rad}</span></span>`;
+const xbar = `<span class="xbar">x</span>`;
+const m = (txt) => `<span class="math-inline">${txt}</span>`;
+
+function buildTable(headers, rows, totalRowIdx = -1) {
+  const ths = headers.map(h => `<th>${h}</th>`).join('');
+  const trs = rows.map((r, rIdx) => {
+    const cls = rIdx === totalRowIdx ? ' class="total-row"' : '';
+    const tds = r.map(c => `<td>${c}</td>`).join('');
+    return `<tr${cls}>${tds}</tr>`;
+  }).join('');
+  return `<div class="ex-table-wrap"><table class="ex-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+}
+
+// --- EXPANDED FORMULAS DATA (DESCRIPTIVE + PROBABILITY) ---
+const formulasData = [
+  {
+    lec: 'Topic 1 & 2',
+    title: 'Raw Data: Mean, Range, Variance & Standard Deviation',
+    formulas: [
+      `${xbar} = ${frac('Σ<span class="mvar">x</span>', '<span class="mvar">n</span>')}   ,   <span class="mvar">R</span> = Max − Min`,
+      `<span class="mvar">s</span>² = ${frac('Σ(<span class="mvar">x</span> − ' + xbar + ')²', '<span class="mvar">n</span> − 1')}   ,   <span class="mvar">s</span> = ${sqrt(frac('Σ(<span class="mvar">x</span> − ' + xbar + ')²', '<span class="mvar">n</span> − 1'))}`,
+      `<span class="mvar">σ</span>² = ${frac('Σ(<span class="mvar">x</span> − <span class="mvar">μ</span>)²', '<span class="mvar">N</span>')}   ,   <span class="mvar">σ</span> = ${sqrt(frac('Σ(<span class="mvar">x</span> − <span class="mvar">μ</span>)²', '<span class="mvar">N</span>'))}`
+    ],
+    vars: `${m(xbar)} = sample mean, ${m('<span class="mvar">μ</span>')} = population mean, ${m('<span class="mvar">n</span>')} = sample size, ${m('<span class="mvar">N</span>')} = population size, ${m('<span class="mvar">s</span>')} = sample SD, ${m('<span class="mvar">σ</span>')} = population SD.`,
+    example: `Sample ${m('3, 5, 7')}: ${m(xbar + ' = 5')}, ${m('Σ(x − ' + xbar + ')² = 8')} → ${m('s² = ' + frac('8', '2') + ' = 4')} → ${m('s = 2')}.`
+  },
+  {
+    lec: 'Topic 3 & 6',
+    title: 'Percentiles, Quartiles, IQR & Outlier Fences',
+    formulas: [
+      `<span class="mvar">i</span> = ${frac('<span class="mvar">P</span>', '100')} × <span class="mvar">n</span>   ,   IQR = Q₃ − Q₁`,
+      `Lower Fence = Q₁ − 1.5 × IQR`,
+      `Upper Fence = Q₃ + 1.5 × IQR`
+    ],
+    vars: `If ${m('<span class="mvar">i</span>')} is an integer, average ${m('x₍ᵢ₎')} and ${m('x₍ᵢ₊₁₎')}; if not an integer, round UP to the next whole integer.`,
+    example: `${m('Q₁ = 8, Q₃ = 13')} → ${m('IQR = 5')} → Fences: ${m('[0.5, 20.5]')}; value ${m('30 > 20.5')} is an outlier.`
+  },
+  {
+    lec: 'Topic 4 & 5',
+    title: 'Grouped Data: Midpoint, Mean, Variance, Median & Mode',
+    formulas: [
+      `<span class="mvar">x</span> = ${frac('<span class="mvar">L</span><sub>class</sub> + <span class="mvar">U</span><sub>class</sub>', '2')}   ,   ${xbar} = ${frac('Σ<span class="mvar">f</span>·<span class="mvar">x</span>', '<span class="mvar">N</span>')}`,
+      `Median = <span class="mvar">L</span> + ${frac(`${frac('<span class="mvar">N</span>', '2')} − <span class="mvar">cf</span><sub>prev</sub>`, '<span class="mvar">f</span><sub>m</sub>')} × <span class="mvar">h</span>`,
+      `Mode = <span class="mvar">L</span> + ${frac('<span class="mvar">d</span>₁', '<span class="mvar">d</span>₁ + <span class="mvar">d</span>₂')} × <span class="mvar">h</span>`
+    ],
+    vars: `${m('<span class="mvar">L</span>')} = real lower boundary, ${m('<span class="mvar">h</span>')} = real class width, ${m('<span class="mvar">d</span>₁ = f<sub>m</sub> − f<sub>prev</sub>')}, ${m('<span class="mvar">d</span>₂ = f<sub>m</sub> − f<sub>next</sub>')}.`,
+    example: `Gapped class ${m('6–10')} → real boundaries ${m('[5.5, 10.5]')} → ${m('L = 5.5, h = 5')}.`
+  },
+  {
+    lec: 'Topic 7 & 8',
+    title: 'Linear Transformations (Y = aX + b) & Empirical Rule',
+    formulas: [
+      `<span class="mvar">μ</span><sub>Y</sub> = <span class="mvar">a</span><span class="mvar">μ</span><sub>X</sub> + <span class="mvar">b</span>   ,   <span class="mvar">σ</span><sub>Y</sub> = |<span class="mvar">a</span>|<span class="mvar">σ</span><sub>X</sub>   ,   <span class="mvar">σ</span>²<sub>Y</sub> = <span class="mvar">a</span>²<span class="mvar">σ</span>²<sub>X</sub>`,
+      `If <span class="mvar">a</span> < 0:   P₂₅(Y) = <span class="mvar">a</span>·P₇₅(X) + <span class="mvar">b</span>`,
+      `${xbar} ± 1<span class="mvar">s</span> ≈ 68%  |  ${xbar} ± 2<span class="mvar">s</span> ≈ 95%  |  ${xbar} ± 3<span class="mvar">s</span> ≈ 99.7%`
+    ],
+    vars: `Spread (${m('s, IQR, R')}) scales by ${m('|<span class="mvar">a</span>|')} and ignores shift ${m('<span class="mvar">b</span>')}.`,
+    example: `${m('Y = −3X + 4, s<sub>X</sub> = 4')} → ${m('s<sub>Y</sub> = |−3| × 4 = 12')}.`
+  },
+  {
+    lec: 'Topic 9 • Probability',
+    title: 'Sample Space, Complement, Intersection & Union',
+    formulas: [
+      `0 ≤ P(<span class="mvar">A</span>) ≤ 1   ,   P(<span class="mvar">S</span>) = 1   ,   P(<span class="mvar">A′</span>) = 1 − P(<span class="mvar">A</span>)`,
+      `P(<span class="mvar">A ∪ B</span>) = P(<span class="mvar">A</span>) + P(<span class="mvar">B</span>) − P(<span class="mvar">A ∩ B</span>)`,
+      `Mutually Exclusive:   P(<span class="mvar">A ∩ B</span>) = 0   ⇒   P(<span class="mvar">A ∪ B</span>) = P(<span class="mvar">A</span>) + P(<span class="mvar">B</span>)`
+    ],
+    vars: `${m('<span class="mvar">S</span>')} = sample space, ${m('<span class="mvar">A′</span>')} = complement of ${m('<span class="mvar">A</span>')} (not ${m('A')}), ${m('<span class="mvar">A ∩ B</span>')} = both ${m('A')} and ${m('B')}, ${m('<span class="mvar">A ∪ B</span>')} = ${m('A')} or ${m('B')} (or both).`,
+    example: `${m('P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2')} → ${m('P(A ∪ B) = 0.5 + 0.4 − 0.2 = 0.7')}.`
+  },
+  {
+    lec: 'Topic 9 • Conditional',
+    title: 'Conditional Probability & Independence',
+    formulas: [
+      `P(<span class="mvar">A</span> | <span class="mvar">B</span>) = ${frac('P(<span class="mvar">A ∩ B</span>)', 'P(<span class="mvar">B</span>)')}   ,   (provided P(<span class="mvar">B</span>) > 0)`,
+      `Multiplication Rule:   P(<span class="mvar">A ∩ B</span>) = P(<span class="mvar">A</span> | <span class="mvar">B</span>)·P(<span class="mvar">B</span>)`,
+      `Independent Events:   P(<span class="mvar">A</span> | <span class="mvar">B</span>) = P(<span class="mvar">A</span>)   ⇔   P(<span class="mvar">A ∩ B</span>) = P(<span class="mvar">A</span>)·P(<span class="mvar">B</span>)`
+    ],
+    vars: `P(${m('<span class="mvar">A</span>')} | ${m('<span class="mvar">B</span>')}) is the probability of event ${m('<span class="mvar">A</span>')} given that event ${m('<span class="mvar">B</span>')} has occurred.`,
+    example: `Given ${m('P(A ∩ B) = 0.2')} and ${m('P(B) = 0.4')} → ${m('P(A | B) = ' + frac('0.2', '0.4') + ' = 0.5')}.`
+  },
+  {
+    lec: 'Topic 10 • Counting',
+    title: 'Permutations (Order Matters) & Combinations (Order Does Not)',
+    formulas: [
+      `ⁿPᵣ = ${frac('<span class="mvar">n</span>!', '(<span class="mvar">n</span> − <span class="mvar">r</span>)!')}   (Ordered arrangements of <span class="mvar">r</span> from <span class="mvar">n</span>)`,
+      `ⁿCᵣ = ${frac('<span class="mvar">n</span>!', '<span class="mvar">r</span>!(<span class="mvar">n</span> − <span class="mvar">r</span>)!')} = ${frac('ⁿPᵣ', '<span class="mvar">r</span>!')}`,
+      `ⁿC₀ = 1   ,   ⁿCₙ = 1   ,   <span class="mvar">n</span>! = <span class="mvar">n</span>(<span class="mvar">n</span> − 1)···1`
+    ],
+    vars: `Use Permutations (ⁿPᵣ) when arrangement/position/rank matters; use Combinations (ⁿCᵣ) when choosing a subset/committee/team.`,
+    example: `Choose 2 from 5: ${m('⁵C₂ = ' + frac('5 × 4', '2 × 1') + ' = 10')}; arrange 2 from 5: ${m('⁵P₂ = 5 × 4 = 20')}.`
+  },
+  {
+    lec: 'Topic 10 • Binomial',
+    title: 'Binomial Probability Distribution',
+    formulas: [
+      `P(<span class="mvar">X</span> = <span class="mvar">k</span>) = ⁿCₖ · <span class="mvar">p</span><sup><span class="mvar">k</span></sup> · (1 − <span class="mvar">p</span>)<sup><span class="mvar">n</span> − <span class="mvar">k</span></sup>`,
+      `<span class="mvar">μ</span> = <span class="mvar">n</span><span class="mvar">p</span>   ,   <span class="mvar">σ</span>² = <span class="mvar">n</span><span class="mvar">p</span>(1 − <span class="mvar">p</span>)`,
+      `<span class="mvar">σ</span> = ${sqrt('<span class="mvar">n</span><span class="mvar">p</span>(1 − <span class="mvar">p</span>)')}`
+    ],
+    vars: `${m('<span class="mvar">n</span>')} = fixed number of trials, ${m('<span class="mvar">k</span>')} = number of successes (${m('0, 1, …, n')}), ${m('<span class="mvar">p</span>')} = success probability per trial, ${m('1 − p')} = failure probability.`,
+    example: `${m('n = 3, p = 0.5, k = 2')}: ${m('P(X = 2) = ³C₂ (0.5)² (0.5)¹ = 3 × 0.25 × 0.5 = 0.375')}.`
+  }
+];
+
+// --- EXPANDED SUMMARIES DATA (WITH STRUCTURED TABLES IN EVERY EXAMPLE) ---
+const summariesData = [
+  {
+    num: 'Topic 1 & 2',
+    title: 'Data Types, Raw Centre & Sample vs. Population Spread',
+    points: [
+      `Identify Qualitative (labels/categories) vs. Discrete Quantitative (counts) vs. Continuous Quantitative (measurements).`,
+      `Sort raw data ascending before locating the Median; compute Mean ${m(xbar + ' = ' + frac('Σx', 'n'))} and Range ${m('R = Max − Min')}.`,
+      `Sample variance divides by ${m('n − 1')} (${m('s²')}); population variance divides by ${m('N')} (${m('σ²')}).`
+    ],
+    worked: `Sample scores ${m('x: 3, 5, 7')} (${m('n = 3')}, ${m(xbar + ' = 5')}) computed in a table:` +
+      buildTable(
+        ['Observation (x)', 'Deviation (x − x̄)', '(x − x̄)²'],
+        [['3', '−2', '4'], ['5', '0', '0'], ['7', '+2', '4'], ['Σx = 15', 'Σ = 0', 'Σ(x − x̄)² = 8']],
+        3
+      ) +
+      `Result: ${m('s² = ' + frac('8', '2') + ' = 4')} and ${m('s = ' + sqrt('4') + ' = 2')}.`,
+    pitfall: `Always check whether the problem asks for sample (${m('n − 1')}) or population (${m('N')}) variance/SD.`
+  },
+  {
+    num: 'Topic 3 & 6',
+    title: 'Percentiles, Quartiles, Skewness & 1.5 × IQR Outlier Fences',
+    points: [
+      `Order data ascending, compute ${m('i = ' + frac('P', '100') + ' × n')}: integer index averages ${m('x₍ᵢ₎')} and ${m('x₍ᵢ₊₁₎')}; non-integer rounds UP.`,
+      `Right-skewed tail pulls ${m(xbar + ' > Median')}; left-skewed tail pulls ${m(xbar + ' < Median')}.`,
+      `Outlier fences: ${m('Q₁ − 1.5·IQR')} and ${m('Q₃ + 1.5·IQR')}, where ${m('IQR = Q₃ − Q₁')}.`
+    ],
+    worked: `Sorted dataset (${m('n = 10')}): ${m('5, 7, 8, 9, 10, 11, 12, 13, 14, 30')}:` +
+      buildTable(
+        ['Metric', 'Index / Rule', 'Value'],
+        [['Q₁ (P₂₅)', 'i = 0.25 × 10 = 2.5 → 3rd value', '8'], ['Q₃ (P₇₅)', 'i = 0.75 × 10 = 7.5 → 8th value', '13'], ['IQR', 'Q₃ − Q₁ = 13 − 8', '5'], ['Fences', '[8 − 7.5, 13 + 7.5]', '[0.5, 20.5]']]
+      ) +
+      `Value ${m('30 > 20.5')} is an outlier.`,
+    pitfall: `Always measure the ${m('1.5 × IQR')} fences from ${m('Q₁')} and ${m('Q₃')}, never from the mean.`
+  },
+  {
+    num: 'Topic 4 & 5',
+    title: 'Grouped Data: Mean, Variance, Median & Mode',
+    points: [
+      `Class midpoint ${m('x = ' + frac('L<sub>class</sub> + U<sub>class</sub>', '2'))}; grouped mean ${m(xbar + ' = ' + frac('Σfx', 'N'))}; population variance ${m('σ² = ' + frac('Σfx²', 'N') + ' − ' + xbar + '²')}.`,
+      `Convert gapped classes (e.g., ${m('6–10')}) to real boundaries ${m('[5.5, 10.5]')} so ${m('L = 5.5')} and ${m('h = 5')}.`,
+      `Locate the median class using the first cumulative frequency ${m('cf ≥ ' + frac('N', '2'))}.`
+    ],
+    worked: `Grouped frequency table (${m('N = 20')}) for midpoint and mean:` +
+      buildTable(
+        ['Class', 'Frequency (f)', 'Midpoint (x)', 'f · x', 'f · x²'],
+        [['0–10', '4', '5', '20', '100'], ['10–20', '6', '15', '90', '1,350'], ['20–30', '6', '25', '150', '3,750'], ['30–40', '4', '35', '140', '4,900'], ['Total', 'N = 20', '—', 'Σfx = 400', 'Σfx² = 10,100']],
+        4
+      ) +
+      `Result: ${m(xbar + ' = ' + frac('400', '20') + ' = 20')}, ${m('σ² = ' + frac('10100', '20') + ' − 400 = 105')}, ${m('σ ≈ 10.25')}.`,
+    pitfall: `Divide ${m('Σfx')} by total frequency ${m('N = Σf')}, never by the number of classes.`
+  },
+  {
+    num: 'Topic 7 & 8',
+    title: 'Linear Transformations (Y = aX + b) & Empirical Rule',
+    points: [
+      `For ${m('Y = aX + b')}: ${m('Mean(Y) = a·Mean(X) + b')}, ${m('SD(Y) = |a|·SD(X)')}, ${m('Var(Y) = a²·Var(X)')}.`,
+      `If ${m('a < 0')}, order reverses: ${m('P₂₅(Y) = a·P₇₅(X) + b')}.`,
+      `Empirical Rule on bell-shaped data: ${m('68%')} within ${m('1s')}, ${m('95%')} within ${m('2s')}, ${m('99.7%')} within ${m('3s')}.`
+    ],
+    worked: `Bell-shaped distribution with ${m(xbar + ' = 50, s = 5')}:` +
+      buildTable(
+        ['Interval / Region', 'SD Offset', 'Approximate %'],
+        [['45 to 55', 'x̄ ± 1s', '68%'], ['40 to 60', 'x̄ ± 2s', '95%'], ['50 to 60', 'x̄ to x̄ + 2s (half of 95%)', '47.5%'], ['Above 60', 'Right tail beyond x̄ + 2s', '2.5%']]
+      ),
+    pitfall: `Remember that standard deviation and IQR are never negative even when ${m('a < 0')}.`
+  },
+  {
+    num: 'Topic 9 • Probability',
+    title: 'Sample Space, Complement, Venn Diagrams, Union & Conditional',
+    points: [
+      `Sample space ${m('S')} lists all possible outcomes; complement ${m('A′')} means event ${m('A')} does not occur (${m('P(A′) = 1 − P(A)')}).`,
+      `Intersection (${m('A ∩ B')}) = both ${m('A')} and ${m('B')}; Union (${m('A ∪ B')}) = ${m('A')} or ${m('B')} or both (${m('P(A ∪ B) = P(A) + P(B) − P(A ∩ B)')}).`,
+      `Conditional probability ${m('P(A | B) = ' + frac('P(A ∩ B)', 'P(B)'))} restricts the sample space to event ${m('B')}.`
+    ],
+    worked: `Survey of ${m('100')} students on Pass/Fail in Statistics (${m('S')}) and Quiz (${m('Q')}):` +
+      buildTable(
+        ['Quiz Result', 'Passed Stats (S)', 'Failed Stats (S′)', 'Row Total'],
+        [['Passed Quiz (Q)', '35', '15', '50'], ['Failed Quiz (Q′)', '25', '25', '50'], ['Column Total', '60', '40', '100']],
+        2
+      ) +
+      `${m('P(S ∩ Q) = ' + frac('35', '100') + ' = 0.35')}, ${m('P(S ∪ Q) = ' + frac('35 + 15 + 25', '100') + ' = 0.75')}, ${m('P(S | Q) = ' + frac('35', '50') + ' = 0.70')}.`,
+    pitfall: `In ${m('P(A | B)')}, divide by ${m('P(B)')} (the given condition), not by ${m('P(A)')}.`
+  },
+  {
+    num: 'Topic 10 • Counting & Binomial',
+    title: 'Permutations, Combinations & Binomial Distribution',
+    points: [
+      `Permutation (${m('ⁿPᵣ')}) counts ordered sequences; Combination (${m('ⁿCᵣ')}) counts unordered subsets (${m('ⁿCᵣ = ' + frac('ⁿPᵣ', 'r!'))}).`,
+      `Binomial setting requires fixed ${m('n')} independent trials, two outcomes (Success ${m('p')}, Failure ${m('1 − p')}), and constant ${m('p')}.`,
+      `Binomial formula: ${m('P(X = k) = ⁿCₖ pᵏ (1 − p)ⁿ⁻ᵏ')}, with mean ${m('μ = np')} and SD ${m('σ = ' + sqrt('np(1 − p)'))}.`
+    ],
+    worked: `Flip a fair coin ${m('n = 3')} times (${m('p = 0.5')}); let ${m('X')} = number of Heads:` +
+      buildTable(
+        ['k (Heads)', 'Outcomes', 'ⁿCₖ', 'P(X = k) = ⁿCₖ(0.5)³'],
+        [['0', 'TTT', '1', '1/8 = 0.125'], ['1', 'HTT, THT, TTH', '3', '3/8 = 0.375'], ['2', 'HHT, HTH, THH', '3', '3/8 = 0.375'], ['3', 'HHH', '1', '1/8 = 0.125'], ['Total', 'All 8', '8', '1.000']],
+        4
+      ) +
+      `Expected value: ${m('μ = np = 3(0.5) = 1.5')}.`,
+    pitfall: `Do not confuse ${m('ⁿPᵣ')} (order matters) with ${m('ⁿCᵣ')} (order does not matter).`
+  }
+];
+
+// --- 80-QUESTION MULTIPLE-CHOICE BANK (DESCRIPTIVE + PROBABILITY) ---
+const all80Questions = [
+  { id: 1, lec: 1, q: 'Which of the following is discrete quantitative data?', opts: ['Height of a student', 'Weight of a bag', 'Colour of a car', 'Number of students in a class'], ans: 3, sol: 'Discrete data is countable (number of students).' },
+  { id: 2, lec: 1, q: 'Which of the following is qualitative (non-numerical) data?', opts: ['Blood type', 'Age in years', 'Exam mark', 'Height in cm'], ans: 0, sol: 'Blood type is categorical/qualitative.' },
+  { id: 3, lec: 1, q: 'A researcher chooses 200 students from all 5,000 students of a university. The 200 students are called:', opts: ['A sample', 'The population', 'A class', 'A frequency'], ans: 0, sol: `A subset of the population (${m('N = 5000')}) is a sample (${m('n = 200')}).` },
+  { id: 4, lec: 1, q: `In the sample 0, 1, 3, 2, 4, 0, 2, 5, what is ${m('x₄')}?`, opts: ['0', '2', '3', '4'], ans: 1, sol: `The 4th observation in order is 2.` },
+  { id: 5, lec: 2, q: 'The mean of 5, 7, 8, 10, 15 is:', opts: ['8', '45', '10', '9'], ans: 3, sol: `${m(xbar + ' = ' + frac('45', '5') + ' = 9')}.` },
+  { id: 6, lec: 2, q: 'The median of 12, 5, 9, 7, 3, 10 is:', opts: ['7', '7.5', '8', '9'], ans: 2, sol: `Sorted: 3, 5, 7, 9, 10, 12 → average of 7 and 9 is 8.` },
+  { id: 7, lec: 2, q: 'The median of 14, 2, 11, 6, 9 is:', opts: ['8.4', '6', '11', '9'], ans: 3, sol: `Sorted: 2, 6, 9, 11, 14 → middle (3rd) value is 9.` },
+  { id: 8, lec: 2, q: 'The mode of 3, 7, 3, 9, 7, 3 is:', opts: ['3', '5.33', '7', '9'], ans: 0, sol: '3 appears three times.' },
+  { id: 9, lec: 2, q: 'The range of 40, 12, 55, 31, 19 is:', opts: ['12', '67', '55', '43'], ans: 3, sol: `${m('55 − 12 = 43')}.` },
+  { id: 10, lec: 2, q: 'The population variance of 2, 4, 6, 8 is:', opts: ['2.24', '5', '6.67', '20'], ans: 1, sol: `Mean = 5, sum of squared deviations = 20, divide by N = 4 → 5.` },
+  { id: 11, lec: 2, q: 'The sample standard deviation of 3, 5, 7 is:', opts: ['4', '1.63', '8', '2'], ans: 3, sol: `${m('s² = ' + frac('8', '2') + ' = 4')} → ${m('s = 2')}.` },
+  { id: 12, lec: 2, q: `Sample variance divides ${m('Σ(x − ' + xbar + ')²')} by:`, opts: [`${m('n')}`, `${m('n + 1')}`, `${m('n − 1')}`, `${m('n²')}`], ans: 2, sol: `Sample variance divides by ${m('n − 1')}.` },
+  { id: 13, lec: 3, q: 'Find the 30th percentile.', data: 'Sorted (n = 10): 3, 5, 7, 9, 10, 12, 15, 18, 22, 25', opts: ['8', '7', '9', '10'], ans: 0, sol: `${m('i = 3')} (integer) → average 3rd and 4th values = 8.` },
+  { id: 14, lec: 3, q: 'Find the 45th percentile.', data: 'Sorted (n = 10): 3, 5, 7, 9, 10, 12, 15, 18, 22, 25', opts: ['9', '9.5', '10', '12'], ans: 2, sol: `${m('i = 4.5')} → round up to 5th value = 10.` },
+  { id: 15, lec: 3, q: `Find ${m('Q₁')}.`, data: 'Sorted (n = 10): 3, 5, 7, 9, 10, 12, 15, 18, 22, 25', opts: ['5', '6', '9', '7'], ans: 3, sol: `${m('i = 2.5')} → round up to 3rd value = 7.` },
+  { id: 16, lec: 3, q: `Find ${m('Q₃')}.`, data: 'Sorted (n = 10): 3, 5, 7, 9, 10, 12, 15, 18, 22, 25', opts: ['15', '18', '16.5', '22'], ans: 1, sol: `${m('i = 7.5')} → round up to 8th value = 18.` },
+  { id: 17, lec: 3, q: 'Find the IQR.', data: 'Sorted (n = 10): 3, 5, 7, 9, 10, 12, 15, 18, 22, 25', opts: ['8', '12', '15', '11'], ans: 3, sol: `${m('18 − 7 = 11')}.` },
+  { id: 18, lec: 3, q: 'Find the 90th percentile.', data: 'Sorted (n = 10): 3, 5, 7, 9, 10, 12, 15, 18, 22, 25', opts: ['25', '22', '23.5', '24'], ans: 2, sol: `${m('i = 9')} → average 9th and 10th values = 23.5.` },
+  { id: 19, lec: 4, q: 'What is the midpoint of class 20 − 30?', data: buildTable(['Class', '0–10', '10–20', '20–30', '30–40'], [['f', '4', '6', '6', '4']]), opts: ['25', '20', '30', '50'], ans: 0, sol: `${m(frac('20 + 30', '2') + ' = 25')}.` },
+  { id: 20, lec: 4, q: 'The mean of the grouped data is:', data: buildTable(['Class', '0–10', '10–20', '20–30', '30–40'], [['f', '4', '6', '6', '4']]), opts: ['22.5', '18', '25', '20'], ans: 3, sol: `${m('Σfx = 400, N = 20')} → ${m(xbar + ' = 20')}.` },
+  { id: 21, lec: 4, q: `Given ${m('N = 20, ' + xbar + ' = 20, Σfx² = 10100')}, population variance is:`, opts: ['505', '905', '485', '105'], ans: 3, sol: `${m(frac('10100', '20') + ' − 400 = 105')}.` },
+  { id: 22, lec: 4, q: 'Population standard deviation when variance is 105 is approximately:', opts: ['22.47', '105', '10.25', '5'], ans: 2, sol: `${m(sqrt('105') + ' ≈ 10.25')}.` },
+  { id: 23, lec: 4, q: 'Which formula gives grouped population variance?', opts: [`${m(frac('Σfx²', 'N') + ' − ' + xbar + '²')}`, `${m(frac('(Σfx)²', 'N') + ' − ' + xbar + '²')}`, `${m(frac('Σfx²', 'N') + ' + ' + xbar + '²')}`, `${m(frac('Σfx²', 'N'))}`], ans: 0, sol: `${m(frac('Σfx²', 'N') + ' − ' + xbar + '²')}.` },
+  { id: 24, lec: 4, q: 'Class A has SD = 3.2 and Class B has SD = 6.1. Which is more consistent?', opts: ['Class B', 'Class A', 'Equally consistent', 'Cannot be known'], ans: 1, sol: 'Smaller SD means greater consistency.' },
+  { id: 25, lec: 5, q: 'Which is the median class?', data: buildTable(['Class', '0–10', '10–20', '20–30', '30–40', '40–50'], [['f', '2', '5', '11', '8', '4'], ['cf', '2', '7', '18', '26', '30']]), opts: ['30–40', '10–20', '20–30', '40–50'], ans: 2, sol: `${m(frac('N', '2') + ' = 15')}; first ${m('cf ≥ 15')} is 18 (class 20–30).` },
+  { id: 26, lec: 5, q: 'The median for the same table is approximately:', data: 'L = 20, N/2 = 15, cf_prev = 7, f = 11, h = 10', opts: ['26.67', '27.27', '29.00', '22.73'], ans: 1, sol: `${m('20 + ' + frac('8', '11') + ' × 10 ≈ 27.27')}.` },
+  { id: 27, lec: 5, q: 'The mode for the same table is approximately:', data: 'Modal class 20–30 (f=11), prev f=5, next f=8, h=10', opts: ['27.27', '25.00', '30.00', '26.67'], ans: 3, sol: `${m('20 + ' + frac('6', '6 + 3') + ' × 10 ≈ 26.67')}.` },
+  { id: 28, lec: 5, q: `For gapped class 6–10 (in 1–5, 6–10, 11–15), what are ${m('L')} and ${m('h')}?`, opts: [`${m('L = 5.5, h = 5')}`, `${m('L = 6, h = 4')}`, `${m('L = 5.5, h = 4')}`, `${m('L = 6, h = 5')}`], ans: 0, sol: `Real boundaries [5.5, 10.5] give ${m('L = 5.5')} and ${m('h = 5')}.` },
+  { id: 29, lec: 5, q: 'For gapped classes 1–5 (f=5), 6–10 (f=9), 11–15 (f=12), 16–20 (f=4), median is:', opts: ['11.86', '10.50', '10.92', '12.50'], ans: 2, sol: `${m('10.5 + ' + frac('1', '12') + ' × 5 ≈ 10.92')}.` },
+  { id: 30, lec: 5, q: 'For the same gapped table, the mode is approximately:', opts: ['10.92', '11.50', '11.86', '12.00'], ans: 2, sol: `${m('10.5 + ' + frac('3', '3 + 8') + ' × 5 ≈ 11.86')}.` },
+  { id: 31, lec: 5, q: 'When neighbouring classes of a modal class have equal frequencies, the mode is:', opts: ['At lower boundary', 'In the middle of the class', 'At upper boundary', 'Equal to frequency'], ans: 1, sol: `${m('d₁ = d₂')} gives ${m('L + ' + frac('h', '2'))}.` },
+  { id: 32, lec: 6, q: 'A distribution with a long left tail is:', opts: ['Symmetric', 'Right-skewed', 'Left-skewed', 'Uniform'], ans: 2, sol: 'Tail on left = left-skewed.' },
+  { id: 33, lec: 6, q: 'Mean = 45 and median = 50 indicate:', opts: ['Right-skewed', 'Left-skewed', 'Symmetric', 'Unknown'], ans: 1, sol: `Mean < Median indicates left skew.` },
+  { id: 34, lec: 6, q: 'For right-skewed data:', opts: [`${m(xbar + ' < median')}`, `${m(xbar + ' = median')}`, `${m(xbar + ' > median')}`, `${m(xbar + ' = 0')}`], ans: 2, sol: `Right tail pulls mean above median.` },
+  { id: 35, lec: 6, q: `Find ${m('Q₁')}.`, data: 'Sorted (n = 10): 5, 7, 8, 9, 10, 11, 12, 13, 14, 30', opts: ['7', '8', '9', '10'], ans: 1, sol: `3rd value = 8.` },
+  { id: 36, lec: 6, q: `Find ${m('Q₃')}.`, data: 'Sorted (n = 10): 5, 7, 8, 9, 10, 11, 12, 13, 14, 30', opts: ['11', '12', '13', '14'], ans: 2, sol: `8th value = 13.` },
+  { id: 37, lec: 6, q: 'Find the IQR.', data: 'Sorted (n = 10): 5, 7, 8, 9, 10, 11, 12, 13, 14, 30', opts: ['5', '8', '13', '7.5'], ans: 0, sol: `${m('13 − 8 = 5')}.` },
+  { id: 38, lec: 6, q: 'Find the upper fence.', data: 'Q₁ = 8, Q₃ = 13, IQR = 5', opts: ['13', '18', '25.5', '20.5'], ans: 3, sol: `${m('13 + 1.5(5) = 20.5')}.` },
+  { id: 39, lec: 6, q: 'Which observation is an outlier?', data: 'Sorted: 5, 7, 8, 9, 10, 11, 12, 13, 14, 30 | Fences: [0.5, 20.5]', opts: ['5', '14', '30', 'None'], ans: 2, sol: `30 > 20.5.` },
+  { id: 40, lec: 6, q: 'Changing 16 to 60 in (10, 12, 13, 14, 16) changes:', opts: ['Only the mean', 'Only the median', 'Both mean and median', 'Neither'], ans: 0, sol: `Median stays 13; mean increases.` },
+  { id: 41, lec: 6, q: `If ${m('Q₁ = 3, Q₃ = 9')}, the lower and upper fences are:`, opts: ['0 and 15', '−6 and 18', '−3 and 15', '3 and 9'], ans: 1, sol: `${m('IQR = 6')} → fences ${m('3 − 9 = −6')} and ${m('9 + 9 = 18')}.` },
+  { id: 42, lec: 6, q: 'For data 2, 3, 3, 3, 4, 5, 6, 9, 15, 20 with fences [−6, 18], outliers are:', opts: ['None', '15 only', '15 and 20', '20 only'], ans: 3, sol: `Only 20 exceeds 18.` },
+  { id: 43, lec: 6, q: 'For skewed data with outliers, preferred centre is:', opts: ['Mean', 'Median', 'Range', 'Variance'], ans: 1, sol: 'Median resists outliers.' },
+  { id: 44, lec: 6, q: `In ${m('1.5 × IQR')}, fences are measured from:`, opts: ['Mean', `${m('Q₁')} and ${m('Q₃')}`, 'Median', 'Min and Max'], ans: 1, sol: `Measured from ${m('Q₁')} and ${m('Q₃')}.` },
+  { id: 45, lec: 7, q: `Mean(X) = 10 and ${m('Y = 2X + 5')}. Mean(Y) =`, opts: ['30', '25', '20', '15'], ans: 1, sol: `${m('2(10) + 5 = 25')}.` },
+  { id: 46, lec: 7, q: `SD(X) = 4 and ${m('Y = −3X + 4')}. SD(Y) =`, opts: ['−12', '16', '12', '8'], ans: 2, sol: `${m('|−3| × 4 = 12')}.` },
+  { id: 47, lec: 7, q: `Var(X) = 9 and ${m('Y = 4X − 7')}. Var(Y) =`, opts: ['144', '36', '137', '9'], ans: 0, sol: `${m('4² × 9 = 144')}.` },
+  { id: 48, lec: 7, q: `IQR(X) = 7 and ${m('Y = −2X + 10')}. IQR(Y) =`, opts: ['14', '−14', '4', '24'], ans: 0, sol: `${m('|−2| × 7 = 14')}.` },
+  { id: 49, lec: 7, q: `Median(X) = 20 and ${m('Y = −2X + 10')}. Median(Y) =`, opts: ['30', '−10', '−30', '−50'], ans: 2, sol: `${m('−2(20) + 10 = −30')}.` },
+  { id: 50, lec: 7, q: `${m('P₂₅(X) = 3, P₇₅(X) = 8')} and ${m('Y = −4X + 10')}. ${m('P₂₅(Y)')} =`, opts: ['−42', '−22', '−2', '42'], ans: 1, sol: `${m('−4(8) + 10 = −22')}.` },
+  { id: 51, lec: 8, q: 'Bell-shaped data (mean = 50, SD = 5): % between 45 and 55?', opts: ['34%', '68%', '95%', '99.7%'], ans: 1, sol: `${m('x̄ ± 1s')} ≈ 68%.` },
+  { id: 52, lec: 8, q: 'Bell-shaped data (mean = 50, SD = 5): % between 40 and 60?', opts: ['47.5%', '68%', '95%', '99.7%'], ans: 2, sol: `${m('x̄ ± 2s')} ≈ 95%.` },
+  { id: 53, lec: 8, q: 'Bell-shaped data (mean = 50, SD = 5): % above 60?', opts: ['2.5%', '5%', '16%', '34%'], ans: 0, sol: `Right tail beyond +2s = 2.5%.` },
+  { id: 54, lec: 8, q: 'Bell-shaped data (mean = 50, SD = 5): % between 50 and 60?', opts: ['34%', '47.5%', '49.85%', '95%'], ans: 1, sol: `Half of 95% = 47.5%.` },
+  { id: 55, lec: 8, q: 'Bell-shaped data (mean = 50, SD = 5): % above 55?', opts: ['16%', '32%', '34%', '68%'], ans: 0, sol: `Right tail beyond +1s = 16%.` },
+  { id: 56, lec: 8, q: 'Bell-shaped data (mean = 50, SD = 5): ~99.7% interval is:', opts: ['40 to 60', '35 to 65', '45 to 55', '30 to 70'], ans: 1, sol: `${m('50 ± 15')} = 35 to 65.` },
+  // Topic 9: Probability (Q57-Q68)
+  { id: 57, lec: 9, q: 'What is the sample space S when tossing a fair six-sided die?', opts: ['{1, 2, 3, 4, 5, 6}', '{2, 4, 6}', '{0, 1}', '{1, 2, 3}'], ans: 0, sol: 'Sample space S is the set of all possible outcomes: {1, 2, 3, 4, 5, 6}.' },
+  { id: 58, lec: 9, q: `If ${m('P(A) = 0.28')}, what is the complement probability ${m('P(A′)')}?`, opts: ['0.28', '0.72', '−0.28', '1.28'], ans: 1, sol: `${m('P(A′) = 1 − 0.28 = 0.72')}.` },
+  { id: 59, lec: 9, q: `Given ${m('P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2')}, find ${m('P(A ∪ B)')}.`, opts: ['0.9', '0.7', '0.2', '0.1'], ans: 1, sol: `${m('P(A ∪ B) = 0.5 + 0.4 − 0.2 = 0.7')}.` },
+  { id: 60, lec: 9, q: 'In a Venn diagram, which region represents "A and B both occur"?', opts: [`${m('A ∪ B')}`, `${m('A ∩ B')}`, `${m('A′')}`, `${m('S')}`], ans: 1, sol: 'The overlapping region is the intersection A ∩ B.' },
+  { id: 61, lec: 9, q: 'If two events A and B are mutually exclusive (disjoint), then:', opts: [`${m('P(A ∩ B) = 0')}`, `${m('P(A ∪ B) = 0')}`, `${m('P(A) = P(B)')}`, `${m('P(A) + P(B) = 0')}`], ans: 0, sol: 'Mutually exclusive events cannot happen together, so P(A ∩ B) = 0.' },
+  { id: 62, lec: 9, q: `Using the table below, find ${m('P(A | B)')}.`, data: buildTable(['Event', 'B', 'B′', 'Total'], [['A', '20', '30', '50'], ['A′', '30', '20', '50'], ['Total', '50', '50', '100']], 2), opts: ['0.40', '0.50', '0.20', '0.60'], ans: 0, sol: `${m('P(A | B) = ' + frac('20', '50') + ' = 0.40')}.` },
+  { id: 63, lec: 9, q: `Using the same table, find ${m('P(A ∩ B)')}.`, data: buildTable(['Event', 'B', 'B′', 'Total'], [['A', '20', '30', '50'], ['A′', '30', '20', '50'], ['Total', '50', '50', '100']], 2), opts: ['0.20', '0.40', '0.50', '0.80'], ans: 0, sol: `${m('P(A ∩ B) = ' + frac('20', '100') + ' = 0.20')}.` },
+  { id: 64, lec: 9, q: `Using the same table, find ${m('P(A ∪ B)')}.`, data: buildTable(['Event', 'B', 'B′', 'Total'], [['A', '20', '30', '50'], ['A′', '30', '20', '50'], ['Total', '50', '50', '100']], 2), opts: ['0.50', '0.70', '0.80', '1.00'], ans: 2, sol: `${m('P(A ∪ B) = ' + frac('50 + 50 − 20', '100') + ' = 0.80')}.` },
+  { id: 65, lec: 9, q: `If ${m('P(A ∩ B) = 0.15')} and ${m('P(B) = 0.30')}, then ${m('P(A | B)')} equals:`, opts: ['0.45', '0.50', '0.045', '0.15'], ans: 1, sol: `${m('P(A | B) = ' + frac('0.15', '0.30') + ' = 0.50')}.` },
+  { id: 66, lec: 9, q: 'Two events A and B are independent when:', opts: [`${m('P(A | B) = P(A)')}`, `${m('P(A ∩ B) = 0')}`, `${m('P(A ∪ B) = 1')}`, `${m('P(A) + P(B) = 1')}`], ans: 0, sol: 'Knowing B does not change the probability of A.' },
+  { id: 67, lec: 9, q: `In a Venn diagram with ${m('P(S) = 1.0')}, region outside both circles represents:`, opts: [`${m('P((A ∪ B)′) = 1 − P(A ∪ B)')}`, `${m('P(A ∩ B)')}`, `${m('P(A)')}`, `${m('P(B)')}`], ans: 0, sol: 'Outside both circles is neither A nor B: complement of union.' },
+  { id: 68, lec: 9, q: `If ${m('P(A) = 0.6, P(B) = 0.5')} and events are independent, what is ${m('P(A ∩ B)')}?`, opts: ['1.10', '0.30', '0.10', '0.50'], ans: 1, sol: `${m('0.6 × 0.5 = 0.30')}.` },
+  // Topic 10: Permutations, Combinations & Binomial (Q69-Q80)
+  { id: 69, lec: 10, q: 'Which scenario requires Permutations (order matters)?', opts: ['Choosing 3 committee members', 'Arranging 3 runners for 1st, 2nd, and 3rd place', 'Picking 2 apples from a bag', 'Selecting a group of 4 students'], ans: 1, sol: 'Ranking 1st, 2nd, and 3rd depends on order.' },
+  { id: 70, lec: 10, q: 'Which scenario requires Combinations (order does not matter)?', opts: ['Setting a 4-digit PIN', 'Assigning President and Vice-President', 'Selecting 3 students from 8 for a study team', 'Ordering books on a shelf'], ans: 2, sol: 'A study team is an unordered subset.' },
+  { id: 71, lec: 10, q: `Compute ${m('⁵C₂')}.`, opts: ['10', '20', '5', '25'], ans: 0, sol: `${m('⁵C₂ = ' + frac('5 × 4', '2 × 1') + ' = 10')}.` },
+  { id: 72, lec: 10, q: `Compute ${m('⁵P₂')}.`, opts: ['10', '20', '25', '120'], ans: 1, sol: `${m('⁵P₂ = 5 × 4 = 20')}.` },
+  { id: 73, lec: 10, q: `What is ${m('0!')}?`, opts: ['0', '1', 'Undefined', '−1'], ans: 1, sol: `By definition, ${m('0! = 1')}.` },
+  { id: 74, lec: 10, q: `In a Binomial experiment with ${m('n = 10')} trials and ${m('p = 0.3')}, what is the mean ${m('μ')}?`, opts: ['3', '7', '2.1', '10'], ans: 0, sol: `${m('μ = np = 10 × 0.3 = 3')}.` },
+  { id: 75, lec: 10, q: `For Binomial ${m('n = 10, p = 0.3')}, what is the variance ${m('σ²')}?`, opts: ['3.0', '2.1', '1.45', '0.7'], ans: 1, sol: `${m('σ² = np(1 − p) = 10 × 0.3 × 0.7 = 2.1')}.` },
+  { id: 76, lec: 10, q: `Flip a fair coin ${m('n = 3')} times (${m('p = 0.5')}). Find ${m('P(X = 2)')} heads.`, opts: ['0.125', '0.375', '0.500', '0.750'], ans: 1, sol: `${m('³C₂ (0.5)² (0.5)¹ = 3 × 0.125 = 0.375')}.` },
+  { id: 77, lec: 10, q: 'Which condition is NOT required for a Binomial distribution?', opts: ['Fixed number of trials n', 'Each trial has 2 outcomes', 'Trials are independent', 'Success probability p changes every trial'], ans: 3, sol: 'In a Binomial distribution, p must remain constant.' },
+  { id: 78, lec: 10, q: `Compute ${m('⁶C₃')}.`, opts: ['120', '20', '18', '30'], ans: 1, sol: `${m('⁶C₃ = ' + frac('6 × 5 × 4', '3 × 2 × 1') + ' = 20')}.` },
+  { id: 79, lec: 10, q: `Compute ${m('⁴P₃')}.`, opts: ['12', '24', '64', '4'], ans: 1, sol: `${m('⁴P₃ = 4 × 3 × 2 = 24')}.` },
+  { id: 80, lec: 10, q: `For Binomial ${m('n = 4, p = 0.5')}, find ${m('P(X = 0)')}.`, opts: ['0.0625', '0.2500', '0.5000', '0.1250'], ans: 0, sol: `${m('⁴C₀ (0.5)⁰ (0.5)⁴ = 1 × ' + frac('1', '16') + ' = 0.0625')}.` }
+];
+
+// --- RENDER FORMULAS & SUMMARIES ---
+function renderFormulas() {
+  const container = document.getElementById('formulasContainer');
+  container.innerHTML = formulasData.map(item => {
+    const isProb = item.lec.toLowerCase().includes('probability') || item.lec.toLowerCase().includes('conditional') || item.lec.toLowerCase().includes('counting') || item.lec.toLowerCase().includes('binomial');
+    return `
+      <div class="formula-card ${isProb ? 'prob-accent' : ''}">
+        <div class="f-lec">${item.lec}</div>
+        <div class="f-title">${item.title}</div>
+        ${item.formulas.map(f => `<div class="formula-box">${f}</div>`).join('')}
+        <div class="formula-vars"><strong>Symbols:</strong> ${item.vars}</div>
+        <div class="formula-ex"><strong>Example:</strong> ${item.example}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderSummaries() {
+  const container = document.getElementById('summariesContainer');
+  container.innerHTML = summariesData.map(item => `
+    <div class="lecture-card">
+      <div><span class="lec-num">${item.num}</span></div>
+      <h3>${item.title}</h3>
+      <ul>${item.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      <div class="worked-mini"><strong class="wk-lbl">Tabular Worked Example:</strong>${item.worked}</div>
+      <div class="pitfall-mini"><strong>Exam Pitfall:</strong> ${item.pitfall}</div>
+    </div>
+  `).join('');
+}
+
+// --- RENDER WORKSHEET (80 QUESTIONS) ---
+let userAnswers = {};
+let showAllSols = false;
+
+function renderWorksheetList() {
+  const filter = document.getElementById('lectureFilter').value;
+  const list = filter === 'all' ? all80Questions : all80Questions.filter(item => String(item.lec) === filter);
+  const letters = ['A', 'B', 'C', 'D'];
+
+  const container = document.getElementById('worksheetListContainer');
+  container.innerHTML = list.map(item => {
+    const chosen = userAnswers[item.id];
+    return `
+      <div class="ws-question-card" id="qcard-${item.id}">
+        <div class="ws-q-top">
+          <span class="ws-q-badge">Topic ${item.lec} • Q${item.id}</span>
+          <button class="action ghost" style="padding:0.24rem 0.62rem; font-size:0.78rem;" onclick="toggleSingleSol(${item.id})">Solution</button>
+        </div>
+        ${item.data ? `<div class="ws-data-box">${item.data}</div>` : ''}
+        <div class="ws-q-text">Q${item.id}. ${item.q}</div>
+        <div class="ws-opts-grid">
+          ${item.opts.map((opt, idx) => {
+            let cls = 'ws-opt';
+            if (chosen !== undefined) {
+              if (idx === item.ans) cls += ' correct';
+              else if (idx === chosen) cls += ' wrong';
+            }
+            return `
+              <button class="${cls}" onclick="selectWorksheetOpt(${item.id}, ${idx})">
+                <span class="circle-let">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <div class="ws-sol ${showAllSols || chosen !== undefined ? 'visible' : ''}" id="sol-${item.id}">
+          <strong>Answer (${letters[item.ans]}):</strong> ${item.sol}
+        </div>
+      </div>
+    `;
+  }).join('');
+  updateWorksheetScore();
+}
+
+function selectWorksheetOpt(qId, optIdx) { userAnswers[qId] = optIdx; renderWorksheetList(); }
+function toggleSingleSol(qId) { const el = document.getElementById('sol-' + qId); if (el) el.classList.toggle('visible'); }
+function toggleAllSolutions() { showAllSols = !showAllSols; renderWorksheetList(); }
+function resetWorksheetProgress() { userAnswers = {}; showAllSols = false; renderWorksheetList(); }
+function updateWorksheetScore() {
+  let correct = 0;
+  all80Questions.forEach(q => { if (userAnswers[q.id] === q.ans) correct++; });
+  document.getElementById('wsScoreBadge').textContent = `Score: ${correct} / 80`;
+}
+
+// --- PDF EXPORT ENGINE ---
+function exportPdfSection(mode) {
+  const sheet = document.getElementById('printSheet');
+  const letters = ['A', 'B', 'C', 'D'];
+  const filter = document.getElementById('lectureFilter') ? document.getElementById('lectureFilter').value : 'all';
+  const filteredQs = filter === 'all' ? all80Questions : all80Questions.filter(item => String(item.lec) === filter);
+
+  if (mode === 'formulas') {
+    sheet.innerHTML = `
+      <div class="p-header">
+        <h1>Statistics &amp; Probability Formula Reference Sheet</h1>
+        <div class="p-meta">StatSphere • Aqaba University of Technology</div>
+      </div>
+      ${formulasData.map(f => `
+        <div class="p-section">
+          <h3>${f.lec}: ${f.title}</h3>
+          ${f.formulas.map(eq => `<div class="p-formula">${eq}</div>`).join('')}
+          <p style="font-size:9.3pt; margin-top:4px;"><strong>Symbols:</strong> ${f.vars}</p>
+          <p style="font-size:9.3pt; margin-top:3px;"><strong>Example:</strong> ${f.example}</p>
+        </div>
+      `).join('')}
+    `;
+  } else if (mode === 'summaries') {
+    sheet.innerHTML = `
+      <div class="p-header">
+        <h1>Expanded Study Summaries &amp; Tabular Examples</h1>
+        <div class="p-meta">StatSphere • Aqaba University of Technology</div>
+      </div>
+      ${summariesData.map(s => `
+        <div class="p-section">
+          <h3>${s.num} — ${s.title}</h3>
+          <ul style="padding-left:18px; font-size:9.5pt; margin-bottom:5px;">
+            ${s.points.map(pt => `<li style="margin-bottom:3px;">${pt}</li>`).join('')}
+          </ul>
+          <div style="font-size:9.3pt;"><strong>Tabular Worked Example:</strong> ${s.worked}</div>
+          <p style="font-size:9.3pt; color:#991b1b; margin-top:4px;"><strong>Exam Pitfall:</strong> ${s.pitfall}</p>
+        </div>
+      `).join('')}
+    `;
+  } else if (mode === 'worksheet_student' || mode === 'worksheet_key') {
+    const includeKey = mode === 'worksheet_key';
+    sheet.innerHTML = `
+      <div class="p-header">
+        <h1>Statistics &amp; Probability Multiple-Choice Bank (${filteredQs.length} Questions)</h1>
+        <div class="p-meta">Instructions: Select one correct option (A, B, C, or D) for each question.</div>
+      </div>
+      <div class="p-student-bar">
+        <span><strong>Name:</strong> ___________________________</span>
+        <span><strong>ID:</strong> ___________________</span>
+        <span><strong>Date:</strong> ______________</span>
+      </div>
+      ${filteredQs.map(q => `
+        <div class="p-q-block">
+          ${q.data ? `<div style="margin-bottom:4px; font-size:9pt;">${q.data}</div>` : ''}
+          <div><strong>Q${q.id}.</strong> ${q.q}</div>
+          <div class="p-opts">${q.opts.map((o, idx) => `<div><strong>${letters[idx]})</strong> ${o}</div>`).join('')}</div>
+        </div>
+      `).join('')}
+      ${includeKey ? `
+        <div style="page-break-before: always;">
+          <div class="p-header"><h1>Answer Key &amp; Solutions</h1></div>
+          <table class="p-key-table">
+            <thead><tr><th>Q</th><th>Ans</th><th>Solution</th></tr></thead>
+            <tbody>${filteredQs.map(q => `<tr><td><strong>${q.id}</strong></td><td><strong>${letters[q.ans]}</strong></td><td>${q.sol}</td></tr>`).join('')}</tbody>
+          </table>
+        </div>
+      ` : ''}
+    `;
+  }
+  setTimeout(() => { window.print(); }, 120);
+}
+
+// --- NAVIGATION & BILINGUAL ---
+let lang = 'en';
+const i18n = {
+  en: {
+    topBadge: 'Expanded Statistics & Probability Hub • Tables, Probability, Summaries, Formulas & Question Bank',
+    sFormulas: 'Formulas (PDF)', sSummaries: 'Summaries (PDF)', sProbability: 'Probability Lab',
+    sWorksheets: 'Question Bank', sLabs: 'Data Labs', sGames: 'Stat Games',
+    fTitle: 'Comprehensive Statistics & Probability Formula Reference',
+    fSub: 'Complete formulas for Descriptive Statistics and Probability (Sample Space, Complement, Intersection & Venn Diagrams, Union, Conditional Probability, Permutations & Combinations, and Binomial Distribution) with structured tables and PDF export.',
+    sumTitle: 'Expanded Study Summaries & Tabular Worked Examples',
+    sumSub: 'Detailed summaries across Descriptive Statistics and Probability, with organized tables in every worked example and exam pitfall notes.',
+    wsTitle: 'Expanded Multiple-Choice Question Bank (80 Questions)',
+    wsSub: '80 multiple-choice questions covering Descriptive Statistics and Probability with data tables and PDF export.',
+    gTitle: 'Interactive Statistics & Probability Games Arcade (7 Games)',
+    gSub: 'Seven interactive games covering Bell Curve Probabilities, Outlier Fences, Linear Transformations, Grouped Data Boundaries, Histograms, Speed Blitz, and Probability & Counting Challenges.',
+    footerText: 'StatSphere • Interactive Statistics & Probability Hub — Dr. Islam Waleed Alsaraireh, Aqaba University of Technology'
+  },
+  ar: {
+    topBadge: 'منصة الإحصاء والاحتمالات الموسّعة • جداول في جميع الأمثلة، احتمالات، ملخصات، قوانين وبنك أسئلة',
+    sFormulas: 'القوانين (PDF)', sSummaries: 'الملخصات (PDF)', sProbability: 'مختبر الاحتمالات',
+    sWorksheets: 'بنك الأسئلة (80)', sLabs: 'مختبر البيانات', sGames: 'الألعاب الإحصائية',
+    fTitle: 'مرجع قوانين الإحصاء والاحتمالات الموسّع',
+    fSub: 'قوانين الإحصاء الوصفي والاحتمالات (الفضاء العيني، المتممة، التقاطع وأشكال فن، الاتحاد، الاحتمال المشروط، التباديل والتوافيق، وذات الحدين) مع إمكانية التصدير PDF.',
+    sumTitle: 'ملخصات الدراسة الموسّعة والأمثلة المجدولة',
+    sumSub: 'ملخصات شاملة مع جداول منظمة في جميع الأمثلة المحلولة وتنبيهات لأبرز أخطاء الاختبارات.',
+    wsTitle: 'بنك أسئلة الاختيار من متعدد الموسّع (80 سؤالاً)',
+    wsSub: '80 سؤال اختيار من متعدد تغطي الإحصاء الوصفي والاحتمالات مع جداول البيانات وتصدير PDF.',
+    gTitle: 'صالة ألعاب الإحصاء والاحتمالات التفاعلية (7 ألعاب)',
+    gSub: 'سبع ألعاب تفاعلية تشمل المنحنى الجرسي، القيم المتطرفة، التحويلات الخطية، البيانات المبوبة، المدرج التكراري، تحدي السرعة، والاحتمالات وذات الحدين.',
+    footerText: 'StatSphere • منصة الإحصاء والاحتمالات التفاعلية — د. إسلام وليد الصرايرة، جامعة العقبة للتكنولوجيا'
+  }
+};
+
+function toggleLang() {
+  lang = lang === 'en' ? 'ar' : 'en';
+  document.body.classList.toggle('rtl', lang === 'ar');
+  const dict = i18n[lang];
+  Object.keys(dict).forEach(k => { const el = document.getElementById(k); if (el) el.textContent = dict[k]; });
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+}
+
+function goStep(tabId, stepNum, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.step-pill').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  if (btn) btn.classList.add('active');
+  document.getElementById('progressBar').style.width = ((stepNum / 6) * 100) + '%';
+  if (tabId === 'probability') { drawVenn(); updateCombinatorics(); }
+  if (tabId === 'labs') { drawLab(); drawSamplesCanvas(); }
+  if (tabId === 'games') { drawBell(); }
+}
+
+// --- PROBABILITY VENN DIAGRAM & COMBINATORICS/BINOMIAL ENGINE ---
+const vennCanvas = document.getElementById('vennCanvas');
+const vctx = vennCanvas.getContext('2d');
+let vennMode = 'union';
+
+function setVennMode(mode) {
+  vennMode = mode;
+  ['union', 'inter', 'compA', 'condAB'].forEach(mKey => {
+    const btn = document.getElementById('vennMode-' + mKey);
+    if (btn) btn.className = mKey === mode ? 'action emerald' : 'action ghost';
+  });
+  drawVenn();
+}
+
+function drawVenn() {
+  let pa = parseFloat(document.getElementById('paSlider').value);
+  let pb = parseFloat(document.getElementById('pbSlider').value);
+  let pabSlider = document.getElementById('pabSlider');
+  let maxInter = Math.min(pa, pb, 0.85);
+  pabSlider.max = maxInter.toFixed(2);
+  let pab = Math.min(parseFloat(pabSlider.value), maxInter);
+  if (pa + pb - pab > 0.95) {
+    pab = Math.max(0, +(pa + pb - 0.95).toFixed(2));
+  }
+  pabSlider.value = pab.toFixed(2);
+
+  document.getElementById('paVal').textContent = pa.toFixed(2);
+  document.getElementById('pbVal').textContent = pb.toFixed(2);
+  document.getElementById('pabVal').textContent = pab.toFixed(2);
+
+  const onlyA = Math.max(0, +(pa - pab).toFixed(2));
+  const onlyB = Math.max(0, +(pb - pab).toFixed(2));
+  const unionP = +(onlyA + onlyB + pab).toFixed(2);
+  const compAP = +(1 - pa).toFixed(2);
+  const condAB = pb > 0 ? (pab / pb).toFixed(2) : '0.00';
+  const outsideP = Math.max(0, +(1 - unionP).toFixed(2));
+
+  vctx.clearRect(0, 0, vennCanvas.width, vennCanvas.height);
+
+  // Sample Space box S
+  vctx.strokeStyle = '#5aa9e6';
+  vctx.lineWidth = 2.5;
+  vctx.strokeRect(20, 20, vennCanvas.width - 40, vennCanvas.height - 40);
+  vctx.fillStyle = '#8ecae6';
+  vctx.font = 'bold 14px sans-serif';
+  vctx.fillText('Sample Space S (Total = 1.00)', 34, 42);
+
+  const cAx = 235, cAy = 165, r = 92;
+  const cBx = 365, cBy = 165;
+
+  // Optional highlight for Complement A' (everything inside S outside circle A)
+  if (vennMode === 'compA') {
+    vctx.save();
+    vctx.beginPath();
+    vctx.rect(22, 22, vennCanvas.width - 44, vennCanvas.height - 44);
+    vctx.arc(cAx, cAy, r, 0, Math.PI * 2, true);
+    vctx.fillStyle = 'rgba(224, 169, 109, 0.25)';
+    vctx.fill();
+    vctx.restore();
+  }
+
+  // Circle A
+  vctx.beginPath();
+  vctx.arc(cAx, cAy, r, 0, Math.PI * 2);
+  vctx.fillStyle = vennMode === 'union' ? 'rgba(82, 183, 136, 0.30)' : (vennMode === 'condAB' ? 'rgba(90, 169, 230, 0.14)' : 'rgba(90, 169, 230, 0.20)');
+  vctx.fill();
+  vctx.lineWidth = 2.5;
+  vctx.strokeStyle = '#52b788';
+  vctx.stroke();
+
+  // Circle B
+  vctx.beginPath();
+  vctx.arc(cBx, cBy, r, 0, Math.PI * 2);
+  vctx.fillStyle = (vennMode === 'union' || vennMode === 'condAB') ? 'rgba(157, 141, 241, 0.34)' : 'rgba(157, 141, 241, 0.20)';
+  vctx.fill();
+  vctx.lineWidth = 2.5;
+  vctx.strokeStyle = '#9d8df1';
+  vctx.stroke();
+
+  // Intersection highlight
+  if (vennMode === 'inter' || vennMode === 'condAB') {
+    vctx.save();
+    vctx.beginPath();
+    vctx.arc(cAx, cAy, r, 0, Math.PI * 2);
+    vctx.clip();
+    vctx.beginPath();
+    vctx.arc(cBx, cBy, r, 0, Math.PI * 2);
+    vctx.fillStyle = vennMode === 'condAB' ? 'rgba(212, 127, 166, 0.55)' : 'rgba(224, 169, 109, 0.55)';
+    vctx.fill();
+    vctx.restore();
+  }
+
+  // Labels inside Venn diagram
+  vctx.fillStyle = '#ffffff';
+  vctx.font = 'bold 14px sans-serif';
+  vctx.textAlign = 'center';
+  vctx.fillText('Event A', cAx - 38, cAy - r - 10);
+  vctx.fillText('Event B', cBx + 38, cBy - r - 10);
+
+  vctx.font = 'bold 13px sans-serif';
+  vctx.fillStyle = '#b7e4c7';
+  vctx.fillText(onlyA.toFixed(2), cAx - 36, cAy + 5);
+
+  vctx.fillStyle = '#f3d58d';
+  vctx.fillText(pab.toFixed(2), (cAx + cBx) / 2, cAy + 5);
+
+  vctx.fillStyle = '#dcd6ff';
+  vctx.fillText(onlyB.toFixed(2), cBx + 36, cBy + 5);
+
+  vctx.fillStyle = '#cbd5e1';
+  vctx.font = '12px sans-serif';
+  vctx.fillText(`Outside (A∪B)′: ${outsideP.toFixed(2)}`, vennCanvas.width - 115, vennCanvas.height - 32);
+
+  // Update contingency / probability calculation table
+  document.getElementById('vennTableBody').innerHTML = [
+    ['Complement P(A′)', '1 − P(A)', compAP.toFixed(2)],
+    ['Intersection P(A ∩ B)', 'Both A and B', pab.toFixed(2)],
+    ['Union P(A ∪ B)', 'P(A) + P(B) − P(A ∩ B)', unionP.toFixed(2)],
+    ['Conditional P(A | B)', 'P(A ∩ B) / P(B)', condAB]
+  ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><strong>${r[2]}</strong></td></tr>`).join('');
+}
+
+function fact(num) {
+  let res = 1;
+  for (let i = 2; i <= num; i++) res *= i;
+  return res;
+}
+function nPr(n, r) {
+  if (r > n || r < 0) return 0;
+  return Math.round(fact(n) / fact(n - r));
+}
+function nCr(n, r) {
+  if (r > n || r < 0) return 0;
+  return Math.round(fact(n) / (fact(r) * fact(n - r)));
+}
+function binomPMF(n, k, p) {
+  return nCr(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+}
+
+function updateCombinatorics() {
+  const n = parseInt(document.getElementById('combNSlider').value, 10);
+  const rSlider = document.getElementById('combRSlider');
+  rSlider.max = n;
+  let r = Math.min(parseInt(rSlider.value, 10), n);
+  rSlider.value = r;
+  const p = parseFloat(document.getElementById('binPSlider').value);
+
+  document.getElementById('combNVal').textContent = n;
+  document.getElementById('combRVal').textContent = r;
+  document.getElementById('binPVal').textContent = p.toFixed(2);
+
+  const pVal = nPr(n, r);
+  const cVal = nCr(n, r);
+  const bVal = binomPMF(n, r, p);
+  const meanB = n * p;
+  const sdB = Math.sqrt(n * p * (1 - p));
+
+  document.getElementById('nprOut').textContent = pVal.toLocaleString();
+  document.getElementById('ncrOut').textContent = cVal.toLocaleString();
+  document.getElementById('binPkOut').textContent = bVal.toFixed(4);
+  document.getElementById('binMeanSdOut').textContent = `${meanB.toFixed(2)} / ${sdB.toFixed(2)}`;
+
+  const rows = [];
+  for (let k = 0; k <= n; k++) {
+    const ck = nCr(n, k);
+    const pkTerm = Math.pow(p, k);
+    const qnkTerm = Math.pow(1 - p, n - k);
+    const pmf = ck * pkTerm * qnkTerm;
+    const mark = k === r ? ` ◀ k=${r}` : '';
+    rows.push([`${k}${mark}`, ck, pkTerm.toFixed(4), qnkTerm.toFixed(4), `<strong>${pmf.toFixed(4)}</strong>`]);
+  }
+  document.getElementById('binomialDistBody').innerHTML = rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('');
+}
+
+// --- DESCRIPTIVE LABS ---
+const labCanvas = document.getElementById('labCanvas');
+const lctx = labCanvas.getContext('2d');
+let points = [25, 38, 44, 48, 52, 56, 62, 75];
+let dragIndex = -1;
+const pad = 65;
+
+function valToX(v) { return pad + (v / 100) * (labCanvas.width - 2 * pad); }
+function xToVal(x) { return Math.max(0, Math.min(100, ((x - pad) / (labCanvas.width - 2 * pad)) * 100)); }
+function percentile(sortedArr, p) {
+  const idx = (sortedArr.length - 1) * p;
+  const lo = Math.floor(idx), hi = Math.ceil(idx);
+  return lo === hi ? sortedArr[lo] : sortedArr[lo] + (sortedArr[hi] - sortedArr[lo]) * (idx - lo);
+}
+function computeStats(arr) {
+  const s = [...arr].sort((a, b) => a - b);
+  const n = s.length;
+  const mean = s.reduce((a, b) => a + b, 0) / n;
+  const median = percentile(s, 0.5);
+  const sd = Math.sqrt(n > 1 ? s.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / (n - 1) : 0);
+  const iqr = percentile(s, 0.75) - percentile(s, 0.25);
+  return { s, n, mean, median, sd, iqr, q1: percentile(s, 0.25), q3: percentile(s, 0.75) };
+}
+function drawLab() {
+  lctx.clearRect(0, 0, labCanvas.width, labCanvas.height);
+  const st = computeStats(points);
+  const axisY = 190;
+  lctx.fillStyle = 'rgba(157, 141, 241, 0.12)';
+  lctx.fillRect(valToX(Math.max(0, st.mean - st.sd)), 35, Math.max(2, valToX(Math.min(100, st.mean + st.sd)) - valToX(Math.max(0, st.mean - st.sd))), axisY - 35);
+  lctx.strokeStyle = '#475569'; lctx.lineWidth = 2;
+  lctx.beginPath(); lctx.moveTo(pad, axisY); lctx.lineTo(labCanvas.width - pad, axisY); lctx.stroke();
+  for (let t = 0; t <= 100; t += 10) {
+    const x = valToX(t);
+    lctx.beginPath(); lctx.moveTo(x, axisY - 6); lctx.lineTo(x, axisY + 6); lctx.stroke();
+    lctx.fillStyle = '#94a3b8'; lctx.font = '12px sans-serif'; lctx.textAlign = 'center';
+    lctx.fillText(t, x, axisY + 22);
+  }
+  const boxY = 60, boxH = 34;
+  lctx.fillStyle = 'rgba(6, 182, 212, 0.24)'; lctx.strokeStyle = '#5aa9e6';
+  lctx.fillRect(valToX(st.q1), boxY, Math.max(4, valToX(st.q3) - valToX(st.q1)), boxH);
+  lctx.strokeRect(valToX(st.q1), boxY, Math.max(4, valToX(st.q3) - valToX(st.q1)), boxH);
+  lctx.strokeStyle = '#e0a96d'; lctx.lineWidth = 3;
+  lctx.beginPath(); lctx.moveTo(valToX(st.median), boxY - 4); lctx.lineTo(valToX(st.median), boxY + boxH + 4); lctx.stroke();
+  points.forEach((v, idx) => {
+    lctx.beginPath(); lctx.arc(valToX(v), axisY, 10, 0, Math.PI * 2);
+    lctx.fillStyle = idx === dragIndex ? '#d47fa6' : '#52b788'; lctx.fill();
+    lctx.lineWidth = 2; lctx.strokeStyle = '#f8fafc'; lctx.stroke();
+  });
+  document.getElementById('statN').textContent = st.n;
+  document.getElementById('statMean').textContent = st.mean.toFixed(1);
+  document.getElementById('statMedian').textContent = st.median.toFixed(1);
+  document.getElementById('statSD').textContent = `${st.sd.toFixed(1)} / ${st.iqr.toFixed(1)}`;
+  const diff = st.mean - st.median;
+  const badge = document.getElementById('skewBadge');
+  if (Math.abs(diff) < 1.5) badge.textContent = 'Shape: Nearly Symmetric';
+  else if (diff > 0) badge.textContent = 'Shape: Right-Skewed (Mean > Median)';
+  else badge.textContent = 'Shape: Left-Skewed (Mean < Median)';
+}
+labCanvas.addEventListener('mousedown', e => {
+  const r = labCanvas.getBoundingClientRect();
+  const mx = (e.clientX - r.left) * (labCanvas.width / r.width);
+  const my = (e.clientY - r.top) * (labCanvas.height / r.height);
+  for (let i = 0; i < points.length; i++) {
+    if (Math.hypot(mx - valToX(points[i]), my - 190) < 16) { dragIndex = i; return; }
+  }
+  if (Math.abs(my - 190) < 35 && points.length < 24) { points.push(Math.round(xToVal(mx))); drawLab(); }
+});
+labCanvas.addEventListener('mousemove', e => {
+  if (dragIndex === -1) return;
+  const r = labCanvas.getBoundingClientRect();
+  points[dragIndex] = Math.round(xToVal((e.clientX - r.left) * (labCanvas.width / r.width)) * 10) / 10;
+  drawLab();
+});
+window.addEventListener('mouseup', () => { dragIndex = -1; });
+labCanvas.addEventListener('dblclick', e => {
+  if (points.length <= 3) return;
+  const r = labCanvas.getBoundingClientRect();
+  const mx = (e.clientX - r.left) * (labCanvas.width / r.width);
+  for (let i = 0; i < points.length; i++) {
+    if (Math.abs(mx - valToX(points[i])) < 16) { points.splice(i, 1); drawLab(); return; }
+  }
+});
+function resetLab() { points = [25, 38, 44, 48, 52, 56, 62, 75]; drawLab(); }
+function addOutlier() { if (points.length < 24) { points.push(98); drawLab(); } }
+function addLeftOutlier() { if (points.length < 24) { points.push(4); drawLab(); } }
+function generateSymmetric() { points = [20, 30, 40, 45, 55, 60, 70, 80]; drawLab(); }
+function addRandomPoint() { if (points.length < 24) { points.push(Math.floor(Math.random() * 96) + 2); drawLab(); } }
+
+const sampCanvas = document.getElementById('sampCanvas');
+const sctx = sampCanvas.getContext('2d');
+let sampleMeans = [];
+function updateSampleNLabel() { document.getElementById('sampleNVal').textContent = document.getElementById('sampleNSlider').value; }
+function drawSamples(count) {
+  const n = parseInt(document.getElementById('sampleNSlider').value, 10);
+  for (let k = 0; k < count; k++) {
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += 10 + 80 * Math.pow(Math.random(), 2.2);
+    sampleMeans.push(sum / n);
+  }
+  drawSamplesCanvas();
+}
+function clearSamples() { sampleMeans = []; drawSamplesCanvas(); }
+function drawSamplesCanvas() {
+  sctx.clearRect(0, 0, sampCanvas.width, sampCanvas.height);
+  const bins = 24, counts = new Array(bins).fill(0);
+  sampleMeans.forEach(val => {
+    const idx = Math.min(bins - 1, Math.max(0, Math.floor(((val - 10) / 80) * bins)));
+    counts[idx]++;
+  });
+  const maxC = Math.max(1, ...counts), bw = (sampCanvas.width - 100) / bins;
+  counts.forEach((c, i) => {
+    const h = (c / maxC) * 125;
+    sctx.fillStyle = i % 2 === 0 ? '#5aa9e6' : '#9d8df1';
+    sctx.fillRect(50 + i * bw + 2, 160 - h, Math.max(4, bw - 4), h);
+  });
+  document.getElementById('sampCount').textContent = sampleMeans.length;
+  if (sampleMeans.length > 0) {
+    const gm = sampleMeans.reduce((a, b) => a + b, 0) / sampleMeans.length;
+    const v = sampleMeans.length > 1 ? sampleMeans.reduce((acc, x) => acc + Math.pow(x - gm, 2), 0) / (sampleMeans.length - 1) : 0;
+    document.getElementById('sampGrandMean').textContent = gm.toFixed(1);
+    document.getElementById('sampSE').textContent = Math.sqrt(v).toFixed(2);
+  } else {
+    document.getElementById('sampGrandMean').textContent = '—';
+    document.getElementById('sampSE').textContent = '—';
+  }
+}
+
+// --- GAME 1: BELL CURVE PROBABILITY QUEST ---
+const bellCanvas = document.getElementById('bellCanvas');
+const bctx = bellCanvas.getContext('2d');
+let draggingBellHandle = null;
+
+function normalPDF(x, mu, sd) { return (1 / (sd * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mu) / sd, 2)); }
+function erf(x) {
+  const sign = x >= 0 ? 1 : -1; x = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return sign * y;
+}
+function normalCDF(x, mu, sd) { return 0.5 * (1 + erf((x - mu) / (sd * Math.sqrt(2)))); }
+function bellValToX(v) { const minX = 10, maxX = 190, padB = 60; return padB + ((v - minX) / (maxX - minX)) * (bellCanvas.width - 2 * padB); }
+function bellXToVal(px) { const minX = 10, maxX = 190, padB = 60; return Math.max(minX, Math.min(maxX, Math.round((minX + ((px - padB) / (bellCanvas.width - 2 * padB)) * (maxX - minX)) * 2) / 2)); }
+
+function onMuSdChange() {
+  const mu = parseFloat(document.getElementById('muSlider').value);
+  const sd = parseFloat(document.getElementById('sdSlider').value);
+  const oldMu = parseFloat(document.getElementById('muVal').textContent) || 100;
+  const oldSd = parseFloat(document.getElementById('sdVal').textContent) || 15;
+  const z1 = (parseFloat(document.getElementById('x1Slider').value) - oldMu) / oldSd;
+  const z2 = (parseFloat(document.getElementById('x2Slider').value) - oldMu) / oldSd;
+  document.getElementById('x1Slider').value = Math.max(10, Math.min(190, Math.round((mu + z1 * sd) * 2) / 2));
+  document.getElementById('x2Slider').value = Math.max(10, Math.min(190, Math.round((mu + z2 * sd) * 2) / 2));
+  drawBell();
+}
+
+function snapBellPreset(type) {
+  const mu = parseFloat(document.getElementById('muSlider').value);
+  const sd = parseFloat(document.getElementById('sdSlider').value);
+  let x1 = mu - sd, x2 = mu + sd;
+  if (type === 'pm1') { x1 = mu - sd; x2 = mu + sd; }
+  else if (type === 'pm2') { x1 = mu - 2 * sd; x2 = mu + 2 * sd; }
+  else if (type === 'pm3') { x1 = mu - 3 * sd; x2 = mu + 3 * sd; }
+  else if (type === 'half2') { x1 = mu; x2 = mu + 2 * sd; }
+  else if (type === 'left1') { x1 = 10; x2 = mu - sd; }
+  else if (type === 'left2') { x1 = 10; x2 = mu - 2 * sd; }
+  document.getElementById('x1Slider').value = Math.max(10, Math.min(190, x1));
+  document.getElementById('x2Slider').value = Math.max(10, Math.min(190, x2));
+  drawBell();
+}
+
+function getEmpiricalApproxText(z1, z2) {
+  const eps = 0.08;
+  if (Math.abs(z1 + 1) < eps && Math.abs(z2 - 1) < eps) return '68% (μ ± 1σ)';
+  if (Math.abs(z1 + 2) < eps && Math.abs(z2 - 2) < eps) return '95% (μ ± 2σ)';
+  if (Math.abs(z1 + 3) < eps && Math.abs(z2 - 3) < eps) return '99.7% (μ ± 3σ)';
+  if (Math.abs(z1) < eps && Math.abs(z2 - 1) < eps) return '34% (Half of 68%)';
+  if (Math.abs(z1) < eps && Math.abs(z2 - 2) < eps) return '47.5% (Half of 95%)';
+  if (z1 <= -3.5 && Math.abs(z2 + 1) < eps) return '16% (Left Tail < μ − 1σ)';
+  if (z1 <= -3.5 && Math.abs(z2 + 2) < eps) return '2.5% (Left Tail < μ − 2σ)';
+  return 'Custom Interval';
+}
+
+function drawBell() {
+  const mu = parseFloat(document.getElementById('muSlider').value);
+  const sd = parseFloat(document.getElementById('sdSlider').value);
+  let x1 = parseFloat(document.getElementById('x1Slider').value);
+  let x2 = parseFloat(document.getElementById('x2Slider').value);
+  if (x1 > x2) [x1, x2] = [x2, x1];
+
+  document.getElementById('muVal').textContent = mu;
+  document.getElementById('sdVal').textContent = sd;
+  document.getElementById('x1Val').textContent = x1.toFixed(1).replace(/\.0$/, '');
+  document.getElementById('x2Val').textContent = x2.toFixed(1).replace(/\.0$/, '');
+
+  const z1 = (x1 - mu) / sd;
+  const z2 = (x2 - mu) / sd;
+  document.getElementById('z1Readout').textContent = (z1 >= 0 ? '+' : '') + z1.toFixed(2);
+  document.getElementById('z2Readout').textContent = (z2 >= 0 ? '+' : '') + z2.toFixed(2);
+  document.getElementById('empApproxReadout').textContent = getEmpiricalApproxText(z1, z2);
+
+  bctx.clearRect(0, 0, bellCanvas.width, bellCanvas.height);
+  const minX = 10, maxX = 190, baseY = 230, peakH = 175, maxP = normalPDF(mu, mu, sd);
+  const mx = v => bellValToX(v);
+  const my = y => baseY - (y / maxP) * peakH;
+
+  bctx.strokeStyle = '#475569'; bctx.lineWidth = 2;
+  bctx.beginPath(); bctx.moveTo(mx(minX), baseY); bctx.lineTo(mx(maxX), baseY); bctx.stroke();
+
+  for (let k = -3; k <= 3; k++) {
+    const xv = mu + k * sd;
+    if (xv >= minX && xv <= maxX) {
+      const px = mx(xv);
+      bctx.strokeStyle = k === 0 ? 'rgba(233, 196, 106, 0.65)' : 'rgba(148, 163, 184, 0.35)';
+      bctx.setLineDash(k === 0 ? [5, 4] : [3, 4]);
+      bctx.beginPath(); bctx.moveTo(px, baseY); bctx.lineTo(px, my(normalPDF(xv, mu, sd))); bctx.stroke();
+      bctx.setLineDash([]);
+      bctx.fillStyle = k === 0 ? '#e9c46a' : '#94a3b8';
+      bctx.font = k === 0 ? 'bold 12px sans-serif' : '11px sans-serif';
+      bctx.textAlign = 'center';
+      bctx.fillText(k === 0 ? `μ=${mu}` : (k > 0 ? `+${k}σ` : `${k}σ`), px, baseY + 18);
+      bctx.fillStyle = '#64748b'; bctx.font = '10px sans-serif';
+      bctx.fillText(xv.toFixed(0), px, baseY + 33);
+    }
+  }
+
+  const grad = bctx.createLinearGradient(0, baseY - peakH, 0, baseY);
+  grad.addColorStop(0, 'rgba(82, 183, 136, 0.48)');
+  grad.addColorStop(1, 'rgba(90, 169, 230, 0.16)');
+  bctx.fillStyle = grad;
+  bctx.beginPath(); bctx.moveTo(mx(x1), baseY);
+  for (let v = x1; v <= x2; v += 0.4) bctx.lineTo(mx(v), my(normalPDF(v, mu, sd)));
+  bctx.lineTo(mx(x2), baseY); bctx.closePath(); bctx.fill();
+
+  bctx.strokeStyle = '#5aa9e6'; bctx.lineWidth = 3.2;
+  bctx.beginPath();
+  for (let v = minX; v <= maxX; v += 0.4) {
+    const px = mx(v), py = my(normalPDF(v, mu, sd));
+    if (v === minX) bctx.moveTo(px, py); else bctx.lineTo(px, py);
+  }
+  bctx.stroke();
+
+  [{ val: x1, color: '#e0a96d', label: `X₁=${x1}` }, { val: x2, color: '#d47fa6', label: `X₂=${x2}` }].forEach(h => {
+    const hx = mx(h.val), hy = my(normalPDF(h.val, mu, sd));
+    bctx.strokeStyle = h.color; bctx.lineWidth = 2.5;
+    bctx.beginPath(); bctx.moveTo(hx, baseY); bctx.lineTo(hx, Math.min(hy, baseY - 28)); bctx.stroke();
+    bctx.beginPath(); bctx.arc(hx, baseY - 14, 9, 0, Math.PI * 2);
+    bctx.fillStyle = h.color; bctx.fill(); bctx.strokeStyle = '#ffffff'; bctx.lineWidth = 2; bctx.stroke();
+    bctx.fillStyle = h.color; bctx.font = 'bold 12px sans-serif'; bctx.textAlign = 'center';
+    bctx.fillText(h.label, hx, Math.max(20, Math.min(hy - 10, baseY - 36)));
+  });
+
+  document.getElementById('probVal').textContent = ((normalCDF(x2, mu, sd) - normalCDF(x1, mu, sd)) * 100).toFixed(2) + '%';
+}
+
+bellCanvas.addEventListener('mousedown', e => {
+  const r = bellCanvas.getBoundingClientRect();
+  const mx = (e.clientX - r.left) * (bellCanvas.width / r.width);
+  const x1px = bellValToX(parseFloat(document.getElementById('x1Slider').value));
+  const x2px = bellValToX(parseFloat(document.getElementById('x2Slider').value));
+  draggingBellHandle = Math.abs(mx - x1px) <= Math.abs(mx - x2px) ? 'x1' : 'x2';
+  document.getElementById(draggingBellHandle + 'Slider').value = bellXToVal(mx);
+  drawBell();
+});
+bellCanvas.addEventListener('mousemove', e => {
+  if (!draggingBellHandle) return;
+  const r = bellCanvas.getBoundingClientRect();
+  document.getElementById(draggingBellHandle + 'Slider').value = bellXToVal((e.clientX - r.left) * (bellCanvas.width / r.width));
+  drawBell();
+});
+window.addEventListener('mouseup', () => { draggingBellHandle = null; });
+
+let arcadeTotal = 0;
+let gScores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 };
+
+function addArcadePoints(gameId, pts) {
+  gScores[gameId] += pts;
+  arcadeTotal += pts;
+  document.getElementById('totalArcadeScore').textContent = `Total Arcade XP: ${arcadeTotal}`;
+  const badge = document.getElementById(`g${gameId}ScoreBadge`);
+  if (badge) badge.textContent = `Game ${gameId} Score: ${gScores[gameId]}`;
+  if (gameId === 6) document.getElementById('blitzScoreBadge').textContent = `Game 6 Score: ${gScores[6]}`;
+}
+
+function switchGame(num) {
+  for (let i = 1; i <= 7; i++) {
+    const box = document.getElementById('game-box-' + i);
+    const btn = document.getElementById('gbtn-' + i);
+    if (box) box.style.display = (i === num) ? 'block' : 'none';
+    if (btn) btn.className = (i === num) ? 'action emerald' : 'action ghost';
+  }
+  if (num === 1) drawBell();
+  if (num === 5) renderHistRound();
+}
+
+const questMissions = [
+  { target: 95.45, title: 'Mission 1 of 6: Match ~95.45% (μ ± 2σ Symmetric Interval)', desc: 'Set X₁ = μ − 2σ and X₂ = μ + 2σ so the shaded probability is ~95.45%.' },
+  { target: 68.27, title: 'Mission 2 of 6: Match ~68.27% (μ ± 1σ Symmetric Interval)', desc: 'Set X₁ = μ − σ and X₂ = μ + σ to capture the middle 68.27%.' },
+  { target: 47.72, title: 'Mission 3 of 6: Half-Bell Area ~47.5% (Mean to +2σ)', desc: 'Set X₁ = μ and X₂ = μ + 2σ to shade half of the 95% interval (~47.5%–47.7%).' },
+  { target: 15.87, title: 'Mission 4 of 6: Left Lower Tail ~16% (Below μ − 1σ)', desc: 'Slide X₁ to 10 and set X₂ = μ − 1σ to capture the lower ~16% tail.' },
+  { target: 2.28,  title: 'Mission 5 of 6: Extreme Left Tail ~2.5% (Below μ − 2σ)', desc: 'Slide X₁ to 10 and set X₂ = μ − 2σ to capture the extreme lower ~2.3%–2.5% tail.' },
+  { target: 99.73, title: 'Mission 6 of 6: Match ~99.73% (μ ± 3σ Nearly All Data)', desc: 'Set X₁ = μ − 3σ and X₂ = μ + 3σ to cover 99.73% of the bell curve.' }
+];
+let qPointer = 0, questTarget = questMissions[0].target;
+
+function newQuestChallenge() {
+  qPointer = (qPointer + 1) % questMissions.length;
+  const mObj = questMissions[qPointer];
+  questTarget = mObj.target;
+  document.getElementById('questTargetLabel').textContent = mObj.title;
+  document.getElementById('questPrompt').textContent = mObj.desc;
+  document.getElementById('questStatus').textContent = '';
+}
+
+function checkQuest() {
+  const cur = parseFloat(document.getElementById('probVal').textContent);
+  const st = document.getElementById('questStatus');
+  if (Math.abs(cur - questTarget) <= 1.8) {
+    st.textContent = `Mission Accomplished! Shaded probability is ${cur}% (Target: ~${questTarget}%). +20 XP!`;
+    st.style.color = '#74c69d';
+    addArcadePoints(1, 20);
+  } else {
+    st.textContent = `Current shaded probability is ${cur}%, target is ~${questTarget}%. Drag X₁/X₂ or use Quick Snap buttons!`;
+    st.style.color = '#e9c46a';
+  }
+}
+
+// Game 2
+const outlierScenarios = [
+  { data: [5, 7, 8, 9, 10, 11, 12, 13, 14, 30], outliers: [30], explain: 'Q₁ = 8, Q₃ = 13 → IQR = 5 → Fences: [0.5, 20.5]. Only 30 > 20.5 is an outlier.' },
+  { data: [2, 3, 3, 3, 4, 5, 6, 9, 15, 20], outliers: [20], explain: 'Q₁ = 3, Q₃ = 9 → IQR = 6 → Fences: [−6, 18]. Only 20 > 18 is an outlier.' },
+  { data: [1, 18, 20, 21, 22, 23, 24, 25, 27, 45], outliers: [1, 45], explain: 'Q₁ = 20, Q₃ = 25 → IQR = 5 → Fences: [12.5, 32.5]. Both 1 and 45 are outliers!' },
+  { data: [10, 12, 14, 15, 16, 17, 18, 20, 22, 24], outliers: [], explain: 'Q₁ = 14, Q₃ = 20 → IQR = 6 → Fences: [5, 29]. No outliers.' }
+];
+let outIdx = 0, selectedOutliers = new Set(), noneSelected = false;
+
+function renderOutlierRound() {
+  const sc = outlierScenarios[outIdx % outlierScenarios.length];
+  selectedOutliers.clear(); noneSelected = false;
+  document.getElementById('outlierDatasetBox').textContent = `Sorted Dataset (n = ${sc.data.length}):   ${sc.data.join(' ,  ')}`;
+  document.getElementById('outlierFeedback').textContent = '';
+  const row = document.getElementById('outlierButtonsRow');
+  row.innerHTML = '';
+  sc.data.forEach(val => {
+    const btn = document.createElement('button');
+    btn.className = 'action ghost'; btn.textContent = val;
+    btn.onclick = () => { noneSelected = false; if (selectedOutliers.has(val)) selectedOutliers.delete(val); else selectedOutliers.add(val); updateOutlierBtnStyles(); };
+    row.appendChild(btn);
+  });
+  const noneBtn = document.createElement('button');
+  noneBtn.className = 'action ghost'; noneBtn.textContent = 'No Outliers';
+  noneBtn.onclick = () => { selectedOutliers.clear(); noneSelected = !noneSelected; updateOutlierBtnStyles(); };
+  row.appendChild(noneBtn);
+}
+function updateOutlierBtnStyles() {
+  const sc = outlierScenarios[outIdx % outlierScenarios.length];
+  const btns = document.getElementById('outlierButtonsRow').querySelectorAll('button');
+  btns.forEach((b, idx) => {
+    if (idx < sc.data.length) b.className = selectedOutliers.has(sc.data[idx]) ? 'action pink' : 'action ghost';
+    else b.className = noneSelected ? 'action emerald' : 'action ghost';
+  });
+}
+function submitOutlierHunt() {
+  const sc = outlierScenarios[outIdx % outlierScenarios.length];
+  const fb = document.getElementById('outlierFeedback');
+  const chosenArr = Array.from(selectedOutliers).sort((a, b) => a - b);
+  const targetArr = [...sc.outliers].sort((a, b) => a - b);
+  const ok = (targetArr.length === 0 && noneSelected) || (targetArr.length > 0 && !noneSelected && JSON.stringify(chosenArr) === JSON.stringify(targetArr));
+  if (ok) { fb.textContent = `Spot on! (+15 XP) — ${sc.explain}`; fb.style.color = '#74c69d'; addArcadePoints(2, 15); }
+  else { fb.textContent = 'Check Q₁, Q₃, IQR = Q₃ − Q₁, and fences [Q₁ − 1.5·IQR, Q₃ + 1.5·IQR].'; fb.style.color = '#e9c46a'; }
+}
+function nextOutlierRound() { outIdx++; renderOutlierRound(); }
+
+// Game 3
+const linTransRounds = [
+  { q: 'X has Mean = 10 and SD = 4. If Y = −3X + 4, what is SD(Y)?', opts: ['−12', '12', '16', '−8'], ans: 1, sol: 'SD(Y) = |−3| × 4 = 12.' },
+  { q: 'X has Variance = 9. If Y = 4X − 7, what is Variance(Y)?', opts: ['36', '137', '144', '29'], ans: 2, sol: 'Var(Y) = 4² × 9 = 144.' },
+  { q: 'X has P₂₅ = 3 and P₇₅ = 8. If Y = −4X + 10, what is P₂₅(Y)?', opts: ['−2', '−22', '−42', '22'], ans: 1, sol: 'P₂₅(Y) = −4(8) + 10 = −22.' }
+];
+let ltIdx = 0;
+function renderLinTransRound() {
+  const r = linTransRounds[ltIdx % linTransRounds.length];
+  document.getElementById('linTransPromptBox').textContent = r.q;
+  document.getElementById('linTransFeedback').textContent = '';
+  const box = document.getElementById('linTransChoices'); box.innerHTML = '';
+  r.opts.forEach((opt, i) => {
+    const btn = document.createElement('button'); btn.className = 'ws-opt';
+    btn.innerHTML = `<span class="circle-let">${['A','B','C','D'][i]}</span><span>${opt}</span>`;
+    btn.onclick = () => {
+      const fb = document.getElementById('linTransFeedback');
+      if (i === r.ans) { btn.classList.add('correct'); fb.textContent = `Correct! (+15 XP) — ${r.sol}`; fb.style.color = '#74c69d'; addArcadePoints(3, 15); setTimeout(() => { ltIdx++; renderLinTransRound(); }, 1200); }
+      else { btn.classList.add('wrong'); fb.textContent = 'Check |a|, a², and order reversal when a < 0.'; fb.style.color = '#d47fa6'; }
+    };
+    box.appendChild(btn);
+  });
+}
+
+// Game 4
+const groupedRounds = [
+  { q: 'Gapped classes: 1–5, 6–10, 11–15, 16–20. For class 6–10, what are L and h?', opts: ['L = 6, h = 4', 'L = 5.5, h = 5', 'L = 5.5, h = 4', 'L = 6, h = 5'], ans: 1, sol: 'Real boundaries [5.5, 10.5] → L = 5.5, h = 5.' },
+  { q: 'Grouped frequencies (N = 30): 0–10 (f=2), 10–20 (f=5), 20–30 (f=11), 30–40 (f=8), 40–50 (f=4). Median class?', opts: ['10–20', '20–30', '30–40', '40–50'], ans: 1, sol: 'N/2 = 15 falls in 20–30 (cf = 18).' }
+];
+let ggIdx = 0;
+function renderGroupedRound() {
+  const r = groupedRounds[ggIdx % groupedRounds.length];
+  document.getElementById('groupedGameBox').textContent = r.q;
+  document.getElementById('groupedGameFeedback').textContent = '';
+  const box = document.getElementById('groupedGameChoices'); box.innerHTML = '';
+  r.opts.forEach((opt, i) => {
+    const btn = document.createElement('button'); btn.className = 'ws-opt';
+    btn.innerHTML = `<span class="circle-let">${['A','B','C','D'][i]}</span><span>${opt}</span>`;
+    btn.onclick = () => {
+      const fb = document.getElementById('groupedGameFeedback');
+      if (i === r.ans) { btn.classList.add('correct'); fb.textContent = `Excellent! (+15 XP) — ${r.sol}`; fb.style.color = '#74c69d'; addArcadePoints(4, 15); setTimeout(() => { ggIdx++; renderGroupedRound(); }, 1200); }
+      else { btn.classList.add('wrong'); fb.textContent = 'Check real boundaries (±0.5) and cf ≥ N/2.'; fb.style.color = '#d47fa6'; }
+    };
+    box.appendChild(btn);
+  });
+}
+
+// Game 5
+const histRounds = [
+  { bars: [42, 34, 24, 15, 9, 5, 3, 2], q: 'Long right tail: which relationship holds?', opts: ['Right-Skewed: Mean > Median', 'Left-Skewed: Mean < Median', 'Symmetric: Mean = Median', 'Uniform'], ans: 0, sol: 'Right tail pulls Mean > Median.' },
+  { bars: [2, 3, 5, 10, 16, 25, 35, 44], q: 'Long left tail: what is the shape?', opts: ['Right-Skewed', 'Left-Skewed', 'Symmetric', 'Uniform'], ans: 1, sol: 'Left tail indicates left skew.' }
+];
+let histIdx = 0;
+function renderHistRound() {
+  const r = histRounds[histIdx % histRounds.length];
+  const c = document.getElementById('histGameCanvas'); if (!c) return;
+  const ctx = c.getContext('2d'); ctx.clearRect(0, 0, c.width, c.height);
+  const padX = 90, baseY = 170, maxH = 130, maxVal = Math.max(...r.bars), bw = (c.width - 2 * padX) / r.bars.length;
+  ctx.strokeStyle = '#475569'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(padX, baseY); ctx.lineTo(c.width - padX, baseY); ctx.stroke();
+  r.bars.forEach((val, idx) => {
+    const h = (val / maxVal) * maxH;
+    ctx.fillStyle = idx % 2 === 0 ? '#5aa9e6' : '#52b788';
+    ctx.fillRect(padX + idx * bw + 6, baseY - h, bw - 12, h);
+  });
+  document.getElementById('histGameQuestion').textContent = r.q;
+  document.getElementById('histGameFeedback').textContent = '';
+  const box = document.getElementById('histGameChoices'); box.innerHTML = '';
+  r.opts.forEach((opt, i) => {
+    const btn = document.createElement('button'); btn.className = 'ws-opt';
+    btn.innerHTML = `<span class="circle-let">${['A','B','C','D'][i]}</span><span>${opt}</span>`;
+    btn.onclick = () => {
+      const fb = document.getElementById('histGameFeedback');
+      if (i === r.ans) { btn.classList.add('correct'); fb.textContent = `Correct! (+15 XP) — ${r.sol}`; fb.style.color = '#74c69d'; addArcadePoints(5, 15); setTimeout(() => { histIdx++; renderHistRound(); }, 1200); }
+      else { btn.classList.add('wrong'); fb.textContent = 'Look at which side has the longer tail.'; fb.style.color = '#d47fa6'; }
+    };
+    box.appendChild(btn);
+  });
+}
+
+// Game 6
+const blitzRounds = [
+  { q: 'Mean = 62, Median = 51. Shape?', opts: ['Right-Skewed', 'Left-Skewed', 'Symmetric'], ans: 0 },
+  { q: 'If P(A) = 0.35, what is P(A′)?', opts: ['0.65', '0.35', '1.35'], ans: 0 },
+  { q: 'Order matters when arranging runners for medals. Use:', opts: ['Permutation (ⁿPᵣ)', 'Combination (ⁿCᵣ)', 'Complement'], ans: 0 }
+];
+let bIdx = 0, blitzStreak = 0;
+function renderBlitz() {
+  const r = blitzRounds[bIdx % blitzRounds.length];
+  document.getElementById('blitzPrompt').textContent = r.q;
+  document.getElementById('blitzFeedback').textContent = '';
+  const box = document.getElementById('blitzChoices'); box.innerHTML = '';
+  r.opts.forEach((o, i) => {
+    const btn = document.createElement('button'); btn.className = 'action ghost'; btn.textContent = o;
+    btn.onclick = () => {
+      const fb = document.getElementById('blitzFeedback');
+      if (i === r.ans) {
+        blitzStreak++;
+        const bonus = blitzStreak >= 3 ? 15 : 10;
+        document.getElementById('blitzStreakBadge').textContent = `Streak: ${blitzStreak} 🔥`;
+        addArcadePoints(6, bonus);
+        fb.textContent = `+${bonus} XP!`; fb.style.color = '#74c69d';
+        setTimeout(() => { bIdx++; renderBlitz(); }, 650);
+      } else {
+        blitzStreak = 0;
+        document.getElementById('blitzStreakBadge').textContent = 'Streak: 0 🔥';
+        fb.textContent = 'Try again!'; fb.style.color = '#d47fa6';
+      }
+    };
+    box.appendChild(btn);
+  });
+}
+
+// Game 7: Probability & Binomial Quest
+const probRounds = [
+  { q: 'If P(A) = 0.5, P(B) = 0.4, and P(A ∩ B) = 0.2, what is P(A ∪ B)?', opts: ['0.70', '0.90', '0.20', '0.10'], ans: 0, sol: 'P(A ∪ B) = 0.5 + 0.4 − 0.2 = 0.70.' },
+  { q: 'Given P(A ∩ B) = 0.15 and P(B) = 0.30, what is P(A | B)?', opts: ['0.45', '0.50', '0.045', '0.15'], ans: 1, sol: 'P(A | B) = 0.15 / 0.30 = 0.50.' },
+  { q: 'How many combinations are there in ⁵C₂?', opts: ['10', '20', '25', '5'], ans: 0, sol: '⁵C₂ = (5 × 4) / (2 × 1) = 10.' },
+  { q: 'Binomial with n = 3, p = 0.5: what is P(X = 2) successes?', opts: ['0.125', '0.375', '0.500', '0.250'], ans: 1, sol: '³C₂ (0.5)² (0.5)¹ = 3 × 0.125 = 0.375.' }
+];
+let pgIdx = 0;
+function renderProbGameRound() {
+  const r = probRounds[pgIdx % probRounds.length];
+  document.getElementById('probGameBox').textContent = r.q;
+  document.getElementById('probGameFeedback').textContent = '';
+  const box = document.getElementById('probGameChoices'); box.innerHTML = '';
+  r.opts.forEach((opt, i) => {
+    const btn = document.createElement('button'); btn.className = 'ws-opt';
+    btn.innerHTML = `<span class="circle-let">${['A','B','C','D'][i]}</span><span>${opt}</span>`;
+    btn.onclick = () => {
+      const fb = document.getElementById('probGameFeedback');
+      if (i === r.ans) {
+        btn.classList.add('correct');
+        fb.textContent = `Correct! (+20 XP) — ${r.sol}`;
+        fb.style.color = '#74c69d';
+        addArcadePoints(7, 20);
+        setTimeout(() => { pgIdx++; renderProbGameRound(); }, 1250);
+      } else {
+        btn.classList.add('wrong');
+        fb.textContent = 'Check the probability / counting / binomial formula and try again!';
+        fb.style.color = '#d47fa6';
+      }
+    };
+    box.appendChild(btn);
+  });
+}
+
+// Init
+renderFormulas();
+renderSummaries();
+renderWorksheetList();
+drawVenn();
+updateCombinatorics();
+drawLab();
+drawSamplesCanvas();
+drawBell();
+renderOutlierRound();
+renderLinTransRound();
+renderGroupedRound();
+renderHistRound();
+renderBlitz();
+renderProbGameRound();
+</script>
+</body>
+</html>
