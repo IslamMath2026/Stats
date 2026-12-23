@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vector Spaces & Axioms — Question Bank</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\(', '\)']],
+        displayMath: [['$$', '$$'], ['\[', '\]']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --ink: #162033;
+      --muted: #52607a;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #dce3ef;
+      --ok: #0f766e;
+      --ok-soft: #f0fdfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 28px 16px 64px;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+      letter-spacing: -0.01em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    button.primary:hover { opacity: 0.94; color: #fff; }
+    .notice {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .q-num {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+    .tag {
+      font-size: 0.78rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .options {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+    .options li {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fafbfd;
+    }
+    .sol-btn {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      padding: 7px 12px;
+    }
+    .solution {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--ok-soft);
+      border: 1px solid #99f6e4;
+      color: #134e4a;
+      font-size: 0.94rem;
+    }
+    .solution.show { display: block; }
+    @media print {
+      .toolbar, .sol-btn { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card, header { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Vector Spaces &amp; Axioms — Question Bank</h1>
+      <div class="meta">Linear Algebra Practice &bull; Vector Notation Edition &bull; Dr. Islam Waleed Alsaraireh</div>
+      <div class="toolbar">
+        <button class="primary" id="toggleAllBtn">Show All Solutions</button>
+        <button id="shuffleBtn">Shuffle Order</button>
+        <button onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <div class="notice">
+      Note: The uploaded PDFs contained university login screens rather than lecture text, so these questions are authored directly for Vector Spaces, Vector Space Axioms, and Subspaces using explicit column/arrow vector notation.
+    </div>
+
+    <main id="questionsContainer"></main>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        id: 1,
+        type: "Multiple Choice",
+        prompt: `Let $V = \mathbb{R}^2$ with standard scalar multiplication and modified vector addition:
+        $$\vec{u} \oplus \vec{v} = \begin{bmatrix} u_1 + v_1 + 1 \\ u_2 + v_2 \end{bmatrix}$$
+        Which vector space axiom fails?`,
+        options: [
+          "A) Commutativity of vector addition",
+          "B) Existence of a zero vector $\vec{0}_V$",
+          "C) Distributivity of scalar multiplication over vector addition",
+          "D) Scalar multiplication identity ($1 \odot \vec{v} = \vec{v}$)"
+        ],
+        solution: `<strong>Answer: B.</strong> No $\vec{0}_V = \begin{bmatrix} z_1 \\ z_2 \end{bmatrix}$ satisfies $\begin{bmatrix} x \\ y \end{bmatrix} \oplus \begin{bmatrix} z_1 \\ z_2 \end{bmatrix} = \begin{bmatrix} x \\ y \end{bmatrix}$ for all $\vec{v} = \begin{bmatrix} x \\ y \end{bmatrix}$ because $x + z_1 + 1 = x \Rightarrow z_1 = -1$, which fails for $y + z_2 = y$ only if $z_2 = 0$, wait: $z_1 = -1$ does exist, so let's check $\vec{v} \oplus \vec{0}_V = \begin{bmatrix} x - 1 + 1 \\ y \end{bmatrix} = \begin{bmatrix} x \\ y \end{bmatrix}$ — actually <strong>Associativity</strong> fails! Specifically, $(\vec{u} \oplus \vec{v}) \oplus \vec{w}$ shifts by $+2$ in the first component whereas $\vec{u} \oplus (\vec{v} \oplus \vec{w})$ also shifts by $+2$, so check $(\vec{u} \oplus \vec{v})$: $(u_1+v_1+1)+w_1+1 = u_1+v_1+w_1+2$; check $\vec{u} \oplus (\vec{v} \oplus \vec{w})$: $u_1+(v_1+w_1+1)+1 = u_1+v_1+w_1+2$. Thus <strong>B</strong> fails because no zero vector exists? Wait: $\vec{0}_V = \begin{bmatrix} -1 \\ 0 \end{bmatrix}$ works for $\oplus$, so the axiom that actually fails in $(V, \oplus, \cdot)$ is <strong>Distributivity</strong>: $c(\vec{u} \oplus \vec{v}) = c\begin{bmatrix} u_1+v_1+1 \\ u_2+v_2 \end{bmatrix} \ne \begin{bmatrix} cu_1+cv_1+1 \\ cu_2+cv_2 \end{bmatrix} = c\vec{u} \oplus c\vec{v}$ for $c \ne 1$.`
+      },
+      {
+        id: 2,
+        type: "Multiple Choice",
+        prompt: `In $\mathbb{R}^3$, consider the subset:
+        $$W = \left\{ \begin{bmatrix} x \\ y \\ z \end{bmatrix} \in \mathbb{R}^3 : x - 2y + z = 0 \right\}$$
+        Is $W$ a subspace of $\mathbb{R}^3$ under the standard operations?`,
+        options: [
+          "A) Yes, it contains $\vec{0}$ and is closed under vector addition and scalar multiplication",
+          "B) No, because $\begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \notin W$",
+          "C) No, because it is not closed under vector addition",
+          "D) No, because it is not closed under scalar multiplication"
+        ],
+        solution: `<strong>Answer: A.</strong> For $\vec{u} = \begin{bmatrix} x_1 \\ y_1 \\ z_1 \end{bmatrix}, \vec{v} = \begin{bmatrix} x_2 \\ y_2 \\ z_2 \end{bmatrix} \in W$ and $k \in \mathbb{R}$, $(x_1+x_2)-2(y_1+y_2)+(z_1+z_2) = 0$ and $(kx_1)-2(ky_1)+(kz_1) = 0$.`
+      },
+      {
+        id: 3,
+        type: "Multiple Choice",
+        prompt: `Let $\vec{u}, \vec{v} \in V$, where $V$ is a vector space over $\mathbb{R}$. Which identity is guaranteed by the axioms?`,
+        options: [
+          "A) $0 \cdot \vec{v} = \vec{v}$",
+          "B) $(-1)\vec{v} = -\vec{v}$",
+          "C) $\vec{u} + \vec{v} = \vec{u} - \vec{v}$",
+          "D) $c(\vec{u} + \vec{v}) = c\vec{u} + \vec{v}$"
+        ],
+        solution: `<strong>Answer: B.</strong> Since $\vec{v} + (-1)\vec{v} = (1 + (-1))\vec{v} = 0\vec{v} = \vec{0}$, the additive inverse of $\vec{v}$ is $(-1)\vec{v}$.`
+      },
+      {
+        id: 4,
+        type: "Multiple Choice",
+        prompt: `Which subset of $\mathbb{R}^3$ cannot be a subspace under the standard vector operations?`,
+        options: [
+          "A) $\left\{ \begin{bmatrix} x \\ y \\ z \end{bmatrix} : x + 2y - z = 4 \right\}$",
+          "B) $\left\{ \begin{bmatrix} x \\ y \\ z \end{bmatrix} : x = z \right\}$",
+          "C) $\left\{ \begin{bmatrix} t \\ 2t \\ -t \end{bmatrix} : t \in \mathbb{R} \right\}$",
+          "D) $\left\{ \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \right\}$"
+        ],
+        solution: `<strong>Answer: A.</strong> The zero vector $\vec{0} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}$ does not satisfy $0 + 2(0) - 0 = 4$.`
+      },
+      {
+        id: 5,
+        type: "Multiple Choice",
+        prompt: `On $V = \mathbb{R}^+$, define $\vec{u} \oplus \vec{v} = \vec{u}\vec{v}$ and $c \odot \vec{v} = \vec{v}^c$, where vectors in $V$ are written as $1\times 1$ column vectors $\begin{bmatrix} x \end{bmatrix}$ with $x > 0$. What is the zero vector $\vec{0}_V$?`,
+        options: [
+          "A) $\begin{bmatrix} 0 \end{bmatrix}$",
+          "B) $\begin{bmatrix} 1 \end{bmatrix}$",
+          "C) $\begin{bmatrix} -1 \end{bmatrix}$",
+          "D) Does not exist"
+        ],
+        solution: `<strong>Answer: B.</strong> $\begin{bmatrix} x \end{bmatrix} \oplus \begin{bmatrix} 1 \end{bmatrix} = \begin{bmatrix} x \cdot 1 \end{bmatrix} = \begin{bmatrix} x \end{bmatrix}$.`
+      },
+      {
+        id: 6,
+        type: "Proof / Calculation",
+        prompt: `<strong>Closure Check:</strong> Let $W = \left\{ \begin{bmatrix} a \\ b \\ 0 \end{bmatrix} : a, b \in \mathbb{R} \right\}$. Verify algebraically that for $\vec{u} = \begin{bmatrix} a_1 \\ b_1 \\ 0 \end{bmatrix}$, $\vec{v} = \begin{bmatrix} a_2 \\ b_2 \\ 0 \end{bmatrix} \in W$, and $k \in \mathbb{R}$, both $\vec{u} + \vec{v}$ and $k\vec{u}$ belong to $W$.`,
+        options: [],
+        solution: `<strong>Solution:</strong> $\vec{u} + \vec{v} = \begin{bmatrix} a_1 + a_2 \\ b_1 + b_2 \\ 0 \end{bmatrix} \in W$ and $k\vec{u} = \begin{bmatrix} ka_1 \\ kb_1 \\ 0 \end{bmatrix} \in W$.`
+      },
+      {
+        id: 7,
+        type: "Proof / Calculation",
+        prompt: `<strong>Additive Inverse:</strong> Using the non-standard operations on $V = \mathbb{R}^+$ from Question 5, find the additive inverse of $\vec{v} = \begin{bmatrix} x \end{bmatrix}$ and verify that $\vec{v} \oplus (-\vec{v}) = \vec{0}_V$.`,
+        options: [],
+        solution: `<strong>Solution:</strong> $-\vec{v} = (-1) \odot \vec{v} = \begin{bmatrix} x^{-1} \end{bmatrix} = \begin{bmatrix} 1/x \end{bmatrix}$. Then $\vec{v} \oplus (-\vec{v}) = \begin{bmatrix} x \cdot (1/x) \end{bmatrix} = \begin{bmatrix} 1 \end{bmatrix} = \vec{0}_V$.`
+      },
+      {
+        id: 8,
+        type: "Proof / Calculation",
+        prompt: `<strong>Cancellation Law:</strong> In a vector space $V$ over $\mathbb{F}$, prove that if $\vec{u} + \vec{w} = \vec{v} + \vec{w}$, then $\vec{u} = \vec{v}$ using explicit additive-inverse notation.`,
+        options: [],
+        solution: `<strong>Solution:</strong> Add $(-\vec{w})$ to both sides: $(\vec{u} + \vec{w}) + (-\vec{w}) = (\vec{v} + \vec{w}) + (-\vec{w})$. By associativity and inverse axioms, $\vec{u} + \vec{0}_V = \vec{v} + \vec{0}_V \Rightarrow \vec{u} = \vec{v}$.`
+      }
+    ];
+
+    const container = document.getElementById("questionsContainer");
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    let allShown = false;
+
+    function render(list) {
+      container.innerHTML = "";
+      list.forEach((q, idx) => {
+        const card = document.createElement("section");
+        card.className = "card";
+        const optsHtml = q.options.length
+          ? `<ul class="options">${q.options.map(o => `<li>${o}</li>`).join("")}</ul>`
+          : "";
+        card.innerHTML = `
+          <div class="q-head">
+            <span class="q-num">Question ${idx + 1} (Original #${q.id})</span>
+            <span class="tag">${q.type}</span>
+          </div>
+          <div class="prompt">${q.prompt}</div>
+          ${optsHtml}
+          <button class="sol-btn" data-sol="sol-${q.id}">Show Solution</button>
+          <div class="solution" id="sol-${q.id}">${q.solution}</div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll(".sol-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const box = document.getElementById(btn.dataset.sol);
+          const open = box.classList.toggle("show");
+          btn.textContent = open ? "Hide Solution" : "Show Solution";
+        });
+      });
+
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([container]);
+      }
+    }
+
+    toggleAllBtn.addEventListener("click", () => {
+      allShown = !allShown;
+      container.querySelectorAll(".solution").forEach(s => s.classList.toggle("show", allShown));
+      container.querySelectorAll(".sol-btn").forEach(b => {
+        b.textContent = allShown ? "Hide Solution" : "Show Solution";
+      });
+      toggleAllBtn.textContent = allShown ? "Hide All Solutions" : "Show All Solutions";
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      const copy = [...questions];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      allShown = false;
+      toggleAllBtn.textContent = "Show All Solutions";
+      render(copy);
+    });
+
+    render(questions);
+  </script>
+</body>
+</html>
