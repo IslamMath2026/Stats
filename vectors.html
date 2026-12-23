@@ -7,8 +7,8 @@
   <script>
     window.MathJax = {
       tex: {
-        inlineMath: [['$', '$'], ['\(', '\)']],
-        displayMath: [['$$', '$$'], ['\[', '\]']]
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
       }
     };
   </script>
@@ -185,7 +185,11 @@
           "C) Distributivity of scalar multiplication over vector addition",
           "D) Scalar multiplication identity ($1 \odot \vec{v} = \vec{v}$)"
         ],
-        solution: `<strong>Answer: B.</strong> No $\vec{0}_V = \begin{bmatrix} z_1 \\ z_2 \end{bmatrix}$ satisfies $\begin{bmatrix} x \\ y \end{bmatrix} \oplus \begin{bmatrix} z_1 \\ z_2 \end{bmatrix} = \begin{bmatrix} x \\ y \end{bmatrix}$ for all $\vec{v} = \begin{bmatrix} x \\ y \end{bmatrix}$ because $x + z_1 + 1 = x \Rightarrow z_1 = -1$, which fails for $y + z_2 = y$ only if $z_2 = 0$, wait: $z_1 = -1$ does exist, so let's check $\vec{v} \oplus \vec{0}_V = \begin{bmatrix} x - 1 + 1 \\ y \end{bmatrix} = \begin{bmatrix} x \\ y \end{bmatrix}$ — actually <strong>Associativity</strong> fails! Specifically, $(\vec{u} \oplus \vec{v}) \oplus \vec{w}$ shifts by $+2$ in the first component whereas $\vec{u} \oplus (\vec{v} \oplus \vec{w})$ also shifts by $+2$, so check $(\vec{u} \oplus \vec{v})$: $(u_1+v_1+1)+w_1+1 = u_1+v_1+w_1+2$; check $\vec{u} \oplus (\vec{v} \oplus \vec{w})$: $u_1+(v_1+w_1+1)+1 = u_1+v_1+w_1+2$. Thus <strong>B</strong> fails because no zero vector exists? Wait: $\vec{0}_V = \begin{bmatrix} -1 \\ 0 \end{bmatrix}$ works for $\oplus$, so the axiom that actually fails in $(V, \oplus, \cdot)$ is <strong>Distributivity</strong>: $c(\vec{u} \oplus \vec{v}) = c\begin{bmatrix} u_1+v_1+1 \\ u_2+v_2 \end{bmatrix} \ne \begin{bmatrix} cu_1+cv_1+1 \\ cu_2+cv_2 \end{bmatrix} = c\vec{u} \oplus c\vec{v}$ for $c \ne 1$.`
+        solution: `<strong>Answer: C.</strong> Distributivity of scalar multiplication over vector addition fails. For example, for $c = 2$, $\vec{u} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$, and $\vec{v} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$:
+        $$c \odot (\vec{u} \oplus \vec{v}) = 2 \begin{bmatrix} 1 \\ 0 \end{bmatrix} = \begin{bmatrix} 2 \\ 0 \end{bmatrix}$$
+        whereas
+        $$(c \odot \vec{u}) \oplus (c \odot \vec{v}) = \begin{bmatrix} 0 \\ 0 \end{bmatrix} \oplus \begin{bmatrix} 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}.$$
+        Notice that $\vec{0}_V = \begin{bmatrix} -1 \\ 0 \end{bmatrix}$ actually satisfies $\vec{v} \oplus \vec{0}_V = \vec{v}$.`
       },
       {
         id: 2,
@@ -199,7 +203,9 @@
           "C) No, because it is not closed under vector addition",
           "D) No, because it is not closed under scalar multiplication"
         ],
-        solution: `<strong>Answer: A.</strong> For $\vec{u} = \begin{bmatrix} x_1 \\ y_1 \\ z_1 \end{bmatrix}, \vec{v} = \begin{bmatrix} x_2 \\ y_2 \\ z_2 \end{bmatrix} \in W$ and $k \in \mathbb{R}$, $(x_1+x_2)-2(y_1+y_2)+(z_1+z_2) = 0$ and $(kx_1)-2(ky_1)+(kz_1) = 0$.`
+        solution: `<strong>Answer: A.</strong> First, $\vec{0} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \in W$ since $0 - 2(0) + 0 = 0$. For $\vec{u} = \begin{bmatrix} x_1 \\ y_1 \\ z_1 \end{bmatrix}, \vec{v} = \begin{bmatrix} x_2 \\ y_2 \\ z_2 \end{bmatrix} \in W$ and $k \in \mathbb{R}$:
+        $$(x_1+x_2) - 2(y_1+y_2) + (z_1+z_2) = (x_1 - 2y_1 + z_1) + (x_2 - 2y_2 + z_2) = 0,$$
+        $$(kx_1) - 2(ky_1) + (kz_1) = k(x_1 - 2y_1 + z_1) = 0.$$`
       },
       {
         id: 3,
@@ -211,7 +217,7 @@
           "C) $\vec{u} + \vec{v} = \vec{u} - \vec{v}$",
           "D) $c(\vec{u} + \vec{v}) = c\vec{u} + \vec{v}$"
         ],
-        solution: `<strong>Answer: B.</strong> Since $\vec{v} + (-1)\vec{v} = (1 + (-1))\vec{v} = 0\vec{v} = \vec{0}$, the additive inverse of $\vec{v}$ is $(-1)\vec{v}$.`
+        solution: `<strong>Answer: B.</strong> Since $\vec{v} + (-1)\vec{v} = (1 + (-1))\vec{v} = 0\vec{v} = \vec{0}_V$, the unique additive inverse of $\vec{v}$ is $(-1)\vec{v}$, so $(-1)\vec{v} = -\vec{v}$.`
       },
       {
         id: 4,
@@ -242,21 +248,26 @@
         type: "Proof / Calculation",
         prompt: `<strong>Closure Check:</strong> Let $W = \left\{ \begin{bmatrix} a \\ b \\ 0 \end{bmatrix} : a, b \in \mathbb{R} \right\}$. Verify algebraically that for $\vec{u} = \begin{bmatrix} a_1 \\ b_1 \\ 0 \end{bmatrix}$, $\vec{v} = \begin{bmatrix} a_2 \\ b_2 \\ 0 \end{bmatrix} \in W$, and $k \in \mathbb{R}$, both $\vec{u} + \vec{v}$ and $k\vec{u}$ belong to $W$.`,
         options: [],
-        solution: `<strong>Solution:</strong> $\vec{u} + \vec{v} = \begin{bmatrix} a_1 + a_2 \\ b_1 + b_2 \\ 0 \end{bmatrix} \in W$ and $k\vec{u} = \begin{bmatrix} ka_1 \\ kb_1 \\ 0 \end{bmatrix} \in W$.`
+        solution: `<strong>Solution:</strong>
+        $$\vec{u} + \vec{v} = \begin{bmatrix} a_1 \\ b_1 \\ 0 \end{bmatrix} + \begin{bmatrix} a_2 \\ b_2 \\ 0 \end{bmatrix} = \begin{bmatrix} a_1 + a_2 \\ b_1 + b_2 \\ 0 \end{bmatrix} \in W,$$
+        $$k\vec{u} = k \begin{bmatrix} a_1 \\ b_1 \\ 0 \end{bmatrix} = \begin{bmatrix} ka_1 \\ kb_1 \\ 0 \end{bmatrix} \in W.$$`
       },
       {
         id: 7,
         type: "Proof / Calculation",
-        prompt: `<strong>Additive Inverse:</strong> Using the non-standard operations on $V = \mathbb{R}^+$ from Question 5, find the additive inverse of $\vec{v} = \begin{bmatrix} x \end{bmatrix}$ and verify that $\vec{v} \oplus (-\vec{v}) = \vec{0}_V$.`,
+        prompt: `<strong>Additive Inverse:</strong> Using the non-standard operations on $V = \mathbb{R}^+$ from Question 5, find the additive inverse of $\vec{v} = \begin{bmatrix} x \end{bmatrix}$ ($x > 0$) and verify that $\vec{v} \oplus (-\vec{v}) = \vec{0}_V$.`,
         options: [],
-        solution: `<strong>Solution:</strong> $-\vec{v} = (-1) \odot \vec{v} = \begin{bmatrix} x^{-1} \end{bmatrix} = \begin{bmatrix} 1/x \end{bmatrix}$. Then $\vec{v} \oplus (-\vec{v}) = \begin{bmatrix} x \cdot (1/x) \end{bmatrix} = \begin{bmatrix} 1 \end{bmatrix} = \vec{0}_V$.`
+        solution: `<strong>Solution:</strong> The additive inverse is $-\vec{v} = (-1) \odot \vec{v} = \begin{bmatrix} x^{-1} \end{bmatrix} = \begin{bmatrix} 1/x \end{bmatrix}$. Checking:
+        $$\vec{v} \oplus (-\vec{v}) = \begin{bmatrix} x \cdot \frac{1}{x} \end{bmatrix} = \begin{bmatrix} 1 \end{bmatrix} = \vec{0}_V.$$`
       },
       {
         id: 8,
         type: "Proof / Calculation",
         prompt: `<strong>Cancellation Law:</strong> In a vector space $V$ over $\mathbb{F}$, prove that if $\vec{u} + \vec{w} = \vec{v} + \vec{w}$, then $\vec{u} = \vec{v}$ using explicit additive-inverse notation.`,
         options: [],
-        solution: `<strong>Solution:</strong> Add $(-\vec{w})$ to both sides: $(\vec{u} + \vec{w}) + (-\vec{w}) = (\vec{v} + \vec{w}) + (-\vec{w})$. By associativity and inverse axioms, $\vec{u} + \vec{0}_V = \vec{v} + \vec{0}_V \Rightarrow \vec{u} = \vec{v}$.`
+        solution: `<strong>Solution:</strong> Add $(-\vec{w})$ to both sides:
+        $$(\vec{u} + \vec{w}) + (-\vec{w}) = (\vec{v} + \vec{w}) + (-\vec{w}).$$
+        By associativity and the additive inverse axiom, $\vec{u} + \vec{0}_V = \vec{v} + \vec{0}_V$, so by the identity axiom, $\vec{u} = \vec{v}$.`
       }
     ];
 
