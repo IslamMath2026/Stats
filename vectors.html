@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vector Spaces & Axioms — Question Bank</title>
+  <title>Vector Spaces &amp; Axioms — Question Bank</title>
   <script>
     window.MathJax = {
       tex: {
@@ -34,10 +34,7 @@
       line-height: 1.6;
       padding: 28px 16px 64px;
     }
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
+    .container { max-width: 920px; margin: 0 auto; }
     header {
       background: var(--card);
       border: 1px solid var(--border);
@@ -46,21 +43,9 @@
       margin-bottom: 20px;
       box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
     }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.7rem;
-      letter-spacing: -0.01em;
-    }
-    .meta {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 14px;
-    }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    h1 { margin: 0 0 6px; font-size: 1.7rem; letter-spacing: -0.01em; }
+    .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
     button {
       border: 1px solid var(--border);
       background: var(--card);
@@ -73,11 +58,7 @@
       transition: all 0.15s ease;
     }
     button:hover { border-color: var(--accent); color: var(--accent); }
-    button.primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     button.primary:hover { opacity: 0.94; color: #fff; }
     .notice {
       background: #fffbeb;
@@ -103,11 +84,7 @@
       gap: 12px;
       margin-bottom: 10px;
     }
-    .q-num {
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 0.95rem;
-    }
+    .q-num { font-weight: 700; color: var(--accent); font-size: 0.95rem; }
     .tag {
       font-size: 0.78rem;
       background: var(--accent-soft);
@@ -116,24 +93,9 @@
       border-radius: 999px;
       font-weight: 600;
     }
-    .options {
-      list-style: none;
-      padding: 0;
-      margin: 12px 0 0;
-      display: grid;
-      gap: 8px;
-    }
-    .options li {
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fafbfd;
-    }
-    .sol-btn {
-      margin-top: 14px;
-      font-size: 0.85rem;
-      padding: 7px 12px;
-    }
+    .options { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+    .options li { padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fafbfd; }
+    .sol-btn { margin-top: 14px; font-size: 0.85rem; padding: 7px 12px; }
     .solution {
       display: none;
       margin-top: 12px;
@@ -176,98 +138,83 @@
       {
         id: 1,
         type: "Multiple Choice",
-        prompt: `Let $V = \mathbb{R}^2$ with standard scalar multiplication and modified vector addition:
-        $$\vec{u} \oplus \vec{v} = \begin{bmatrix} u_1 + v_1 + 1 \\ u_2 + v_2 \end{bmatrix}$$
-        Which vector space axiom fails?`,
+        prompt: "Let $V = \\mathbb{R}^2$ with standard scalar multiplication and modified vector addition: $$\\vec{u} \\oplus \\vec{v} = \\begin{bmatrix} u_1 + v_1 + 1 \\\\ u_2 + v_2 \\end{bmatrix}$$ Which vector space axiom fails?",
         options: [
           "A) Commutativity of vector addition",
-          "B) Existence of a zero vector $\vec{0}_V$",
+          "B) Existence of a zero vector $\\vec{0}_V$",
           "C) Distributivity of scalar multiplication over vector addition",
-          "D) Scalar multiplication identity ($1 \odot \vec{v} = \vec{v}$)"
+          "D) Scalar multiplication identity ($1 \\odot \\vec{v} = \\vec{v}$)"
         ],
-        solution: `<strong>Answer: C.</strong> Distributivity of scalar multiplication over vector addition fails. For example, for $c = 2$, $\vec{u} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$, and $\vec{v} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$:
-        $$c \odot (\vec{u} \oplus \vec{v}) = 2 \begin{bmatrix} 1 \\ 0 \end{bmatrix} = \begin{bmatrix} 2 \\ 0 \end{bmatrix}$$
-        whereas
-        $$(c \odot \vec{u}) \oplus (c \odot \vec{v}) = \begin{bmatrix} 0 \\ 0 \end{bmatrix} \oplus \begin{bmatrix} 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}.$$
-        Notice that $\vec{0}_V = \begin{bmatrix} -1 \\ 0 \end{bmatrix}$ actually satisfies $\vec{v} \oplus \vec{0}_V = \vec{v}$.`
+        solution: "<strong>Answer: C.</strong> Distributivity of scalar multiplication over vector addition fails. For example, with $c = 2$, $\\vec{u} = \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix}$, and $\\vec{v} = \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix}$, we get $c \\odot (\\vec{u} \\oplus \\vec{v}) = \\begin{bmatrix} 2 \\\\ 0 \\end{bmatrix}$ whereas $(c \\odot \\vec{u}) \\oplus (c \\odot \\vec{v}) = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}$. Note that $\\vec{0}_V = \\begin{bmatrix} -1 \\\\ 0 \\end{bmatrix}$ satisfies $\\vec{v} \\oplus \\vec{0}_V = \\vec{v}$."
       },
       {
         id: 2,
         type: "Multiple Choice",
-        prompt: `In $\mathbb{R}^3$, consider the subset:
-        $$W = \left\{ \begin{bmatrix} x \\ y \\ z \end{bmatrix} \in \mathbb{R}^3 : x - 2y + z = 0 \right\}$$
-        Is $W$ a subspace of $\mathbb{R}^3$ under the standard operations?`,
+        prompt: "In $\\mathbb{R}^3$, consider the subset: $$W = \\left\\{ \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} \\in \\mathbb{R}^3 : x - 2y + z = 0 \\right\\}$$ Is $W$ a subspace of $\\mathbb{R}^3$ under the standard operations?",
         options: [
-          "A) Yes, it contains $\vec{0}$ and is closed under vector addition and scalar multiplication",
-          "B) No, because $\begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \notin W$",
+          "A) Yes, it contains $\\vec{0}$ and is closed under vector addition and scalar multiplication",
+          "B) No, because $\\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\end{bmatrix} \\notin W$",
           "C) No, because it is not closed under vector addition",
           "D) No, because it is not closed under scalar multiplication"
         ],
-        solution: `<strong>Answer: A.</strong> First, $\vec{0} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \in W$ since $0 - 2(0) + 0 = 0$. For $\vec{u} = \begin{bmatrix} x_1 \\ y_1 \\ z_1 \end{bmatrix}, \vec{v} = \begin{bmatrix} x_2 \\ y_2 \\ z_2 \end{bmatrix} \in W$ and $k \in \mathbb{R}$:
-        $$(x_1+x_2) - 2(y_1+y_2) + (z_1+z_2) = (x_1 - 2y_1 + z_1) + (x_2 - 2y_2 + z_2) = 0,$$
-        $$(kx_1) - 2(ky_1) + (kz_1) = k(x_1 - 2y_1 + z_1) = 0.$$`
+        solution: "<strong>Answer: A.</strong> $\\vec{0} = \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\end{bmatrix} \\in W$, and for $\\vec{u}, \\vec{v} \\in W$ and $k \\in \\mathbb{R}$, both $\\vec{u} + \\vec{v}$ and $k\\vec{u}$ satisfy $x - 2y + z = 0$."
       },
       {
         id: 3,
         type: "Multiple Choice",
-        prompt: `Let $\vec{u}, \vec{v} \in V$, where $V$ is a vector space over $\mathbb{R}$. Which identity is guaranteed by the axioms?`,
+        prompt: "Let $\\vec{u}, \\vec{v} \\in V$, where $V$ is a vector space over $\\mathbb{R}$. Which identity is guaranteed by the axioms?",
         options: [
-          "A) $0 \cdot \vec{v} = \vec{v}$",
-          "B) $(-1)\vec{v} = -\vec{v}$",
-          "C) $\vec{u} + \vec{v} = \vec{u} - \vec{v}$",
-          "D) $c(\vec{u} + \vec{v}) = c\vec{u} + \vec{v}$"
+          "A) $0 \\cdot \\vec{v} = \\vec{v}$",
+          "B) $(-1)\\vec{v} = -\\vec{v}$",
+          "C) $\\vec{u} + \\vec{v} = \\vec{u} - \\vec{v}$",
+          "D) $c(\\vec{u} + \\vec{v}) = c\\vec{u} + \\vec{v}$"
         ],
-        solution: `<strong>Answer: B.</strong> Since $\vec{v} + (-1)\vec{v} = (1 + (-1))\vec{v} = 0\vec{v} = \vec{0}_V$, the unique additive inverse of $\vec{v}$ is $(-1)\vec{v}$, so $(-1)\vec{v} = -\vec{v}$.`
+        solution: "<strong>Answer: B.</strong> Since $\\vec{v} + (-1)\\vec{v} = (1 + (-1))\\vec{v} = 0\\vec{v} = \\vec{0}_V$, the unique additive inverse of $\\vec{v}$ is $(-1)\\vec{v}$."
       },
       {
         id: 4,
         type: "Multiple Choice",
-        prompt: `Which subset of $\mathbb{R}^3$ cannot be a subspace under the standard vector operations?`,
+        prompt: "Which subset of $\\mathbb{R}^3$ cannot be a subspace under the standard vector operations?",
         options: [
-          "A) $\left\{ \begin{bmatrix} x \\ y \\ z \end{bmatrix} : x + 2y - z = 4 \right\}$",
-          "B) $\left\{ \begin{bmatrix} x \\ y \\ z \end{bmatrix} : x = z \right\}$",
-          "C) $\left\{ \begin{bmatrix} t \\ 2t \\ -t \end{bmatrix} : t \in \mathbb{R} \right\}$",
-          "D) $\left\{ \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \right\}$"
+          "A) $\\left\\{ \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} : x + 2y - z = 4 \\right\\}$",
+          "B) $\\left\\{ \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} : x = z \\right\\}$",
+          "C) $\\left\\{ \\begin{bmatrix} t \\\\ 2t \\\\ -t \\end{bmatrix} : t \\in \\mathbb{R} \\right\\}$",
+          "D) $\\left\\{ \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\end{bmatrix} \\right\\}$"
         ],
-        solution: `<strong>Answer: A.</strong> The zero vector $\vec{0} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}$ does not satisfy $0 + 2(0) - 0 = 4$.`
+        solution: "<strong>Answer: A.</strong> $\\vec{0} = \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\end{bmatrix}$ does not satisfy $0 + 2(0) - 0 = 4$."
       },
       {
         id: 5,
         type: "Multiple Choice",
-        prompt: `On $V = \mathbb{R}^+$, define $\vec{u} \oplus \vec{v} = \vec{u}\vec{v}$ and $c \odot \vec{v} = \vec{v}^c$, where vectors in $V$ are written as $1\times 1$ column vectors $\begin{bmatrix} x \end{bmatrix}$ with $x > 0$. What is the zero vector $\vec{0}_V$?`,
+        prompt: "On $V = \\mathbb{R}^+$, define $\\vec{u} \\oplus \\vec{v} = \\vec{u}\\vec{v}$ and $c \\odot \\vec{v} = \\vec{v}^c$, where vectors are written as $1\\times 1$ column vectors $\\begin{bmatrix} x \\end{bmatrix}$ with $x > 0$. What is $\\vec{0}_V$?",
         options: [
-          "A) $\begin{bmatrix} 0 \end{bmatrix}$",
-          "B) $\begin{bmatrix} 1 \end{bmatrix}$",
-          "C) $\begin{bmatrix} -1 \end{bmatrix}$",
+          "A) $\\begin{bmatrix} 0 \\end{bmatrix}$",
+          "B) $\\begin{bmatrix} 1 \\end{bmatrix}$",
+          "C) $\\begin{bmatrix} -1 \\end{bmatrix}$",
           "D) Does not exist"
         ],
-        solution: `<strong>Answer: B.</strong> $\begin{bmatrix} x \end{bmatrix} \oplus \begin{bmatrix} 1 \end{bmatrix} = \begin{bmatrix} x \cdot 1 \end{bmatrix} = \begin{bmatrix} x \end{bmatrix}$.`
+        solution: "<strong>Answer: B.</strong> $\\begin{bmatrix} x \\end{bmatrix} \\oplus \\begin{bmatrix} 1 \\end{bmatrix} = \\begin{bmatrix} x \\end{bmatrix}$."
       },
       {
         id: 6,
         type: "Proof / Calculation",
-        prompt: `<strong>Closure Check:</strong> Let $W = \left\{ \begin{bmatrix} a \\ b \\ 0 \end{bmatrix} : a, b \in \mathbb{R} \right\}$. Verify algebraically that for $\vec{u} = \begin{bmatrix} a_1 \\ b_1 \\ 0 \end{bmatrix}$, $\vec{v} = \begin{bmatrix} a_2 \\ b_2 \\ 0 \end{bmatrix} \in W$, and $k \in \mathbb{R}$, both $\vec{u} + \vec{v}$ and $k\vec{u}$ belong to $W$.`,
+        prompt: "<strong>Closure Check:</strong> Let $W = \\left\\{ \\begin{bmatrix} a \\\\ b \\\\ 0 \\end{bmatrix} : a, b \\in \\mathbb{R} \\right\\}$. Verify that $\\vec{u} + \\vec{v} \\in W$ and $k\\vec{u} \\in W$ for $\\vec{u}, \\vec{v} \\in W$ and $k \\in \\mathbb{R}$.",
         options: [],
-        solution: `<strong>Solution:</strong>
-        $$\vec{u} + \vec{v} = \begin{bmatrix} a_1 \\ b_1 \\ 0 \end{bmatrix} + \begin{bmatrix} a_2 \\ b_2 \\ 0 \end{bmatrix} = \begin{bmatrix} a_1 + a_2 \\ b_1 + b_2 \\ 0 \end{bmatrix} \in W,$$
-        $$k\vec{u} = k \begin{bmatrix} a_1 \\ b_1 \\ 0 \end{bmatrix} = \begin{bmatrix} ka_1 \\ kb_1 \\ 0 \end{bmatrix} \in W.$$`
+        solution: "<strong>Solution:</strong> $\\vec{u} + \\vec{v} = \\begin{bmatrix} a_1 + a_2 \\\\ b_1 + b_2 \\\\ 0 \\end{bmatrix} \\in W$ and $k\\vec{u} = \\begin{bmatrix} ka_1 \\\\ kb_1 \\\\ 0 \\end{bmatrix} \\in W$."
       },
       {
         id: 7,
         type: "Proof / Calculation",
-        prompt: `<strong>Additive Inverse:</strong> Using the non-standard operations on $V = \mathbb{R}^+$ from Question 5, find the additive inverse of $\vec{v} = \begin{bmatrix} x \end{bmatrix}$ ($x > 0$) and verify that $\vec{v} \oplus (-\vec{v}) = \vec{0}_V$.`,
+        prompt: "<strong>Additive Inverse:</strong> On $V = \\mathbb{R}^+$ from Question 5, find $-\\vec{v}$ for $\\vec{v} = \\begin{bmatrix} x \\end{bmatrix}$ and verify $\\vec{v} \\oplus (-\\vec{v}) = \\vec{0}_V$.",
         options: [],
-        solution: `<strong>Solution:</strong> The additive inverse is $-\vec{v} = (-1) \odot \vec{v} = \begin{bmatrix} x^{-1} \end{bmatrix} = \begin{bmatrix} 1/x \end{bmatrix}$. Checking:
-        $$\vec{v} \oplus (-\vec{v}) = \begin{bmatrix} x \cdot \frac{1}{x} \end{bmatrix} = \begin{bmatrix} 1 \end{bmatrix} = \vec{0}_V.$$`
+        solution: "<strong>Solution:</strong> $-\\vec{v} = \\begin{bmatrix} 1/x \\end{bmatrix}$, and $\\vec{v} \\oplus (-\\vec{v}) = \\begin{bmatrix} 1 \\end{bmatrix} = \\vec{0}_V$."
       },
       {
         id: 8,
         type: "Proof / Calculation",
-        prompt: `<strong>Cancellation Law:</strong> In a vector space $V$ over $\mathbb{F}$, prove that if $\vec{u} + \vec{w} = \vec{v} + \vec{w}$, then $\vec{u} = \vec{v}$ using explicit additive-inverse notation.`,
+        prompt: "<strong>Cancellation Law:</strong> Prove that if $\\vec{u} + \\vec{w} = \\vec{v} + \\vec{w}$ in a vector space $V$, then $\\vec{u} = \\vec{v}$.",
         options: [],
-        solution: `<strong>Solution:</strong> Add $(-\vec{w})$ to both sides:
-        $$(\vec{u} + \vec{w}) + (-\vec{w}) = (\vec{v} + \vec{w}) + (-\vec{w}).$$
-        By associativity and the additive inverse axiom, $\vec{u} + \vec{0}_V = \vec{v} + \vec{0}_V$, so by the identity axiom, $\vec{u} = \vec{v}$.`
+        solution: "<strong>Solution:</strong> Add $(-\\vec{w})$ to both sides and apply associativity and the inverse axiom to get $\\vec{u} = \\vec{v}$."
       }
     ];
 
