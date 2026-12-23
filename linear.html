@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinearSphere — جبر الخطي (مادة النهائي: الفضاءات المتجهة)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef3f9;
+    --surface-3: #e2e9f3;
+    --primary: #1f8a65;
+    --secondary: #256fa3;
+    --accent: #b47b2b;
+    --pink: #b5537c;
+    --purple: #6658b8;
+    --text: #1e293b;
+    --muted: #52637a;
+    --border: #cbd5e1;
+    --shadow: 0 8px 22px rgba(30, 41, 59, 0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.75; font-size: 16px; }
+  header {
+    background: radial-gradient(circle at 15% 20%, rgba(59,130,246,0.10), transparent 42%),
+                radial-gradient(circle at 85% 20%, rgba(16,185,129,0.10), transparent 42%),
+                linear-gradient(135deg, #ffffff 0%, #f1f6fc 55%, #eef7f3 100%);
+    padding: 1.25rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .top-bar { max-width: 1320px; margin: 0 auto 0.7rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+  h1 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  h1 span.grad { background: linear-gradient(90deg, #1b7f5c, #226da3, #5b4db3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .badge { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(31,138,101,0.11); color: #16654a; border: 1px solid rgba(31,138,101,0.35); padding: 0.25rem 0.8rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+  .nav-tabs { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+  .nav-btn { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 0.48rem 0.75rem; color: var(--muted); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+  .nav-btn.active { background: linear-gradient(90deg, #2a9d78, #3b8ec4); color: #fff; border-color: transparent; }
+  main { max-width: 1320px; margin: 1.5rem auto; padding: 0 1.25rem; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.4rem; margin-bottom: 1.25rem; box-shadow: var(--shadow); }
+  .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+  .card h2 { color: #1d5d8a; font-size: 1.3rem; }
+  .sub { color: var(--muted); font-size: 0.92rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+  .axiom-card { background: var(--surface-2); border: 1px solid var(--border); border-top: 4px solid var(--secondary); border-radius: 14px; padding: 1rem; }
+  .axiom-card.scalar { border-top-color: var(--purple); }
+  .formula-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.6rem 0.75rem; font-family: 'Cambria Math', 'STIX Two Math', serif; direction: ltr; text-align: center; color: #7c4a03; font-weight: 700; margin: 0.45rem 0; }
+  .ex-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.75rem; margin-top: 0.5rem; font-size: 0.9rem; }
+  .pill { display: inline-block; background: rgba(102,88,184,0.12); color: #5242a8; border-radius: 999px; padding: 0.15rem 0.65rem; font-size: 0.78rem; font-weight: 800; margin-bottom: 0.4rem; }
+  .btn { border: none; border-radius: 10px; padding: 0.5rem 0.95rem; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+  .btn.emerald { background: var(--primary); color: #fff; }
+  .btn.purple { background: var(--purple); color: #fff; }
+  .btn.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .q-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.15rem; margin-bottom: 0.85rem; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.55rem; margin-top: 0.6rem; }
+  .opt { background: #fff; border: 1.5px solid var(--border); border-radius: 10px; padding: 0.6rem 0.8rem; text-align: right; font-weight: 600; cursor: pointer; }
+  .opt.ok { border-color: var(--primary); background: rgba(31,138,101,0.15); color: #16654a; }
+  .opt.no { border-color: var(--pink); background: rgba(181,83,124,0.15); color: #8a2c56; }
+  .sol { display: none; margin-top: 0.65rem; background: rgba(102,88,184,0.1); border-right: 3px solid var(--purple); padding: 0.55rem 0.8rem; border-radius: 8px; font-size: 0.9rem; }
+  .sol.show { display: block; }
+  .lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.7rem; margin-bottom: 0.8rem; }
+  .lab-grid label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .lab-grid input, .lab-grid select { width: 100%; padding: 0.45rem 0.6rem; border-radius: 9px; border: 1px solid var(--border); background: #fff; }
+  .out-box { background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 0.9rem 1rem; font-family: 'Consolas', monospace; direction: ltr; text-align: left; white-space: pre-line; }
+  table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 0.45rem 0.65rem; text-align: center; }
+  th { background: #e3ecf7; color: #1d5d8a; }
+  @media (max-width: 820px) { .nav-tabs { grid-template-columns: repeat(2, 1fr); } }
+  @media print { header, .no-print { display: none !important; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <div>
+      <h1>Linear<span class="grad">Sphere</span> — جبر الخطي (مادة النهائي)</h1>
+      <span class="badge">الفضاءات المتجهة Vector Spaces • بديهيات V1–V10 • مختبر تفاعلي وبنك أسئلة</span>
+    </div>
+    <div class="no-print" style="display:flex; gap:0.5rem;">
+      <button class="btn purple" onclick="window.print()">⬇ طباعة / حفظ PDF</button>
+    </div>
+  </div>
+  <div class="nav-tabs no-print">
+    <button class="nav-btn active" onclick="showTab('axioms', this)">① بديهيات الفضاء (V1–V10)</button>
+    <button class="nav-btn" onclick="showTab('subspaces', this)">② الفضاءات الجزئية</button>
+    <button class="nav-btn" onclick="showTab('spanbasis', this)">③ التوليد والاستقلال والأساس</button>
+    <button class="nav-btn" onclick="showTab('lab', this)">④ مختبر التحقق التفاعلي</button>
+    <button class="nav-btn" onclick="showTab('bank', this)">⑤ بنك أسئلة النهائي</button>
+  </div>
+</header>
+
+<main>
+  <!-- ① AXIOMS -->
+  <section id="tab-axioms" class="panel active">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>البديهيات العشر للفضاء المتجه (Vector Space Axioms)</h2>
+          <p class="sub">لكل u, v, w ∈ V ولكل c, d ∈ ℝ (أو حقل F) يجب تحقق 5 بديهيات للجمع و5 للضرب القياسي.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="axiom-card">
+          <span class="pill">الجمع المتجهي (Vector Addition)</span>
+          <h3>V1–V5</h3>
+          <div class="formula-box">V1 (Closure): u + v ∈ V</div>
+          <div class="formula-box">V2 (Commutativity): u + v = v + u</div>
+          <div class="formula-box">V3 (Associativity): (u + v) + w = u + (v + w)</div>
+          <div class="formula-box">V4 (Zero Vector): ∃ 0 ∈ V : u + 0 = u</div>
+          <div class="formula-box">V5 (Additive Inverse): ∀ u ∈ V, ∃ (−u) : u + (−u) = 0</div>
+        </div>
+        <div class="axiom-card scalar">
+          <span class="pill">الضرب القياسي (Scalar Multiplication)</span>
+          <h3>V6–V10</h3>
+          <div class="formula-box">V6 (Closure): c·u ∈ V</div>
+          <div class="formula-box">V7 (Distributivity 1): c(u + v) = c·u + c·v</div>
+          <div class="formula-box">V8 (Distributivity 2): (c + d)u = c·u + d·u</div>
+          <div class="formula-box">V9 (Associativity): (cd)u = c(du)</div>
+          <div class="formula-box">V10 (Identity): 1·u = u</div>
+        </div>
+      </div>
+      <div class="ex-box">
+        <strong>أمثلة قياسية معتمدة في النهائي:</strong>
+        ℝⁿ، فضاء المصفوفات Mₘₓₙ، فضاء كثيرات الحدود Pₙ (الدرجة ≤ n)، وفضاء الدوال المستمرة C[a,b].
+      </div>
+    </div>
+  </section>
+
+  <!-- ② SUBSPACES -->
+  <section id="tab-subspaces" class="panel">
+    <div class="card">
+      <h2>اختبار الفضاء الجزئي (Subspace Test)</h2>
+      <p class="sub">تكون المجموعة غير الخالية W ⊆ V فضاءً جزئياً إذا وفقط إذا تحققت الشروط الثلاثة التالية:</p>
+      <div class="grid-3" style="margin-top:0.8rem;">
+        <div class="axiom-card"><strong>1. غير خالية</strong><p class="sub">يحتوي المتجه الصفري 0 ∈ W (شرط ضروري أولي؛ إذا فشل فليست فضاءً جزئياً فوراً).</p></div>
+        <div class="axiom-card"><strong>2. الإغلاق تحت الجمع</strong><p class="sub">لكل u, v ∈ W فإن u + v ∈ W.</p></div>
+        <div class="axiom-card scalar"><strong>3. الإغلاق تحت الضرب القياسي</strong><p class="sub">لكل c ∈ ℝ ولكل u ∈ W فإن c·u ∈ W.</p></div>
+      </div>
+      <div class="ex-box">
+        <strong>تنبيه امتحاني شهير:</strong> مجموعة النقاط (x, y) ∈ ℝ² التي تحقق y = x + 1 <em>ليست</em> فضاءً جزئياً لأن (0, 0) لا يحقق المعادلة. أما مجموعة الحلول المتجانسة Ax = 0 فهي دائماً فضاء جزئي.
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ SPAN, LINEAR INDEPENDENCE, BASIS & DIMENSION -->
+  <section id="tab-spanbasis" class="panel">
+    <div class="card">
+      <h2>التركيب الخطي، التوليد، الاستقلال الخطي، الأساس والبعد</h2>
+      <div class="grid-2" style="margin-top:0.8rem;">
+        <div class="axiom-card">
+          <span class="pill">Span &amp; Independence</span>
+          <div class="formula-box">v = c₁v₁ + c₂v₂ + … + cₖvₖ</div>
+          <div class="formula-box">c₁v₁ + … + cₖvₖ = 0  ⇒  c₁ = … = cₖ = 0  (LI)</div>
+          <p class="sub">إذا وُجد معامل غير صفري يحقق المساواة فالمجموعة مرتبطة خطياً (Linearly Dependent).</p>
+        </div>
+        <div class="axiom-card scalar">
+          <span class="pill">Basis &amp; Dimension</span>
+          <div class="formula-box">Basis B: (1) Spans V  AND  (2) Linearly Independent</div>
+          <div class="formula-box">dim(V) = |B|   ,   dim(Pₙ) = n + 1</div>
+          <p class="sub">في ℝⁿ: أي مجموعة مستقلة خطياً من n متجهات تشكل أساساً، وأي n+1 متجه مرتبطة خطياً.</p>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>الفضاء</th><th>الأساس القياسي (Standard Basis)</th><th>البعد (dim)</th></tr></thead>
+        <tbody>
+          <tr><td>ℝ³</td><td>{(1,0,0), (0,1,0), (0,0,1)}</td><td>3</td></tr>
+          <tr><td>P₂</td><td>{1, x, x²}</td><td>3</td></tr>
+          <tr><td>M₂ₓ₂</td><td>E₁₁, E₁₂, E₂₁, E₂₂</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ④ INTERACTIVE LAB -->
+  <section id="tab-lab" class="panel">
+    <div class="card">
+      <h2>مختبر التحقق من الاستقلال الخطي والفضاءات الجزئية (ℝ³)</h2>
+      <p class="sub">أدخل 3 متجهات في ℝ³ لحساب المحدد (det) والتحقق من الاستقلال الخطي وهل تشكل أساساً لـ ℝ³.</p>
+      <div class="lab-grid">
+        <div><label>v₁ = (x, y, z)</label><input id="v1" value="1, 0, 0"></div>
+        <div><label>v₂ = (x, y, z)</label><input id="v2" value="0, 1, 0"></div>
+        <div><label>v₃ = (x, y, z)</label><input id="v3" value="0, 0, 1"></div>
+      </div>
+      <div style="display:flex; gap:0.5rem; margin-bottom:0.8rem;">
+        <button class="btn emerald" onclick="checkVectors()">تحقق من الاستقلال والأساس</button>
+        <button class="btn ghost" onclick="setDepExample()">مثال مرتبط خطياً</button>
+      </div>
+      <div class="out-box" id="vecLabOut">Ready.</div>
+    </div>
+  </section>
+
+  <!-- ⑤ QUESTION BANK -->
+  <section id="tab-bank" class="panel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>بنك أسئلة جبر الخطي — مادة النهائي</h2>
+          <p class="sub">اختر الإجابة لمعرفة الحل الفوري والشرح.</p>
+        </div>
+        <span class="badge" id="scoreBadge">النتيجة: 0 / 6</span>
+      </div>
+      <div id="questionsContainer"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function parseVec(str) {
+  const parts = str.split(/[,،\s]+/).map(Number).filter(n => !isNaN(n));
+  return parts.length === 3 ? parts : null;
+}
+
+function setDepExample() {
+  document.getElementById('v1').value = '1, 2, 3';
+  document.getElementById('v2').value = '2, 4, 6';
+  document.getElementById('v3').value = '1, 0, 1';
+  checkVectors();
+}
+
+function checkVectors() {
+  const v1 = parseVec(document.getElementById('v1').value);
+  const v2 = parseVec(document.getElementById('v2').value);
+  const v3 = parseVec(document.getElementById('v3').value);
+  const out = document.getElementById('vecLabOut');
+  if (!v1 || !v2 || !v3) { out.textContent = 'أدخل 3 متجهات صحيحة بثلاثة مكونات لكل منها.'; return; }
+  const det =
+    v1[0] * (v2[1]*v3[2] - v2[2]*v3[1]) -
+    v1[1] * (v2[0]*v3[2] - v2[2]*v3[0]) +
+    v1[2] * (v2[0]*v3[1] - v2[1]*v3[0]);
+  const isLI = Math.abs(det) > 1e-9;
+  out.textContent =
+    `Matrix rows: [${v1.join(', ')}] ; [${v2.join(', ')}] ; [${v3.join(', ')}]
+` +
+    `det(A) = ${det.toFixed(4)}
+` +
+    `Linearly Independent: ${isLI ? 'YES (det != 0)' : 'NO (Linearly Dependent, det = 0)'}
+` +
+    `Basis for R^3: ${isLI ? 'YES (dim = 3)' : 'NO'}`;
+}
+
+const qs = [
+  { q: 'أي من البديهيات التالية يمثل وجود المعكوس الجمعي في الفضاء المتجه؟', opts: ['V2', 'V4', 'V5', 'V10'], ans: 2, sol: 'V5 تنص على وجود (−u) بحيث u + (−u) = 0.' },
+  { q: 'ما هو بعد فضاء كثيرات الحدود P₃؟', opts: ['3', '4', '5', '2'], ans: 1, sol: 'الأساس هو {1, x, x², x³} لذا dim(P₃) = 4.' },
+  { q: 'أي مجموعة جزئية من ℝ² لا تمثل فضاءً جزئياً؟', opts: ['{(x,y) : y = 2x}', '{(x,y) : y = x + 1}', '{(0,0)}', 'ℝ²'], ans: 1, sol: 'لا تحتوي المتجه الصفري (0,0) لأن 0 ≠ 0 + 1.' },
+  { q: 'إذا كان det(A) = 0 لمصفوفة 3×3 فإن أعمدتها:', opts: ['مستقلة خطياً', 'مرتبطة خطياً', 'تشكل أساساً لـ ℝ³', 'متعامدة دائماً'], ans: 1, sol: 'انعدام المحدد يعني ارتباطاً خطياً.' },
+  { q: 'ما قيمة 1·u في بديهيات الفضاء المتجه؟', opts: ['0', 'u', '−u', 'غير معرفة'], ans: 1, sol: 'البديهية V10 هي (1·u = u).' },
+  { q: 'أي من التالي شرط كافٍ لتكون مجموعة من 3 متجهات أساساً لـ ℝ³؟', opts: ['أن تكون مستقلة خطياً فقط', 'أن تولد ℝ³ فقط', 'مستقلة خطياً وتولد ℝ³', 'أن تحتوي (0,0,0)'], ans: 2, sol: 'الأساس يجب أن يجمع بين الاستقلال الخطي والتوليد.' }
+];
+
+let chosen = {};
+function renderQs() {
+  const wrap = document.getElementById('questionsContainer');
+  let okCount = 0;
+  wrap.innerHTML = qs.map((item, i) => {
+    const sel = chosen[i];
+    if (sel === item.ans) okCount++;
+    return `
+      <div class="q-card">
+        <strong>س${i+1}. ${item.q}</strong>
+        <div class="opts">
+          ${item.opts.map((o, idx) => {
+            let c = 'opt';
+            if (sel !== undefined) {
+              if (idx === item.ans) c += ' ok';
+              else if (idx === sel) c += ' no';
+            }
+            return `<button class="${c}" onclick="pick(${i}, ${idx})">${o}</button>`;
+          }).join('')}
+        </div>
+        <div class="sol ${sel !== undefined ? 'show' : ''}"><strong>الشرح:</strong> ${item.sol}</div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('scoreBadge').textContent = `النتيجة: ${okCount} / ${qs.length}`;
+}
+function pick(qi, oi) { chosen[qi] = oi; renderQs(); }
+renderQs();
+checkVectors();
+</script>
+</body>
+</html>
