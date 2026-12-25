@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StatSphere — Midterm (Statistics) &amp; Final (Probability) Platform</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef3f9;
+    --surface-3: #e2e9f3;
+    --primary: #1f8a65;
+    --secondary: #256fa3;
+    --accent: #b47b2b;
+    --pink: #b5537c;
+    --purple: #6658b8;
+    --blue: #3b6ea5;
+    --text: #1e293b;
+    --muted: #52637a;
+    --border: #cbd5e1;
+    --shadow: 0 8px 22px rgba(30, 41, 59, 0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.75; overflow-x: hidden; font-size: 16.5px; }
+  body.rtl { direction: rtl; }
+  header {
+    background: linear-gradient(135deg, #ffffff 0%, #f1f6fc 55%, #eef7f3 100%);
+    padding: 1.2rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .top-bar { max-width: 1360px; margin: 0 auto 0.7rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+  .brand-row { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
+  h1 { font-size: clamp(1.5rem, 2.7vw, 2rem); }
+  h1 span.grad { background: linear-gradient(90deg, #1b7f5c, #226da3, #5b4db3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .badge { display: inline-flex; align-items: center; gap: 0.35rem; background: rgba(31,138,101,0.12); color: #16654a; border: 1px solid rgba(31,138,101,0.35); padding: 0.22rem 0.8rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+  .lang-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--secondary); padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+  .horizontal-stepper { max-width: 1360px; margin: 0 auto 0.7rem; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; }
+  .step-pill { background: rgba(255,255,255,0.92); border: 1px solid var(--border); border-radius: 999px; padding: 0.45rem 0.7rem; color: var(--muted); font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+  .step-pill.active { background: linear-gradient(90deg, #2a9d78, #3b8ec4); color: #fff; border-color: transparent; }
+  .progress-track { max-width: 1360px; margin: 0 auto; height: 6px; background: rgba(30,41,59,0.1); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 16.66%; background: linear-gradient(90deg, #2a9d78, #3b8ec4, #7c6fd6); }
+  main { max-width: 1360px; margin: 1.4rem auto; padding: 0 1.25rem; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.4rem; margin-bottom: 1.25rem; box-shadow: var(--shadow); }
+  .card-header-flex { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+  .card h2 { color: #1d5d8a; font-size: 1.3rem; }
+  .sub { color: var(--muted); font-size: 0.92rem; }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .pdf-btn { background: linear-gradient(90deg, #d99b66, #c97b9c); color: #fff; border: none; padding: 0.48rem 0.95rem; border-radius: 10px; font-weight: 800; font-size: 0.84rem; cursor: pointer; }
+  .pdf-btn.secondary-pdf { background: linear-gradient(90deg, #8c82d8, #6b9ac4); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem; }
+  .ws-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 0.85rem 1rem; margin-bottom: 1.1rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+  button.action { background: var(--secondary); color: #fff; border: none; padding: 0.48rem 0.92rem; border-radius: 10px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+  button.action.emerald { background: var(--primary); }
+  button.action.purple { background: var(--purple); }
+  button.action.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .participant-strip { max-width: 1360px; margin: 0.6rem auto 0; background: rgba(255,255,255,0.92); border: 1px solid var(--border); border-radius: 12px; padding: 0.5rem 0.8rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem; font-size: 0.84rem; }
+  .participant-inputs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+  .participant-inputs input { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0.34rem 0.65rem; font-size: 0.83rem; }
+  .roster-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .roster-chip { background: rgba(31,138,101,0.14); border: 1px solid rgba(31,138,101,0.35); padding: 0.16rem 0.55rem; border-radius: 999px; font-size: 0.78rem; }
+  .live-wall-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 0.95rem 1.1rem; margin-bottom: 1.1rem; }
+  .live-wall-form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.55rem; }
+  .live-wall-form input, .live-wall-form select { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 0.45rem 0.7rem; font-size: 0.86rem; }
+  .live-wall-form input.msg-input { flex: 1 1 260px; }
+  .live-feed-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.65rem; margin-top: 0.8rem; }
+  .live-entry-card { background: #fff; border: 1px solid var(--border); border-inline-start: 3.5px solid var(--primary); border-radius: 10px; padding: 0.65rem 0.8rem; font-size: 0.85rem; }
+  .formula-card, .lecture-card, .ws-question-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.15rem; margin-bottom: 0.85rem; }
+  .formula-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 0.55rem 0.75rem; font-family: 'Cambria Math', serif; direction: ltr; text-align: center; margin: 0.4rem 0; }
+  .ws-opts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.55rem; margin-top: 0.55rem; }
+  .ws-opt { background: #fff; border: 1.5px solid var(--border); border-radius: 10px; padding: 0.58rem 0.8rem; text-align: start; font-weight: 600; cursor: pointer; }
+  .ws-opt.correct { border-color: var(--primary); background: rgba(31,138,101,0.15); color: #16654a; }
+  .ws-opt.wrong { border-color: var(--pink); background: rgba(181,83,124,0.15); color: #8a2c56; }
+  .ws-sol { display: none; margin-top: 0.65rem; background: rgba(102,88,184,0.1); border-inline-start: 3px solid var(--purple); padding: 0.55rem 0.8rem; border-radius: 8px; font-size: 0.89rem; }
+  .ws-sol.visible { display: block; }
+  .calc-drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 999; justify-content: flex-end; }
+  .calc-drawer-backdrop.open { display: flex; }
+  .calc-drawer { width: min(440px, 96vw); height: 100%; background: #fff; padding: 1rem; overflow-y: auto; }
+  .calc-screen { background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 0.75rem; margin-bottom: 0.75rem; direction: ltr; text-align: right; font-family: monospace; }
+  .calc-out { font-size: 1.4rem; font-weight: 800; color: #52b788; }
+  .calc-keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; margin-bottom: 0.9rem; direction: ltr; }
+  .ckey { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.5rem 0.25rem; font-weight: 700; cursor: pointer; }
+  .calc-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 0.8rem; margin-bottom: 0.75rem; }
+  .calc-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; margin-bottom: 0.5rem; }
+  .calc-row input, .calc-box select { width: 100%; padding: 0.4rem; border-radius: 8px; border: 1px solid #cbd5e1; }
+  #printSheet { display: none; }
+  @media print { header, main, footer { display: none !important; } #printSheet { display: block !important; padding: 10mm; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <div class="brand-row">
+      <h1>Stat<span class="grad">Sphere</span></h1>
+      <span class="badge" id="topBadge">Expanded Statistics &amp; Probability Hub • English Additions</span>
+    </div>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">العربية / English</button>
+  </div>
+
+  <div class="horizontal-stepper">
+    <button class="step-pill active" id="step-formulas" onclick="goStep('formulas', 1, this)">① Formulas (PDF)</button>
+    <button class="step-pill" id="step-summaries" onclick="goStep('summaries', 2, this)">② Summaries (PDF)</button>
+    <button class="step-pill" id="step-probability" onclick="goStep('probability', 3, this)">③ Probability Lab</button>
+    <button class="step-pill" id="step-worksheets" onclick="goStep('worksheets', 4, this)">④ Question Bank</button>
+    <button class="step-pill" id="step-studyguide" onclick="goStep('studyguide', 5, this)">⑤ Study Guide (PDF)</button>
+    <button class="step-pill" id="step-games" onclick="goStep('games', 6, this)">⑥ Stat Games</button>
+  </div>
+
+  <div class="participant-strip" id="participantBar">
+    <div class="participant-inputs">
+      <strong>Participant / Student:</strong>
+      <input type="text" id="studentNameInput" placeholder="Student / Participant Name" oninput="syncParticipantToPrint()">
+      <input type="text" id="studentIdInput" placeholder="ID / Section" style="width:165px;" oninput="syncParticipantToPrint()">
+      <button class="action emerald" style="padding:0.32rem 0.75rem; font-size:0.8rem;" onclick="joinParticipantRoster()">Join Roster</button>
+    </div>
+    <div class="roster-chips" id="rosterChips">
+      <span style="color:var(--muted);">Active Participants: None yet</span>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+</header>
+
+<main>
+  <div class="ws-toolbar" id="trackFilterBar">
+    <div class="controls">
+      <strong style="color:#1d5d8a;">Study Track:</strong>
+      <button class="action ghost" id="trackBtn-midterm" onclick="setStudyTrack('midterm')">Midterm — Descriptive Stats (Topics 1–8)</button>
+      <button class="action ghost" id="trackBtn-final_prob" onclick="setStudyTrack('final_prob')">Final — Probability (Topics 9–10)</button>
+      <button class="action emerald" id="trackBtn-all" onclick="setStudyTrack('all')">All (Midterm + Final)</button>
+    </div>
+    <div class="controls">
+      <button class="action purple" onclick="toggleCalcDrawer()">🧮 Scientific Calc (nPr · nCr · Binomial)</button>
+      <span class="badge" id="trackStatusBadge">Mode: All (Midterm + Final)</span>
+    </div>
+  </div>
+
+  <section id="tab-formulas" class="panel active">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2>Comprehensive Statistics &amp; Probability Formula Reference</h2>
+          <p class="sub">Descriptive Statistics and Probability formulas with PDF export.</p>
+        </div>
+        <div class="header-actions">
+          <button class="pdf-btn" onclick="exportPdfSection('formulas')">⬇ Download Formulas PDF</button>
+          <button class="pdf-btn secondary-pdf" onclick="exportPdfSection('formulas_prob')">⬇ Final Probability Formulas PDF</button>
+        </div>
+      </div>
+      <div class="grid-3" id="formulasContainer"></div>
+    </div>
+  </section>
+
+  <section id="tab-summaries" class="panel">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2>Expanded Study Summaries &amp; Tabular Worked Examples</h2>
+          <p class="sub">Summaries across Descriptive Statistics and Probability.</p>
+        </div>
+        <div class="header-actions">
+          <button class="pdf-btn" onclick="exportPdfSection('summaries')">⬇ Download Summaries PDF</button>
+          <button class="pdf-btn secondary-pdf" onclick="exportPdfSection('studyguide')">⬇ Download Study Guide PDF</button>
+        </div>
+      </div>
+      <div class="ws-toolbar">
+        <div>
+          <strong style="color:#1d5d8a;">Unified Study Guide:</strong>
+          <span style="font-size:0.86rem; color:var(--muted);">Synchronized across all tabs and printable PDFs.</span>
+        </div>
+        <button class="action purple" onclick="goStep('studyguide', 5, document.getElementById('step-studyguide'))">Open Full Study Guide</button>
+      </div>
+      <div class="grid-2" id="summariesContainer"></div>
+    </div>
+  </section>
+
+  <section id="tab-probability" class="panel">
+    <div class="card">
+      <h2>Interactive Probability Lab (nPr · nCr · Binomial)</h2>
+      <div class="grid-3" style="margin-top:0.8rem;">
+        <div class="formula-card"><strong>n</strong><input type="number" id="labN" value="6" min="1" max="12" oninput="updateProbLab()"></div>
+        <div class="formula-card"><strong>r / k</strong><input type="number" id="labR" value="2" min="0" max="12" oninput="updateProbLab()"></div>
+        <div class="formula-card"><strong>p</strong><input type="number" id="labP" value="0.4" step="0.05" min="0" max="1" oninput="updateProbLab()"></div>
+      </div>
+      <div class="grid-3" id="probLabOut" style="margin-top:0.75rem;"></div>
+    </div>
+  </section>
+
+  <section id="tab-worksheets" class="panel">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2>Multiple-Choice Question Bank (Q81–Q86 Sample Space Included)</h2>
+          <p class="sub">Interactive practice with instant checking and PDF export.</p>
+        </div>
+        <div class="header-actions">
+          <button class="pdf-btn" onclick="exportPdfSection('worksheet_key')">⬇ Question Bank + Key PDF</button>
+          <button class="pdf-btn secondary-pdf" onclick="exportPdfSection('participation_summary')">⬇ Participation Summary PDF</button>
+        </div>
+      </div>
+
+      <div class="ws-toolbar">
+        <div class="controls">
+          <select id="lectureFilter" onchange="renderWorksheetList()">
+            <option value="all">All Topics (Q81–Q86 Sample)</option>
+            <option value="9">Sample Space (Q81–Q86)</option>
+          </select>
+        </div>
+        <div class="controls">
+          <button class="action purple" onclick="toggleAllSolutions()">Show / Hide All Solutions</button>
+          <span class="badge" id="wsScoreBadge">Score: 0 / 6</span>
+        </div>
+      </div>
+
+      <div class="live-wall-card" id="studentLiveWall">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+          <div>
+            <strong style="color:var(--secondary); font-size:0.98rem;">Interactive Student Participation Wall</strong>
+            <div style="font-size:0.8rem; color:var(--muted);">Post an answer, solution step, or question to appear on the active roster and PDF summary.</div>
+          </div>
+        </div>
+        <div class="live-wall-form">
+          <select id="liveTopicSelect">
+            <option value="Descriptive Stats">Descriptive Stats</option>
+            <option value="Probability & Venn">Probability &amp; Venn</option>
+            <option value="Permutations & Combinations">Permutations &amp; Combinations</option>
+            <option value="Binomial">Binomial</option>
+            <option value="Question / Note">Question / Note</option>
+          </select>
+          <input type="text" class="msg-input" id="liveContributionInput" placeholder="Type your answer, solution step, or question...">
+          <button class="action emerald" onclick="postStudentContribution()">Post Contribution</button>
+        </div>
+        <div class="live-feed-list" id="liveContributionsFeed"></div>
+      </div>
+
+      <div class="ws-toolbar">
+        <div>
+          <strong style="color:#1d5d8a;">Sample Space Expansion (Q81–Q86):</strong>
+          <span style="font-size:0.86rem; color:var(--muted);">Coins, dice, balls, coin + die, complement, and sample space definition with ÷ notation.</span>
+        </div>
+      </div>
+      <div id="worksheetListContainer"></div>
+    </div>
+  </section>
+
+  <section id="tab-studyguide" class="panel">
+    <div class="card">
+      <div class="card-header-flex">
+        <div>
+          <h2>Course Study Guide</h2>
+          <p class="sub">Integrated study guide with printable PDF support.</p>
+        </div>
+        <button class="pdf-btn" onclick="exportPdfSection('studyguide')">⬇ Download Study Guide PDF</button>
+      </div>
+      <div class="grid-2" id="studyGuideContainer"></div>
+    </div>
+  </section>
+
+  <section id="tab-games" class="panel">
+    <div class="card">
+      <h2>Statistical &amp; Probability Games Arcade</h2>
+      <p class="sub">Total Arcade XP: <strong id="totalArcadeScore">0</strong></p>
+    </div>
+  </section>
+</main>
+
+<div id="printSheet"></div>
+
+<div class="calc-drawer-backdrop" id="calcDrawerBackdrop" onclick="if(event.target===this)toggleCalcDrawer()">
+  <aside class="calc-drawer" dir="ltr">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+      <strong>🧮 Built-in Scientific Statistics Calculator</strong>
+      <button class="action ghost" onclick="toggleCalcDrawer()">✕</button>
+    </div>
+    <div class="calc-screen">
+      <div id="sciExpr" style="font-size:0.85rem; color:#94a3b8;"></div>
+      <div class="calc-out" id="sciOut">0</div>
+    </div>
+    <div class="calc-keys">
+      <button class="ckey" onclick="sciClear()">AC</button>
+      <button class="ckey" onclick="sciAppend('(')">(</button>
+      <button class="ckey" onclick="sciAppend(')')">)</button>
+      <button class="ckey" onclick="sciFact()">n!</button>
+      <button class="ckey" onclick="sciAppend('/')">÷</button>
+      <button class="ckey" onclick="sciAppend('7')">7</button>
+      <button class="ckey" onclick="sciAppend('8')">8</button>
+      <button class="ckey" onclick="sciAppend('9')">9</button>
+      <button class="ckey" onclick="sciSqrt()">√x</button>
+      <button class="ckey" onclick="sciAppend('*')">×</button>
+      <button class="ckey" onclick="sciAppend('4')">4</button>
+      <button class="ckey" onclick="sciAppend('5')">5</button>
+      <button class="ckey" onclick="sciAppend('6')">6</button>
+      <button class="ckey" onclick="sciAppend('**2')">x²</button>
+      <button class="ckey" onclick="sciAppend('-')">−</button>
+      <button class="ckey" onclick="sciAppend('1')">1</button>
+      <button class="ckey" onclick="sciAppend('2')">2</button>
+      <button class="ckey" onclick="sciAppend('3')">3</button>
+      <button class="ckey" onclick="sciAppend('**')">xʸ</button>
+      <button class="ckey" onclick="sciAppend('+')">+</button>
+      <button class="ckey" style="grid-column:span 3;" onclick="sciAppend('0')">0</button>
+      <button class="ckey" onclick="sciAppend('.')">.</button>
+      <button class="ckey" style="background:#1f8a65; color:#fff;" onclick="sciEval()">=</button>
+    </div>
+
+    <div class="calc-box">
+      <strong style="color:#1d5d8a;">Permutations &amp; Combinations (Final)</strong>
+      <div class="calc-row" style="margin-top:0.4rem;">
+        <div><label>n</label><input type="number" id="cPermN" value="6"></div>
+        <div><label>r</label><input type="number" id="cPermR" value="2"></div>
+        <div style="display:flex; align-items:flex-end;"><button class="action emerald" style="width:100%;" onclick="runPermCombCalc()">Compute</button></div>
+      </div>
+      <div id="cPermCombOut" style="font-weight:700;"></div>
+    </div>
+
+    <div class="calc-box">
+      <strong style="color:#5b21b6;">Binomial Distribution (Final)</strong>
+      <div class="calc-row" style="margin-top:0.4rem;">
+        <div><label>n</label><input type="number" id="cBinN" value="5"></div>
+        <div><label>p</label><input type="number" id="cBinP" value="0.4" step="0.05"></div>
+        <div><label>k</label><input type="number" id="cBinK" value="2"></div>
+      </div>
+      <div style="display:flex; gap:0.45rem;">
+        <select id="cBinMode">
+          <option value="eq">P(X = k)</option>
+          <option value="le">P(X ≤ k)</option>
+          <option value="ge">P(X ≥ k)</option>
+        </select>
+        <button class="action purple" onclick="runBinomCalc()">Compute Binomial</button>
+      </div>
+      <div id="cBinOut" style="font-weight:700; margin-top:0.4rem;"></div>
+    </div>
+
+    <div class="calc-box">
+      <strong style="color:#16654a;">Quick Descriptive Stats (Midterm)</strong>
+      <input type="text" id="cDescData" value="3, 5, 7, 9, 12" placeholder="Enter comma-separated values" style="width:100%; padding:0.4rem; border-radius:8px; border:1px solid #cbd5e1; margin:0.4rem 0;">
+      <button class="action" onclick="runDescCalc()">Compute Mean, Variance &amp; SD</button>
+      <div id="cDescOut" style="font-weight:700; margin-top:0.4rem;"></div>
+    </div>
+  </aside>
+</div>
+
+<script>
+const formulasData = [
+  { lec: 'Topic 1–2', title: 'Mean, Variance & SD', box: 's² = Σ(x − x̄)² ÷ (n − 1)' },
+  { lec: 'Topic 9', title: 'Union & Conditional Probability', box: 'P(A | B) = P(A ∩ B) ÷ P(B)' },
+  { lec: 'Topic 10', title: 'Permutations, Combinations & Binomial', box: 'P(X = k) = (n C k) · pᵏ · (1 − p)ⁿ⁻ᵏ' }
+];
+const summariesData = [
+  { num: 'Midterm', title: 'Descriptive Statistics Summary', body: 'Measures of centre, spread, IQR fences, and empirical rule.' },
+  { num: 'Final', title: 'Probability & Counting Summary', body: 'Sample space, complement, Venn diagrams, nPr, nCr, and Binomial distribution.' }
+];
+const studyGuideData = [
+  { unit: 'Module 1', title: 'Exam Checklist', body: 'Verify sample vs. population, check n − 1, and confirm order sensitivity in counting.' },
+  { unit: 'Module 2', title: 'Probability Workflow', body: 'Identify P(A ∩ B) and denominator P(B) before computing conditional probability.' }
+];
+const questionsData = [
+  { id: 81, lec: 9, q: 'How many elements are in the sample space S when tossing two coins once?', opts: ['2', '4', '6', '8'], ans: 1, sol: 'S = {HH, HT, TH, TT} → 4 outcomes.' },
+  { id: 82, lec: 9, q: 'How many outcomes are in the sample space when rolling two fair dice?', opts: ['12', '24', '36', '6'], ans: 2, sol: '6 × 6 = 36 outcomes.' },
+  { id: 83, lec: 9, q: 'A box has 3 red and 2 blue balls; how many color outcomes for one draw?', opts: ['2', '3', '5', '6'], ans: 2, sol: '3 + 2 = 5 outcomes.' },
+  { id: 84, lec: 9, q: 'How many outcomes for tossing one coin and one die together?', opts: ['8', '10', '12', '36'], ans: 2, sol: '2 × 6 = 12 outcomes.' },
+  { id: 85, lec: 9, q: "If P(A) = 0.35, what is P(A')?", opts: ['0.35', '0.65', '1.35', '0.15'], ans: 1, sol: "1 − 0.35 = 0.65." },
+  { id: 86, lec: 9, q: 'Which statement accurately defines sample space S?', opts: ['Certain outcomes only', 'Set of all possible outcomes', 'Probability of A only', 'Mean of values'], ans: 1, sol: 'S is the set of all possible outcomes.' }
+];
+
+let userAnswers = {};
+let showAllSols = false;
+let activeParticipants = [];
+let studentContributions = [];
+let arcadeTotal = 0;
+
+function renderAll() {
+  document.getElementById('formulasContainer').innerHTML = formulasData.map(f => `<div class="formula-card"><strong>${f.lec}</strong><h3>${f.title}</h3><div class="formula-box">${f.box}</div></div>`).join('');
+  document.getElementById('summariesContainer').innerHTML = summariesData.map(s => `<div class="lecture-card"><span class="badge">${s.num}</span><h3>${s.title}</h3><p class="sub">${s.body}</p></div>`).join('');
+  document.getElementById('studyGuideContainer').innerHTML = studyGuideData.map(g => `<div class="lecture-card"><span class="badge">${g.unit}</span><h3>${g.title}</h3><p class="sub">${g.body}</p></div>`).join('');
+  renderWorksheetList();
+  renderRosterChips();
+  renderContributionsFeed();
+  updateProbLab();
+}
+
+function renderWorksheetList() {
+  const letters = ['A','B','C','D'];
+  let correct = 0;
+  document.getElementById('worksheetListContainer').innerHTML = questionsData.map(q => {
+    const chosen = userAnswers[q.id];
+    if (chosen === q.ans) correct++;
+    return `
+      <div class="ws-question-card">
+        <strong>Q${q.id}. ${q.q}</strong>
+        <div class="ws-opts-grid">
+          ${q.opts.map((o, idx) => {
+            let cls = 'ws-opt';
+            if (chosen !== undefined) {
+              if (idx === q.ans) cls += ' correct';
+              else if (idx === chosen) cls += ' wrong';
+            }
+            return `<button class="${cls}" onclick="userAnswers[${q.id}]=${idx};renderWorksheetList()">${letters[idx]}) ${o}</button>`;
+          }).join('')}
+        </div>
+        <div class="ws-sol ${showAllSols || chosen !== undefined ? 'visible' : ''}"><strong>Solution:</strong> ${q.sol}</div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('wsScoreBadge').textContent = `Score: ${correct} / ${questionsData.length}`;
+}
+
+function toggleAllSolutions() { showAllSols = !showAllSols; renderWorksheetList(); }
+function goStep(tabId, stepNum, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.step-pill').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  if (btn) btn.classList.add('active');
+  document.getElementById('progressBar').style.width = ((stepNum / 6) * 100) + '%';
+}
+function toggleLang() { document.body.classList.toggle('rtl'); }
+function setStudyTrack(track) {
+  const b = document.getElementById('trackStatusBadge');
+  b.textContent = track === 'midterm' ? 'Mode: Midterm — Descriptive Stats (Topics 1–8)' : track === 'final_prob' ? 'Mode: Final — Probability (Topics 9–10)' : 'Mode: All (Midterm + Final)';
+}
+
+function joinParticipantRoster() {
+  const name = (document.getElementById('studentNameInput').value || '').trim();
+  const sid = (document.getElementById('studentIdInput').value || '').trim();
+  if (!name) return;
+  const label = sid ? `${name} (${sid})` : name;
+  if (!activeParticipants.includes(label)) activeParticipants.push(label);
+  renderRosterChips();
+  syncParticipantToPrint();
+}
+function renderRosterChips() {
+  const box = document.getElementById('rosterChips');
+  if (!activeParticipants.length) {
+    box.innerHTML = '<span style="color:var(--muted);">Active Participants: None yet</span>';
+    return;
+  }
+  box.innerHTML = '<span style="color:var(--muted);">Active Participants:</span>' + activeParticipants.map(p => `<span class="roster-chip">✓ ${p}</span>`).join('');
+}
+function syncParticipantToPrint() {}
+
+function postStudentContribution() {
+  const name = (document.getElementById('studentNameInput').value || '').trim() || 'Participant';
+  const sid = (document.getElementById('studentIdInput').value || '').trim();
+  const topic = document.getElementById('liveTopicSelect').value;
+  const msg = (document.getElementById('liveContributionInput').value || '').trim();
+  if (!msg) return;
+  const label = sid ? `${name} (${sid})` : name;
+  if (!activeParticipants.includes(label)) { activeParticipants.push(label); renderRosterChips(); }
+  studentContributions.unshift({ author: label, topic, text: msg, time: new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) });
+  document.getElementById('liveContributionInput').value = '';
+  renderContributionsFeed();
+}
+function renderContributionsFeed() {
+  const feed = document.getElementById('liveContributionsFeed');
+  if (!studentContributions.length) {
+    feed.innerHTML = '<div style="color:var(--muted); font-size:0.84rem;">No contributions yet — type a note and click Post Contribution.</div>';
+    return;
+  }
+  feed.innerHTML = studentContributions.map(c => `<div class="live-entry-card"><strong>${c.author}</strong> • ${c.topic} (${c.time})<div>${c.text}</div></div>`).join('');
+}
+
+function bigComb(n, r) {
+  if (r < 0 || r > n) return 0n;
+  r = Math.min(r, n - r);
+  let num = 1n, den = 1n;
+  for (let i = 1; i <= r; i++) { num *= BigInt(n - r + i); den *= BigInt(i); }
+  return num / den;
+}
+function bigPerm(n, r) {
+  if (r < 0 || r > n) return 0n;
+  let res = 1n; for (let i = 0; i < r; i++) res *= BigInt(n - i);
+  return res;
+}
+function updateProbLab() {
+  const n = parseInt(document.getElementById('labN').value, 10) || 6;
+  const r = Math.min(n, Math.max(0, parseInt(document.getElementById('labR').value, 10) || 0));
+  const p = Math.min(1, Math.max(0, parseFloat(document.getElementById('labP').value) || 0.4));
+  const pmf = Number(bigComb(n, r)) * Math.pow(p, r) * Math.pow(1 - p, n - r);
+  document.getElementById('probLabOut').innerHTML = `
+    <div class="formula-card"><strong>nPr</strong><div class="formula-box">${bigPerm(n,r)}</div></div>
+    <div class="formula-card"><strong>nCr</strong><div class="formula-box">${bigComb(n,r)}</div></div>
+    <div class="formula-card"><strong>Binomial P(X = k)</strong><div class="formula-box">${pmf.toFixed(4)}</div></div>
+  `;
+}
+
+let sciBuf = '';
+function toggleCalcDrawer() { document.getElementById('calcDrawerBackdrop').classList.toggle('open'); runPermCombCalc(); runBinomCalc(); runDescCalc(); }
+function sciAppend(t) { sciBuf += t; document.getElementById('sciExpr').textContent = sciBuf; }
+function sciClear() { sciBuf = ''; document.getElementById('sciExpr').textContent = ''; document.getElementById('sciOut').textContent = '0'; }
+function sciSqrt() { sciEval(); const v = parseFloat(document.getElementById('sciOut').textContent); if (v >= 0) { sciBuf = String(Math.sqrt(v)); sciEval(); } }
+function sciFact() { sciEval(); const n = Math.floor(parseFloat(document.getElementById('sciOut').textContent)); let r = 1n; for (let i = 2; i <= n; i++) r *= BigInt(i); document.getElementById('sciOut').textContent = r.toString(); }
+function sciEval() { try { const v = Function('"use strict"; return (' + (sciBuf || '0') + ')')(); document.getElementById('sciOut').textContent = String(v); } catch(e) { document.getElementById('sciOut').textContent = 'Error'; } }
+function runPermCombCalc() {
+  const n = parseInt(document.getElementById('cPermN').value, 10), r = parseInt(document.getElementById('cPermR').value, 10);
+  if (n < 0 || r < 0 || r > n) { document.getElementById('cPermCombOut').textContent = 'Ensure 0 ≤ r ≤ n'; return; }
+  document.getElementById('cPermCombOut').textContent = `P(${n},${r}) = ${bigPerm(n,r)} | C(${n},${r}) = ${bigComb(n,r)}`;
+}
+function runBinomCalc() {
+  const n = parseInt(document.getElementById('cBinN').value, 10), p = parseFloat(document.getElementById('cBinP').value), k = parseInt(document.getElementById('cBinK').value, 10);
+  const mode = document.getElementById('cBinMode').value;
+  if (n < 1 || k < 0 || k > n || p < 0 || p > 1) { document.getElementById('cBinOut').textContent = 'Check inputs: n ≥ 1, 0 ≤ k ≤ n, 0 ≤ p ≤ 1'; return; }
+  const pmf = (i) => Number(bigComb(n,i)) * Math.pow(p,i) * Math.pow(1-p,n-i);
+  let val = mode === 'eq' ? pmf(k) : (mode === 'le' ? Array.from({length:k+1},(_,i)=>pmf(i)).reduce((a,b)=>a+b,0) : Array.from({length:n-k+1},(_,j)=>pmf(k+j)).reduce((a,b)=>a+b,0));
+  document.getElementById('cBinOut').textContent = `Prob = ${val.toFixed(6)} | μ = ${(n*p).toFixed(3)}, σ = ${Math.sqrt(n*p*(1-p)).toFixed(3)}`;
+}
+function runDescCalc() {
+  const arr = (document.getElementById('cDescData').value || '').split(/[,\s]+/).map(Number).filter(x => !isNaN(x));
+  if (!arr.length) { document.getElementById('cDescOut').textContent = 'Enter valid numbers.'; return; }
+  const mean = arr.reduce((a,b)=>a+b,0)/arr.length;
+  const s2 = arr.length > 1 ? arr.reduce((a,b)=>a+(b-mean)**2,0)/(arr.length-1) : 0;
+  document.getElementById('cDescOut').textContent = `n=${arr.length}, Mean=${mean.toFixed(3)}, s²=${s2.toFixed(3)}, s=${Math.sqrt(s2).toFixed(3)}`;
+}
+
+function exportPdfSection(mode) {
+  const pName = (document.getElementById('studentNameInput').value || '').trim() || 'Participant / Student';
+  const pId = (document.getElementById('studentIdInput').value || '').trim() || 'N/A';
+  const sheet = document.getElementById('printSheet');
+  if (mode === 'participation_summary') {
+    sheet.innerHTML = `<h1>Student Participation &amp; Progress Summary — StatSphere</h1><p><strong>Participant:</strong> ${pName} | <strong>ID / Section:</strong> ${pId}</p><p><strong>Contributions:</strong> ${studentContributions.length}</p>`;
+  } else {
+    sheet.innerHTML = `<h1>StatSphere — ${mode}</h1><p><strong>Participant:</strong> ${pName} | <strong>ID / Section:</strong> ${pId}</p>`;
+  }
+  setTimeout(() => window.print(), 100);
+}
+
+renderAll();
+</script>
+</body>
+</html>
