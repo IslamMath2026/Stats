@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalcQuiz — Calculus II Smart Lab</title>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #192540;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --border: #263554;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: radial-gradient(circle at top right, #1d3557, #0b1120 70%);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0;
+    }
+    .wrap { max-width: 940px; margin: 0 auto; padding: 0 20px; }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .progress-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    main { padding: 22px 0 48px; }
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    select, input[type="number"], button {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    button:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary { background: #0284c7; border-color: #0284c7; }
+    .btn-success { background: #15803d; border-color: #15803d; }
+    .btn-subtle { background: var(--surface); }
+    .score-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(21,128,61,0.18), rgba(2,132,199,0.16));
+      border: 1px solid rgba(56,189,248,0.35);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      font-size: 1rem;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .q-num { font-size: 0.82rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .q-tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .q-prompt { font-size: 1.08rem; margin-bottom: 14px; }
+    .options { display: grid; gap: 9px; }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .opt:hover { border-color: var(--accent); }
+    .opt.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.14); }
+    .opt.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.14); }
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .hint-btn {
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(56,189,248,0.4);
+    }
+    .idea-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    .idea-box strong { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top-bar">
+      <div>
+        <h1>CalcQuiz — Calculus II Smart Lab</h1>
+        <div class="subtitle">Sequences (9.1) &amp; Improper Integrals • Built-in Clue &amp; Concept Flow</div>
+      </div>
+      <div class="progress-pill" id="answeredPill">Answered: 0 / 0</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="toolbar">
+      <label>
+        Topic
+        <select id="topicSelect">
+          <option value="all">All Lectures</option>
+          <option value="seq">Sequences (9.1)</option>
+          <option value="imp">Improper Integrals</option>
+        </select>
+      </label>
+      <label>
+        Questions
+        <input id="countInput" type="number" min="3" max="25" value="8" />
+      </label>
+      <label>
+        Study Mode
+        <select id="modeSelect">
+          <option value="guided">Guided (Instant Idea + Check)</option>
+          <option value="exam">Exam (Grade on Submit)</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="generateQuiz()">New Set</button>
+      <button class="btn-success" onclick="gradeQuiz()">Submit &amp; Check</button>
+      <button class="btn-subtle" onclick="toggleAllIdeas()">Toggle All Ideas</button>
+    </div>
+
+    <div id="scoreBanner" class="score-banner"></div>
+    <div id="quizContainer"></div>
+  </main>
+
+  <script>
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pick = (arr) => arr[randInt(0, arr.length - 1)];
+    const shuffle = (arr) => {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+
+    let questions = [];
+    let allIdeasVisible = false;
+
+    function qSeqPattern() {
+      const k = randInt(2, 5);
+      const terms = [1, 2, 3, 4].map(n => `\\frac{${n}}{${n + k}}`);
+      const ans = `\\frac{n}{n+${k}}`;
+      return {
+        tag: 'Sequences • General Term',
+        prompt: `Find the general term $a_n$ for $${terms.join(', ')}, \\dots$ ($n \\ge 1$).`,
+        options: shuffle([ans, `\\frac{n+${k}}{n}`, `(-1)^n \\frac{n}{n+${k}}`, `\\frac{1}{n+${k}}`]),
+        answer: ans,
+        idea: `Match each index $n$ to the fraction: numerator is $n$, denominator is $n + ${k}$, and signs stay positive.`
+      };
+    }
+
+    function qSeqAlternating() {
+      const negFirst = Math.random() < 0.5;
+      const r = pick([2, 3, 4]);
+      const sign = negFirst ? '(-1)^n' : '(-1)^{n+1}';
+      const terms = [1, 2, 3, 4].map(n => `${(negFirst ? n % 2 === 1 : n % 2 === 0) ? '-' : ''}\\frac{1}{${r}^{${n}}}`);
+      const ans = `\\frac{${sign}}{${r}^n}`;
+      return {
+        tag: 'Sequences • Alternating',
+        prompt: `Identify $a_n$ for $${terms.join(', ')}, \\dots$`,
+        options: shuffle([ans, `\\frac{${negFirst ? '(-1)^{n+1}' : '(-1)^n'}}{${r}^n}`, `\\frac{${sign}}{${r}n}`, `\\text{No formula}`]),
+        answer: ans,
+        idea: `Flip sign first (${negFirst ? 'odd $n$ negative $\\to (-1)^n$' : 'even $n$ negative $\\to (-1)^{n+1}$'}), then spot powers of $${r}$ in the denominator.`
+      };
+    }
+
+    function qSeqSpecialLimit() {
+      const b = pick([2, 3, 4, 5]);
+      const ans = `e^{${b}}`;
+      return {
+        tag: 'Sequences • Special Limit',
+        prompt: `Evaluate $\\lim_{n\\to\\infty} \\left(1 + \\frac{${b}}{n}\\right)^n$.`,
+        options: shuffle([ans, `${b}e`, `e^{1/${b}}`, `\\text{D.N.E}`]),
+        answer: ans,
+        idea: `Recognize the $1^{\\infty}$ compound-growth form $\\lim_{n\\to\\infty}(1 + b/n)^n = e^b$ with $b = ${b}$.`
+      };
+    }
+
+    function qSeqOscillation() {
+      const c = pick([1, 2, 3]);
+      const ans = `\\text{Diverges (D.N.E)}`;
+      return {
+        tag: 'Sequences • Convergence',
+        prompt: `Does $\\{${c} + (-1)^n\\}_{n=1}^{\\infty}$ converge or diverge?`,
+        options: shuffle([ans, `\\text{Converges to } ${c}`, `\\text{Converges to } 0`, `\\text{Converges to } 1`]),
+        answer: ans,
+        idea: `Test odd vs. even $n$: values bounce between $${c-1}$ and $${c+1}$, so no single limit exists.`
+      };
+    }
+
+    function qImpPTest() {
+      const a = randInt(1, 3);
+      const p = pick([2, 3, 4]);
+      const denom = (p - 1) * Math.pow(a, p - 1);
+      const ans = `\\text{Converges to } \\frac{1}{${denom}}`;
+      return {
+        tag: 'Improper Integrals • p-Rule',
+        prompt: `Evaluate $\\int_{${a}}^{\\infty} \\frac{1}{x^{${p}}}\\,dx$.`,
+        options: shuffle([ans, `\\text{Diverges}`, `\\text{Converges to } \\frac{1}{${a}}`, `\\text{Converges to } 0`]),
+        answer: ans,
+        idea: `Since $p = ${p} > 1$, it converges; antiderivative is $-\\frac{1}{${p-1}x^{${p-1}}}$, evaluated from $${a}$ to $\\infty$.`
+      };
+    }
+
+    function qImpExponential() {
+      const k = pick([2, 3, 5]);
+      const ans = `\\text{Converges to } \\frac{1}{${k}}`;
+      return {
+        tag: 'Improper Integrals • Exponential',
+        prompt: `Evaluate $\\int_{-\\infty}^{0} e^{${k}x}\\,dx$.`,
+        options: shuffle([ans, `\\text{Diverges}`, `\\text{Converges to } ${k}`, `\\text{Converges to } 0`]),
+        answer: ans,
+        idea: `Replace $-\\infty$ with $m$: $\\frac{1}{${k}}e^{${k}x}$ hits $\\frac{1}{${k}}$ at $0$ and decays to $0$ as $m \\to -\\infty$.`
+      };
+    }
+
+    function qImpArctan() {
+      const useFour = Math.random() < 0.5;
+      const ans = useFour ? '\\text{Converges to } \\frac{\\pi}{4}' : '\\text{Converges to } \\frac{\\pi}{2}';
+      return {
+        tag: 'Improper Integrals • Inverse Tan',
+        prompt: useFour ? 'Evaluate $\\int_{0}^{\\infty} \\frac{dx}{x^2 + 4}$.' : 'Evaluate $\\int_{0}^{\\infty} \\frac{dx}{x^2 + 1}$.',
+        options: shuffle([ans, '\\text{Diverges}', '\\text{Converges to } \\pi', '\\text{Converges to } 0']),
+        answer: ans,
+        idea: useFour
+          ? 'Match $\\int \\frac{dx}{x^2+a^2} = \\frac{1}{a}\\tan^{-1}(x/a)$ with $a=2$, then use $\\tan^{-1}(\\infty)=\\frac{\\pi}{2}$.'
+          : 'Antiderivative is $\\tan^{-1}(x)$; evaluate $\\tan^{-1}(\\infty) - \\tan^{-1}(0) = \\frac{\\pi}{2}$.'
+      };
+    }
+
+    const poolByTopic = {
+      seq: [qSeqPattern, qSeqAlternating, qSeqSpecialLimit, qSeqOscillation],
+      imp: [qImpPTest, qImpExponential, qImpArctan]
+    };
+
+    function generateQuiz() {
+      const topic = document.getElementById('topicSelect').value;
+      const count = Math.max(3, Math.min(25, Number(document.getElementById('countInput').value) || 8));
+      const pool = topic === 'all' ? [...poolByTopic.seq, ...poolByTopic.imp] : poolByTopic[topic];
+      questions = Array.from({ length: count }, () => pick(pool)());
+      allIdeasVisible = false;
+      document.getElementById('scoreBanner').style.display = 'none';
+      renderQuiz();
+    }
+
+    function updateProgress() {
+      const answered = questions.filter((_, i) => document.querySelector(`input[name="q${i}"]:checked`)).length;
+      document.getElementById('answeredPill').textContent = `Answered: ${answered} / ${questions.length}`;
+    }
+
+    function renderQuiz() {
+      const mode = document.getElementById('modeSelect').value;
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = questions.map((q, i) => `
+        <article class="q-card">
+          <div class="q-head">
+            <span class="q-num">Question ${i + 1}</span>
+            <span class="q-tag">${q.tag}</span>
+          </div>
+          <div class="q-prompt">${q.prompt}</div>
+          <div class="options">
+            ${q.options.map((opt, oIdx) => `
+              <label class="opt" id="opt-${i}-${oIdx}">
+                <input type="radio" name="q${i}" value="${oIdx}" onchange="onAnswer(${i}, ${oIdx})" />
+                <span>$${opt}$</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="q-footer">
+            <button type="button" class="hint-btn" onclick="toggleIdea(${i})">Key Idea</button>
+          </div>
+          <div class="idea-box" id="idea-${i}" style="display:${mode === 'guided' ? 'block' : 'none'}">
+            <strong>Idea:</strong> ${q.idea}
+          </div>
+        </article>
+      `).join('');
+      updateProgress();
+      if (window.MathJax?.typesetPromise) MathJax.typesetPromise();
+    }
+
+    function toggleIdea(i) {
+      const el = document.getElementById(`idea-${i}`);
+      el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function toggleAllIdeas() {
+      allIdeasVisible = !allIdeasVisible;
+      questions.forEach((_, i) => {
+        document.getElementById(`idea-${i}`).style.display = allIdeasVisible ? 'block' : 'none';
+      });
+    }
+
+    function onAnswer(qIdx, oIdx) {
+      updateProgress();
+      if (document.getElementById('modeSelect').value !== 'guided') return;
+      const q = questions[qIdx];
+      q.options.forEach((opt, i) => {
+        const el = document.getElementById(`opt-${qIdx}-${i}`);
+        el.classList.remove('correct', 'wrong');
+        if (opt === q.answer) el.classList.add('correct');
+        else if (i === oIdx) el.classList.add('wrong');
+      });
+      document.getElementById(`idea-${qIdx}`).style.display = 'block';
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      questions.forEach((q, i) => {
+        const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+        const chosenVal = chosen ? q.options[Number(chosen.value)] : null;
+        if (chosenVal === q.answer) score++;
+        q.options.forEach((opt, oIdx) => {
+          const el = document.getElementById(`opt-${i}-${oIdx}`);
+          el.classList.remove('correct', 'wrong');
+          if (opt === q.answer) el.classList.add('correct');
+          else if (chosen && Number(chosen.value) === oIdx) el.classList.add('wrong');
+        });
+        document.getElementById(`idea-${i}`).style.display = 'block';
+      });
+      const pct = Math.round((score / questions.length) * 100);
+      const banner = document.getElementById('scoreBanner');
+      banner.style.display = 'block';
+      banner.innerHTML = `<strong>Score:</strong> ${score} / ${questions.length} (${pct}%)`;
+    }
+
+    generateQuiz();
+  </script>
+</body>
+</html>
