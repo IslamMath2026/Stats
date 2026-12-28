@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalcQuiz — Calculus II Worksheet Lab</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #192540;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --border: #263554;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: radial-gradient(circle at top right, #1d3557, #0b1120 70%);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0;
+    }
+    .wrap { max-width: 940px; margin: 0 auto; padding: 0 20px; }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .progress-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    main { padding: 22px 0 48px; }
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    select, button {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    button:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary { background: #0284c7; border-color: #0284c7; }
+    .btn-success { background: #15803d; border-color: #15803d; }
+    .btn-subtle { background: var(--surface); }
+    .score-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(21,128,61,0.18), rgba(2,132,199,0.16));
+      border: 1px solid rgba(56,189,248,0.35);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      font-size: 1rem;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .q-num { font-size: 0.82rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .q-tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .q-prompt { font-size: 1.08rem; margin-bottom: 14px; }
+    .options { display: grid; gap: 9px; }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .opt:hover { border-color: var(--accent); }
+    .opt.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.14); }
+    .opt.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.14); }
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .hint-btn {
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(56,189,248,0.4);
+    }
+    .idea-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    .idea-box strong { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top-bar">
+      <div>
+        <h1>CalcQuiz — Calculus II Worksheet Lab</h1>
+        <div class="subtitle">Exact Examples from Section 9.1 &amp; Improper Integrals Worksheets</div>
+      </div>
+      <div class="progress-pill" id="answeredPill">Answered: 0 / 0</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="toolbar">
+      <label>
+        Worksheet Section
+        <select id="topicSelect">
+          <option value="all">All Worksheet Examples</option>
+          <option value="seq">Section 9.1 — Sequences</option>
+          <option value="imp">Improper Integrals Exercises</option>
+        </select>
+      </label>
+      <label>
+        Order
+        <select id="orderSelect">
+          <option value="worksheet">Worksheet Order</option>
+          <option value="shuffle">Shuffle Questions</option>
+        </select>
+      </label>
+      <label>
+        Study Mode
+        <select id="modeSelect">
+          <option value="guided">Guided (Idea + Check)</option>
+          <option value="exam">Exam (Grade on Submit)</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" id="reloadBtn">Reload Worksheet</button>
+      <button type="button" class="btn-success" id="gradeBtn">Submit &amp; Check</button>
+      <button type="button" class="btn-subtle" id="toggleIdeasBtn">Toggle All Ideas</button>
+    </div>
+
+    <div id="scoreBanner" class="score-banner"></div>
+    <div id="quizContainer"></div>
+  </main>
+
+  <script>
+    const WORKSHEET_BANK = [
+      {
+        section: 'seq',
+        tag: 'Section 9.1 • First 5 Terms',
+        prompt: 'Write the first five terms of {n / (n + 1)} for n = 1, 2, 3, ...',
+        promptTex: '\\left\\{\\frac{n}{n+1}\\right\\}_{n=1}^{\\infty}',
+        options: [
+          '1/2, 2/3, 3/4, 4/5, 5/6',
+          '1, 1/2, 1/3, 1/4, 1/5',
+          '-1/2, 2/3, -3/4, 4/5, -5/6',
+          '1/2, -1/4, 1/8, -1/16, 1/32'
+        ],
+        optionsTex: [
+          '\\frac{1}{2}, \\frac{2}{3}, \\frac{3}{4}, \\frac{4}{5}, \\frac{5}{6}',
+          '1, \\frac{1}{2}, \\frac{1}{3}, \\frac{1}{4}, \\frac{1}{5}',
+          '-\\frac{1}{2}, \\frac{2}{3}, -\\frac{3}{4}, \\frac{4}{5}, -\\frac{5}{6}',
+          '\\frac{1}{2}, -\\frac{1}{4}, \\frac{1}{8}, -\\frac{1}{16}, \\frac{1}{32}'
+        ],
+        answer: '1/2, 2/3, 3/4, 4/5, 5/6',
+        idea: 'Substitute n = 1, 2, 3, 4, 5 directly into n/(n+1).'
+      },
+      {
+        section: 'seq',
+        tag: 'Section 9.1 • Alternating Terms',
+        prompt: 'Write the first five terms of {(-1)^(n+1) / 2^n} for n = 1, 2, 3, ...',
+        promptTex: '\\left\\{\\frac{(-1)^{n+1}}{2^n}\\right\\}_{n=1}^{\\infty}',
+        options: [
+          '1/2, -1/4, 1/8, -1/16, 1/32',
+          '-1/2, 1/4, -1/8, 1/16, -1/32',
+          '1/2, 1/4, 1/8, 1/16, 1/32',
+          '1/3, -1/9, 1/27, -1/81, 1/243'
+        ],
+        optionsTex: [
+          '\\frac{1}{2}, -\\frac{1}{4}, \\frac{1}{8}, -\\frac{1}{16}, \\frac{1}{32}',
+          '-\\frac{1}{2}, \\frac{1}{4}, -\\frac{1}{8}, \\frac{1}{16}, -\\frac{1}{32}',
+          '\\frac{1}{2}, \\frac{1}{4}, \\frac{1}{8}, \\frac{1}{16}, \\frac{1}{32}',
+          '\\frac{1}{3}, -\\frac{1}{9}, \\frac{1}{27}, -\\frac{1}{81}, \\frac{1}{243}'
+        ],
+        answer: '1/2, -1/4, 1/8, -1/16, 1/32',
+        idea: 'Odd n starts positive (+1/2), even n is negative, and denominators are powers of 2.'
+      },
+      {
+        section: 'seq',
+        tag: 'Section 9.1 • General Term',
+        prompt: 'Find the general term a_n for -1/2, 2/3, -3/4, 4/5, ...',
+        promptTex: '-\\frac{1}{2}, \\frac{2}{3}, -\\frac{3}{4}, \\frac{4}{5}, \\dots',
+        options: [
+          '(-1)^n * n/(n+1)',
+          '(-1)^(n+1) * n/(n+1)',
+          'n/(n+1)',
+          '(-1)^n / (n+1)'
+        ],
+        optionsTex: [
+          '(-1)^n \\frac{n}{n+1}',
+          '(-1)^{n+1} \\frac{n}{n+1}',
+          '\\frac{n}{n+1}',
+          '(-1)^n \\frac{1}{n+1}'
+        ],
+        answer: '(-1)^n * n/(n+1)',
+        idea: 'Signs alternate starting negative -> (-1)^n; numerator is n and denominator is n+1.'
+      },
+      {
+        section: 'seq',
+        tag: 'Section 9.1 • General Term',
+        prompt: 'Find the general term a_n for 1/3, -1/9, 1/27, -1/81, ...',
+        promptTex: '\\frac{1}{3}, -\\frac{1}{9}, \\frac{1}{27}, -\\frac{1}{81}, \\dots',
+        options: [
+          '(-1)^(n+1) / 3^n',
+          '(-1)^n / 3^n',
+          '(-1)^(n+1) / (3n)',
+          '1 / 3^n'
+        ],
+        optionsTex: [
+          '\\frac{(-1)^{n+1}}{3^n}',
+          '\\frac{(-1)^n}{3^n}',
+          '\\frac{(-1)^{n+1}}{3n}',
+          '\\frac{1}{3^n}'
+        ],
+        answer: '(-1)^(n+1) / 3^n',
+        idea: 'Signs alternate starting positive -> (-1)^(n+1); denominators are powers of 3.'
+      },
+      {
+        section: 'seq',
+        tag: 'Section 9.1 • Limit',
+        prompt: 'Determine the limit behavior of {cos(1/n)}.',
+        promptTex: '\\left\\{\\cos\\left(\\frac{1}{n}\\right)\\right\\}_{n=1}^{\\infty}',
+        options: [
+          'Converges to 1',
+          'Converges to 0',
+          'Diverges (D.N.E)',
+          'Converges to -1'
+        ],
+        optionsTex: [
+          '\\text{Converges to } 1',
+          '\\text{Converges to } 0',
+          '\\text{Diverges (D.N.E)}',
+          '\\text{Converges to } -1'
+        ],
+        answer: 'Converges to 1',
+        idea: 'As n -> inf, 1/n -> 0, and cos is continuous at 0, so cos(0) = 1.'
+      },
+      {
+        section: 'seq',
+        tag: 'Section 9.1 • Bounded vs. Convergent',
+        prompt: 'Determine the limit behavior of {sin(n)}.',
+        promptTex: '\\{\\sin(n)\\}_{n=1}^{\\infty}',
+        options: [
+          'Diverges (bounded != convergent)',
+          'Converges to 0',
+          'Converges to 1',
+          'Converges to pi/2'
+        ],
+        optionsTex: [
+          '\\text{Diverges (bounded } \\neq \\text{ convergent)}',
+          '\\text{Converges to } 0',
+          '\\text{Converges to } 1',
+          '\\text{Converges to } \\frac{\\pi}{2}'
+        ],
+        answer: 'Diverges (bounded != convergent)',
+        idea: 'Boundedness does not guarantee convergence; sin(n) oscillates in [-1, 1] with no single limit.'
+      },
+      {
+        section: 'seq',
+        tag: 'Section 9.1 • Oscillation',
+        prompt: 'Determine the limit behavior of {1 + (-1)^n}.',
+        promptTex: '\\{1 + (-1)^n\\}_{n=1}^{\\infty}',
+        options: [
+          'Diverges (alternates between 0 and 2)',
+          'Converges to 1',
+          'Converges to 0',
+          'Converges to 2'
+        ],
+        optionsTex: [
+          '\\text{Diverges (0 and 2)}',
+          '\\text{Converges to } 1',
+          '\\text{Converges to } 0',
+          '\\text{Converges to } 2'
+        ],
+        answer: 'Diverges (alternates between 0 and 2)',
+        idea: 'Odd n gives 0 and even n gives 2; non-unique limit means divergence.'
+      },
+      {
+        section: 'seq',
+        tag: 'Section 9.1 • L\'Hopital',
+        prompt: 'Evaluate the limit of {n / e^n}.',
+        promptTex: '\\left\\{\\frac{n}{e^n}\\right\\}_{n=1}^{\\infty}',
+        options: [
+          'Converges to 0',
+          'Diverges to infinity',
+          'Converges to 1',
+          'Converges to e'
+        ],
+        optionsTex: [
+          '\\text{Converges to } 0',
+          '\\text{Diverges to } \\infty',
+          '\\text{Converges to } 1',
+          'e'
+        ],
+        answer: 'Converges to 0',
+        idea: 'Apply L\'Hopital\'s rule to x/e^x -> 1/e^x -> 0 as n -> inf.'
+      },
+      {
+        section: 'seq',
+        tag: 'Section 9.1 • Inverse Tan',
+        prompt: 'Evaluate the limit of {arctan(n)}.',
+        promptTex: '\\{\\tan^{-1}(n)\\}_{n=1}^{\\infty}',
+        options: [
+          'Converges to pi/2',
+          'Converges to 0',
+          'Converges to pi',
+          'Diverges (D.N.E)'
+        ],
+        optionsTex: [
+          '\\text{Converges to } \\frac{\\pi}{2}',
+          '\\text{Converges to } 0',
+          '\\pi',
+          '\\text{Diverges (D.N.E)}'
+        ],
+        answer: 'Converges to pi/2',
+        idea: 'As n -> inf, arctan(n) approaches its horizontal asymptote pi/2.'
+      },
+      {
+        section: 'imp',
+        tag: 'Exercise 1 • [1, ∞)',
+        prompt: 'Determine convergence of integral from 1 to inf of (1 / x^3) dx.',
+        promptTex: '\\int_{1}^{\\infty} \\frac{1}{x^3}\\,dx',
+        options: [
+          'Converges to 1/2',
+          'Diverges',
+          'Converges to 1/3',
+          'Converges to 1'
+        ],
+        optionsTex: [
+          '\\text{Converges to } \\frac{1}{2}',
+          '\\text{Diverges}',
+          '\\text{Converges to } \\frac{1}{3}',
+          '\\text{Converges to } 1'
+        ],
+        answer: 'Converges to 1/2',
+        idea: 'Antiderivative is -1/(2x^2); evaluating from 1 to inf gives 0 - (-1/2) = 1/2.'
+      },
+      {
+        section: 'imp',
+        tag: 'Exercise 2 • [1, ∞)',
+        prompt: 'Determine convergence of integral from 1 to inf of (1 / sqrt(x)) dx.',
+        promptTex: '\\int_{1}^{\\infty} \\frac{1}{\\sqrt{x}}\\,dx',
+        options: [
+          'Diverges',
+          'Converges to 2',
+          'Converges to 1/2',
+          'Converges to 1'
+        ],
+        optionsTex: [
+          '\\text{Diverges}',
+          '\\text{Converges to } 2',
+          '\\text{Converges to } \\frac{1}{2}',
+          '\\text{Converges to } 1'
+        ],
+        answer: 'Diverges',
+        idea: 'Here p = 1/2 <= 1, so the p-integral diverges.'
+      },
+      {
+        section: 'imp',
+        tag: 'Exercise 3 • [2, ∞)',
+        prompt: 'Determine convergence of integral from 2 to inf of (1 / x^4) dx.',
+        promptTex: '\\int_{2}^{\\infty} \\frac{1}{x^4}\\,dx',
+        options: [
+          'Converges to 1/24',
+          'Diverges',
+          'Converges to 1/8',
+          'Converges to 1/3'
+        ],
+        optionsTex: [
+          '\\text{Converges to } \\frac{1}{24}',
+          '\\text{Diverges}',
+          '\\text{Converges to } \\frac{1}{8}',
+          '\\text{Converges to } \\frac{1}{3}'
+        ],
+        answer: 'Converges to 1/24',
+        idea: 'Antiderivative is -1/(3x^3); at x = 2, 1/(3 * 8) = 1/24.'
+      },
+      {
+        section: 'imp',
+        tag: 'Exercise 4 • [0, ∞)',
+        prompt: 'Determine convergence of integral from 0 to inf of 4 e^(-2x) dx.',
+        promptTex: '\\int_{0}^{\\infty} 4e^{-2x}\\,dx',
+        options: [
+          'Converges to 2',
+          'Diverges',
+          'Converges to 4',
+          'Converges to 1/2'
+        ],
+        optionsTex: [
+          '\\text{Converges to } 2',
+          '\\text{Diverges}',
+          '\\text{Converges to } 4',
+          '\\text{Converges to } \\frac{1}{2}'
+        ],
+        answer: 'Converges to 2',
+        idea: 'Antiderivative is -2e^(-2x); as t -> inf, -2e^(-2t) -> 0, leaving 2.'
+      },
+      {
+        section: 'imp',
+        tag: 'Exercise 5 • [0, ∞)',
+        prompt: 'Determine convergence of integral from 0 to inf of dx / (x^2 + 1).',
+        promptTex: '\\int_{0}^{\\infty} \\frac{dx}{x^2 + 1}',
+        options: [
+          'Converges to pi/2',
+          'Diverges',
+          'Converges to pi',
+          'Converges to 0'
+        ],
+        optionsTex: [
+          '\\text{Converges to } \\frac{\\pi}{2}',
+          '\\text{Diverges}',
+          '\\pi',
+          '0'
+        ],
+        answer: 'Converges to pi/2',
+        idea: 'Antiderivative is arctan(x); arctan(inf) - arctan(0) = pi/2.'
+      },
+      {
+        section: 'imp',
+        tag: 'Exercise 6 • (-∞, 0]',
+        prompt: 'Determine convergence of integral from -inf to 0 of e^(5x) dx.',
+        promptTex: '\\int_{-\\infty}^{0} e^{5x}\\,dx',
+        options: [
+          'Converges to 1/5',
+          'Diverges',
+          'Converges to 5',
+          'Converges to -1/5'
+        ],
+        optionsTex: [
+          '\\text{Converges to } \\frac{1}{5}',
+          '\\text{Diverges}',
+          '5',
+          '-\\frac{1}{5}'
+        ],
+        answer: 'Converges to 1/5',
+        idea: 'Antiderivative is (1/5)e^(5x); (1/5)(1 - 0) = 1/5.'
+      },
+      {
+        section: 'imp',
+        tag: 'Exercise 7 • (-∞, 2]',
+        prompt: 'Determine convergence of integral from -inf to 2 of dx / (x^2 + 4).',
+        promptTex: '\\int_{-\\infty}^{2} \\frac{dx}{x^2 + 4}',
+        options: [
+          'Converges to 3*pi/8',
+          'Diverges',
+          'Converges to pi/4',
+          'Converges to pi/8'
+        ],
+        optionsTex: [
+          '\\text{Converges to } \\frac{3\\pi}{8}',
+          '\\text{Diverges}',
+          '\\frac{\\pi}{4}',
+          '\\frac{\\pi}{8}'
+        ],
+        answer: 'Converges to 3*pi/8',
+        idea: 'Antiderivative is (1/2)arctan(x/2); (1/2)(pi/4 - (-pi/2)) = 3*pi/8.'
+      },
+      {
+        section: 'imp',
+        tag: 'Exercise 8 • (-∞, 0]',
+        prompt: 'Determine convergence of integral from -inf to 0 of x^2 dx.',
+        promptTex: '\\int_{-\\infty}^{0} x^2\\,dx',
+        options: [
+          'Diverges',
+          'Converges to 0',
+          'Converges to 1/3',
+          'Converges to -1/3'
+        ],
+        optionsTex: [
+          '\\text{Diverges}',
+          '0',
+          '\\frac{1}{3}',
+          '-\\frac{1}{3}'
+        ],
+        answer: 'Diverges',
+        idea: 'Antiderivative is x^3/3; as k -> -inf, 0 - k^3/3 = infinity, so it diverges.'
+      }
+    ];
+
+    let questions = [];
+    let allIdeasVisible = false;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function texOrFallback(tex, plain) {
+      if (typeof katex !== 'undefined' && typeof katex.renderToString === 'function') {
+        try {
+          return katex.renderToString(tex, { throwOnError: false });
+        } catch (e) {
+          return plain;
+        }
+      }
+      return plain;
+    }
+
+    function loadWorksheet() {
+      const topic = document.getElementById('topicSelect').value;
+      const order = document.getElementById('orderSelect').value;
+      const filtered = topic === 'all' ? [...WORKSHEET_BANK] : WORKSHEET_BANK.filter(q => q.section === topic);
+      const ordered = order === 'shuffle' ? shuffle(filtered) : filtered;
+      questions = ordered.map(q => {
+        const paired = q.options.map((opt, idx) => ({ plain: opt, tex: q.optionsTex[idx] }));
+        return { ...q, shuffledOpts: shuffle(paired) };
+      });
+      allIdeasVisible = false;
+      document.getElementById('scoreBanner').style.display = 'none';
+      renderQuiz();
+    }
+
+    function updateProgress() {
+      const answered = questions.filter((_, i) => document.querySelector(`input[name="q${i}"]:checked`)).length;
+      document.getElementById('answeredPill').textContent = `Answered: ${answered} / ${questions.length}`;
+    }
+
+    function renderQuiz() {
+      const mode = document.getElementById('modeSelect').value;
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = questions.map((q, i) => `
+        <article class="q-card">
+          <div class="q-head">
+            <span class="q-num">Question ${i + 1}</span>
+            <span class="q-tag">${q.tag}</span>
+          </div>
+          <div class="q-prompt">${q.prompt} <span style="margin-left:8px;">${texOrFallback(q.promptTex, '')}</span></div>
+          <div class="options">
+            ${q.shuffledOpts.map((opt, oIdx) => `
+              <label class="opt" id="opt-${i}-${oIdx}">
+                <input type="radio" name="q${i}" value="${oIdx}" data-q="${i}" data-o="${oIdx}" />
+                <span>${texOrFallback(opt.tex, opt.plain)}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="q-footer">
+            <button type="button" class="hint-btn" data-idea-btn="${i}">Key Idea</button>
+          </div>
+          <div class="idea-box" id="idea-${i}" style="display:${mode === 'guided' ? 'block' : 'none'}">
+            <strong>Idea:</strong> ${q.idea}
+          </div>
+        </article>
+      `).join('');
+
+      container.querySelectorAll('input[type="radio"]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          onAnswer(Number(inp.dataset.q), Number(inp.dataset.o));
+        });
+      });
+      container.querySelectorAll('[data-idea-btn]').forEach(btn => {
+        btn.addEventListener('click', () => toggleIdea(Number(btn.dataset.ideaBtn)));
+      });
+
+      updateProgress();
+    }
+
+    function toggleIdea(i) {
+      const el = document.getElementById(`idea-${i}`);
+      el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function toggleAllIdeas() {
+      allIdeasVisible = !allIdeasVisible;
+      questions.forEach((_, i) => {
+        document.getElementById(`idea-${i}`).style.display = allIdeasVisible ? 'block' : 'none';
+      });
+    }
+
+    function onAnswer(qIdx, oIdx) {
+      updateProgress();
+      if (document.getElementById('modeSelect').value !== 'guided') return;
+      const q = questions[qIdx];
+      q.shuffledOpts.forEach((opt, i) => {
+        const el = document.getElementById(`opt-${qIdx}-${i}`);
+        el.classList.remove('correct', 'wrong');
+        if (opt.plain === q.answer) el.classList.add('correct');
+        else if (i === oIdx) el.classList.add('wrong');
+      });
+      document.getElementById(`idea-${qIdx}`).style.display = 'block';
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      questions.forEach((q, i) => {
+        const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+        const chosenVal = chosen ? q.shuffledOpts[Number(chosen.value)].plain : null;
+        if (chosenVal === q.answer) score++;
+        q.shuffledOpts.forEach((opt, oIdx) => {
+          const el = document.getElementById(`opt-${i}-${oIdx}`);
+          el.classList.remove('correct', 'wrong');
+          if (opt.plain === q.answer) el.classList.add('correct');
+          else if (chosen && Number(chosen.value) === oIdx) el.classList.add('wrong');
+        });
+        document.getElementById(`idea-${i}`).style.display = 'block';
+      });
+      const pct = Math.round((score / questions.length) * 100);
+      const banner = document.getElementById('scoreBanner');
+      banner.style.display = 'block';
+      banner.innerHTML = `<strong>Score:</strong> ${score} / ${questions.length} (${pct}%)`;
+    }
+
+    document.getElementById('reloadBtn').addEventListener('click', loadWorksheet);
+    document.getElementById('gradeBtn').addEventListener('click', gradeQuiz);
+    document.getElementById('toggleIdeasBtn').addEventListener('click', toggleAllIdeas);
+    document.getElementById('topicSelect').addEventListener('change', loadWorksheet);
+    document.getElementById('orderSelect').addEventListener('change', loadWorksheet);
+    document.getElementById('modeSelect').addEventListener('change', renderQuiz);
+
+    loadWorksheet();
+  </script>
+</body>
+</html>
