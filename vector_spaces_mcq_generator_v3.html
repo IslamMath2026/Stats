@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vector Spaces MCQ Generator — مولّد أسئلة الفضاءات المتجهة</title>
+
+  <!-- KaTeX for mathematically accurate vectors, matrices, sets, and equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #5b6677;
+      --accent: #2b6cb0;
+      --accent-soft: #ebf4ff;
+      --ok: #1f7a52;
+      --ok-soft: #e8f6ef;
+      --bad: #b42318;
+      --bad-soft: #fef3f2;
+      --border: #dce3ec;
+      --shadow: 0 6px 20px rgba(31, 41, 55, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #eef4fb 0%, #f8fbff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 18px;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      color: #16324f;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 20px auto;
+      box-shadow: var(--shadow);
+    }
+    .controls label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    select, button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+    }
+    select {
+      background: #fff;
+      color: var(--ink);
+      min-width: 185px;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.06s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: #16324f;
+      border-color: #bdd7f5;
+    }
+    .btn-ghost {
+      background: #fff;
+      color: var(--ink);
+    }
+    .stats {
+      margin-right: auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .pill {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #1d4ed8;
+    }
+    .q-stem {
+      overflow-wrap: anywhere;
+      direction: ltr;
+      text-align: left;
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: #111827;
+      margin: 8px 0 14px;
+    }
+    .figure-box {
+      overflow-x: auto;
+      direction: ltr;
+      text-align: center;
+      background: #fafcff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 0 0 14px;
+    }
+    .options {
+      direction: ltr;
+      display: grid;
+      gap: 9px;
+    }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      background: #f9fbfe;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      color: var(--ink);
+      width: 100%;
+    }
+    .opt:hover { border-color: #93c5fd; background: #f2f7ff; }
+    .opt.correct {
+      background: var(--ok-soft);
+      border-color: #65b891;
+      color: var(--ok);
+    }
+    .opt.wrong {
+      background: var(--bad-soft);
+      border-color: #f0958e;
+      color: var(--bad);
+    }
+    .opt-letter {
+      min-width: 24px;
+      font-weight: 700;
+    }
+    .opt-body {
+      flex: 1;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .guide {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border-right: 4px solid var(--accent);
+      display: none;
+    }
+    .guide.show { display: block; }
+    .guide-title {
+      font-weight: 700;
+      color: #16324f;
+      margin-bottom: 5px;
+    }
+    .guide-text {
+      color: #334155;
+    }
+    .katex-display {
+      margin: 0.35em 0;
+    }
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 24px 0 36px;
+    }
+    @media print {
+      .controls, button { display: none !important; }
+      .guide { display: block !important; }
+      body { background: #fff; }
+      .q-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>مولّد أسئلة الفضاءات المتجهة — Vector Spaces MCQ Generator</h1>
+      <p class="subtitle">
+        بنك أسئلة متنوع باللغة الإنجليزية مع صياغة رياضية دقيقة (KaTeX) للمتجهات والمصفوفات وكثيرات الحدود، ورسوم هندسية، وشرح عربي.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" aria-label="Quiz controls">
+      <label>
+        الموضوع / Topic
+        <select id="topicFilter">
+          <option value="all">الكل (All)</option>
+          <option value="visual">تحديد البديهية من الرسم (Visual Axiom)</option>
+          <option value="axioms">البديهيات A1–A5 و M1–M5</option>
+          <option value="counterexamples">أمثلة مضادة وفشل البديهيات</option>
+          <option value="operations">عمليات المتجهات والمصفوفات</option>
+          <option value="polynomials">كثيرات الحدود P₂</option>
+          <option value="subspaces">الفضاءات الجزئية والتركيبات الخطية</option>
+        </select>
+      </label>
+
+      <label>
+        عدد الأسئلة
+        <select id="countSelect">
+          <option value="6">6 أسئلة</option>
+          <option value="8" selected>8 أسئلة</option>
+          <option value="10">10 أسئلة</option>
+          <option value="12">12 سؤالاً</option>
+        </select>
+      </label>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-self:flex-end;">
+        <button class="btn-primary" id="generateBtn" type="button">توليد اختبار جديد</button>
+        <button class="btn-secondary" id="toggleAllGuidesBtn" type="button">إظهار/إخفاء مرشد الحل</button>
+        <button class="btn-ghost" id="printBtn" type="button">طباعة</button>
+      </div>
+
+      <div class="stats">
+        <span class="pill" id="scorePill">النتيجة: 0 / 0</span>
+        <span class="pill" id="bankPill">البنك: 0 سؤال</span>
+      </div>
+    </section>
+
+    <section id="quizContainer"></section>
+  </main>
+
+  <div class="footer-note">
+    مبني على ملخصات محاضرة المتجهات والفضاءات المتجهة (A1–A5, M1–M5, ℝ², ℝ³, M₂ₓ₂, P₂) مع تنسيق رياضي قياسي.
+  </div>
+
+  <script>
+    const QUESTION_BANK = [
+      // Visual Axiom questions
+      {
+        id: "v1",
+        topic: "visual",
+        tag: "Visual Axiom • A5",
+        stem: "Look at the geometric figure showing two opposite arrows starting from the origin: blue arrow \\mathbf{u} = \\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix} and red arrow -\\mathbf{u} meeting at \\mathbf{0} = \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix}. Which axiom does this illustrate?",
+        figure: "a5",
+        options: [
+          "\\text{A1: Closure under addition}",
+          "\\text{A4: Zero vector}",
+          "\\text{A5: Additive inverse}",
+          "\\text{M5: Scalar identity}"
+        ],
+        answer: 2,
+        guide: "في الرسم يظهر المتجه \\mathbf{u} ونظيره الجمعي -\\mathbf{u} بحيث يتحقق \\mathbf{u} + (-\\mathbf{u}) = \\mathbf{0}، وهي البديهية A5."
+      },
+      {
+        id: "v2",
+        topic: "visual",
+        tag: "Visual Axiom • A2",
+        stem: "In the parallelogram diagram below, both paths from the origin reach the same terminal point \\mathbf{u} + \\mathbf{v}. Which axiom is illustrated?",
+        figure: "a2",
+        options: [
+          "\\text{A2: Commutativity of addition}",
+          "\\text{M1: Closure under scalar multiplication}",
+          "\\text{M4: Associativity of scalar multiplication}",
+          "\\text{A5: Additive inverse}"
+        ],
+        answer: 0,
+        guide: "توضّح متوازي الأضلاع أن \\mathbf{u} + \\mathbf{v} = \\mathbf{v} + \\mathbf{u}، وهي بديهية الإبدال في الجمع (A2)."
+      },
+      {
+        id: "v3",
+        topic: "visual",
+        tag: "Visual Axiom • A4",
+        stem: "The diagram shows a vector \\mathbf{u} combined with the zero vector \\mathbf{0} at the origin yielding \\mathbf{u}. Which axiom is depicted?",
+        figure: "a4",
+        options: [
+          "\\text{A3: Associativity of addition}",
+          "\\text{A4: Zero vector}",
+          "\\text{M2: Distributivity over vectors}",
+          "\\text{M3: Distributivity over scalars}"
+        ],
+        answer: 1,
+        guide: "إضافة المتجه الصفري \\mathbf{0} لا تغيّر المتجه: \\mathbf{u} + \\mathbf{0} = \\mathbf{u} (البديهية A4)."
+      },
+      {
+        id: "v4",
+        topic: "visual",
+        tag: "Visual Axiom • M1 / Scaling",
+        stem: "The diagram below shows \\mathbf{u} and a scaled vector 2\\mathbf{u} along the same line of action. Which property is primarily demonstrated?",
+        figure: "m1",
+        options: [
+          "\\text{M1: Closure under scalar multiplication}",
+          "\\text{A5: Additive inverse}",
+          "\\text{A2: Commutativity of addition}",
+          "\\text{A4: Zero vector}"
+        ],
+        answer: 0,
+        guide: "الضرب القياسي يمدّد المتجه أو يقلّصه دون الخروج عن الفضاء، وهو ما يمثّل الإغلاق تحت الضرب القياسي M1."
+      },
+
+      // Axioms A1-A5 & M1-M5
+      {
+        id: "a1",
+        topic: "axioms",
+        tag: "Axioms • M3",
+        stem: "Which axiom is illustrated by (2 + 3)\\mathbf{u} = 2\\mathbf{u} + 3\\mathbf{u} for \\mathbf{u} \\in V?",
+        options: [
+          "\\text{M2: } c(\\mathbf{u} + \\mathbf{v}) = c\\mathbf{u} + c\\mathbf{v}",
+          "\\text{M3: } (c + d)\\mathbf{u} = c\\mathbf{u} + d\\mathbf{u}",
+          "\\text{M4: } c(d\\mathbf{u}) = (cd)\\mathbf{u}",
+          "\\text{A3: } \\mathbf{u} + (\\mathbf{v} + \\mathbf{w}) = (\\mathbf{u} + \\mathbf{v}) + \\mathbf{w}"
+        ],
+        answer: 1,
+        guide: "يتوزع المتجه \\mathbf{u} على مجموع القياسيين c + d، وهي البديهية M3."
+      },
+      {
+        id: "a2",
+        topic: "axioms",
+        tag: "Axioms • M2",
+        stem: "Which axiom corresponds to k(A + B) = kA + kB for A, B \\in M_{2\\times 2} and k \\in \\mathbb{R}?",
+        options: [
+          "\\text{M2: Distributivity over vectors}",
+          "\\text{M3: Distributivity over scalars}",
+          "\\text{M5: Multiplicative identity}",
+          "\\text{A2: Commutativity}"
+        ],
+        answer: 0,
+        guide: "توزيع العدد القياسي k على مجموع مصفوفتين هو البديهية M2."
+      },
+      {
+        id: "a3",
+        topic: "axioms",
+        tag: "Axioms • A3",
+        stem: "Which axiom justifies rewriting (\\mathbf{u} + \\mathbf{v}) + \\mathbf{w} as \\mathbf{u} + (\\mathbf{v} + \\mathbf{w})?",
+        options: [
+          "\\text{A2: Commutativity of addition}",
+          "\\text{A3: Associativity of addition}",
+          "\\text{M4: Associativity of scalar multiplication}",
+          "\\text{A4: Existence of zero vector}"
+        ],
+        answer: 1,
+        guide: "تغيير موضع الأقواس في جمع المتجهات هو بديهية التجميع A3."
+      },
+      {
+        id: "a4",
+        topic: "axioms",
+        tag: "Axioms • M4",
+        stem: "Which axiom states that c(d\\mathbf{u}) = (cd)\\mathbf{u} for all c, d \\in \\mathbb{R} and \\mathbf{u} \\in V?",
+        options: [
+          "\\text{M1: Closure under scalar multiplication}",
+          "\\text{M2: Distributivity over vectors}",
+          "\\text{M3: Distributivity over scalars}",
+          "\\text{M4: Associativity of scalar multiplication}"
+        ],
+        answer: 3,
+        guide: "تجميع الضرب القياسي هو البديهية M4."
+      },
+      {
+        id: "a5",
+        topic: "axioms",
+        tag: "Axioms • M5",
+        stem: "In any vector space V over \\mathbb{R}, what is the multiplicative (scalar) identity axiom M5?",
+        options: [
+          "0 \\cdot \\mathbf{u} = \\mathbf{u}",
+          "1 \\cdot \\mathbf{u} = \\mathbf{u}",
+          "(-1)\\mathbf{u} = \\mathbf{0}",
+          "1 \\cdot \\mathbf{u} = \\mathbf{0}"
+        ],
+        answer: 1,
+        guide: "العنصر المحايد الضربي (القياسي) هو 1 بحيث يحقق 1\\cdot \\mathbf{u} = \\mathbf{u}."
+      },
+
+      // Counterexamples
+      {
+        id: "c1",
+        topic: "counterexamples",
+        tag: "Counterexample • M1",
+        stem: "Let W = \\left\\{ \\begin{bmatrix} x \\\\ y \\end{bmatrix} \\in \\mathbb{R}^2 : x \\ge 0,\\; y \\ge 0 \\right\\}. Which axiom fails and why?",
+        options: [
+          "\\text{A4 fails because } \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix} \\notin W",
+          "\\text{M1 fails because } (-1)\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} -1 \\\\ -1 \\end{bmatrix} \\notin W",
+          "\\text{A1 fails because } \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} + \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} \\notin W",
+          "\\text{M5 fails because } 1 \\cdot \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix} \\neq \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}"
+        ],
+        answer: 1,
+        guide: "الربع الأول مغلق تحت الجمع (A1) ويضم الصفر (A4)، لكنه يفشل في M1 بالضرب في عدد سالب مثل -1."
+      },
+      {
+        id: "c2",
+        topic: "counterexamples",
+        tag: "Counterexample • A4",
+        stem: "Let L = \\left\\{ \\begin{bmatrix} x \\\\ y \\end{bmatrix} \\in \\mathbb{R}^2 : y = 2x + 1 \\right\\}. Why is L not a vector space?",
+        options: [
+          "\\text{Fails M4 because scalar multiplication is not associative}",
+          "\\text{Fails A4 because } \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix} \\notin L \\text{ since } 0 \\neq 2(0)+1",
+          "\\text{Fails M5 because } 1 \\cdot \\mathbf{u} \\neq \\mathbf{u}",
+          "\\text{Fails A2 because addition is not commutative}"
+        ],
+        answer: 1,
+        guide: "الخط المستقيم الذي لا يمر بالأصل لا يحتوي على \\mathbf{0}، لذا تفشل البديهية A4 (كما تفشل A1 وM1 أيضاً)."
+      },
+      {
+        id: "c3",
+        topic: "counterexamples",
+        tag: "Counterexample • M1",
+        stem: "Why does \\mathbb{Z}^2 with standard operations over \\mathbb{R} fail to be a vector space?",
+        options: [
+          "\\text{A2 fails for integer pairs}",
+          "\\text{M1 fails because } \\frac{1}{2}\\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 1/2 \\\\ 0 \\end{bmatrix} \\notin \\mathbb{Z}^2",
+          "\\text{A4 fails because } \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix} \\notin \\mathbb{Z}^2",
+          "\\text{M5 fails because } 1 \\cdot \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}"
+        ],
+        answer: 1,
+        guide: "الضرب بعدد حقيقي غير صحيح مثل \\frac{1}{2} يخرج المتجه خارج \\mathbb{Z}^2 فتفشل M1."
+      },
+      {
+        id: "c4",
+        topic: "counterexamples",
+        tag: "Counterexample • A1",
+        stem: "Consider S = \\left\\{ \\begin{bmatrix} x \\\\ y \\end{bmatrix} \\in \\mathbb{R}^2 : x^2 + y^2 = 1 \\right\\}. Which statement is true?",
+        options: [
+          "S \\text{ is a vector space under standard operations}",
+          "\\text{A4 fails because } \\mathbf{0} \\notin S, \\text{ and A1 fails because } \\mathbf{e}_1 + \\mathbf{e}_2 \\notin S",
+          "\\text{Only M3 fails; A1--A5 all hold}",
+          "\\text{A5 fails because } -\\mathbf{u} \\notin S"
+        ],
+        answer: 1,
+        guide: "دائرة الوحدة لا تحتوي على المتجه الصفري (0^2+0^2=0\\neq 1) ولا تغلق تحت الجمع لأن \\mathbf{e}_1+\\mathbf{e}_2 طوله \\sqrt{2}."
+      },
+
+      // Operations on vectors & matrices
+      {
+        id: "o1",
+        topic: "operations",
+        tag: "Vectors • \\mathbb{R}^2",
+        stem: "Find the column vector \\overrightarrow{P_1 P_2} for P_1(2, -1) and P_2(5, 3), and compute -\\overrightarrow{P_1 P_2}.",
+        options: [
+          "\\overrightarrow{P_1 P_2} = \\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix},\\; -\\overrightarrow{P_1 P_2} = \\begin{bmatrix} -3 \\\\ -4 \\end{bmatrix}",
+          "\\overrightarrow{P_1 P_2} = \\begin{bmatrix} -3 \\\\ -4 \\end{bmatrix},\\; -\\overrightarrow{P_1 P_2} = \\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix}",
+          "\\overrightarrow{P_1 P_2} = \\begin{bmatrix} 7 \\\\ 2 \\end{bmatrix},\\; -\\overrightarrow{P_1 P_2} = \\begin{bmatrix} -7 \\\\ -2 \\end{bmatrix}",
+          "\\overrightarrow{P_1 P_2} = \\begin{bmatrix} 3 \\\\ 2 \\end{bmatrix},\\; -\\overrightarrow{P_1 P_2} = \\begin{bmatrix} -3 \\\\ -2 \\end{bmatrix}"
+        ],
+        answer: 0,
+        guide: "\\overrightarrow{P_1 P_2} = \\begin{bmatrix} 5-2 \\\\ 3-(-1) \\end{bmatrix} = \\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix}، ومعكوسه \\begin{bmatrix} -3 \\\\ -4 \\end{bmatrix}."
+      },
+      {
+        id: "o2",
+        topic: "operations",
+        tag: "Matrices • M_{2\\times 2}",
+        stem: "Given A = \\begin{bmatrix} 2 & -1 \\\\ 4 & 0 \\end{bmatrix} and B = \\begin{bmatrix} -3 & 5 \\\\ 1 & 2 \\end{bmatrix}, compute 2A + B.",
+        options: [
+          "\\begin{bmatrix} 1 & 3 \\\\ 9 & 2 \\end{bmatrix}",
+          "\\begin{bmatrix} -1 & 4 \\\\ 5 & 2 \\end{bmatrix}",
+          "\\begin{bmatrix} 1 & -7 \\\\ 9 & 2 \\end{bmatrix}",
+          "\\begin{bmatrix} 4 & 3 \\\\ 8 & 2 \\end{bmatrix}"
+        ],
+        answer: 0,
+        guide: "2A = \\begin{bmatrix} 4 & -2 \\\\ 8 & 0 \\end{bmatrix}، ثم 2A + B = \\begin{bmatrix} 1 & 3 \\\\ 9 & 2 \\end{bmatrix}."
+      },
+      {
+        id: "o3",
+        topic: "operations",
+        tag: "Vectors • \\mathbb{R}^3",
+        stem: "Compute 3\\mathbf{u} - 2\\mathbf{v} where \\mathbf{u} = \\begin{bmatrix} 1 \\\\ -2 \\\\ 4 \\end{bmatrix} and \\mathbf{v} = \\begin{bmatrix} 2 \\\\ 1 \\\\ -1 \\end{bmatrix}.",
+        options: [
+          "\\begin{bmatrix} -1 \\\\ -8 \\\\ 14 \\end{bmatrix}",
+          "\\begin{bmatrix} 5 \\\\ -4 \\\\ 10 \\end{bmatrix}",
+          "\\begin{bmatrix} -1 \\\\ -4 \\\\ 10 \\end{bmatrix}",
+          "\\begin{bmatrix} 1 \\\\ 8 \\\\ -14 \\end{bmatrix}"
+        ],
+        answer: 0,
+        guide: "3\\mathbf{u} - 2\\mathbf{v} = \\begin{bmatrix} 3-4 \\\\ -6-2 \\\\ 12+2 \\end{bmatrix} = \\begin{bmatrix} -1 \\\\ -8 \\\\ 14 \\end{bmatrix}."
+      },
+      {
+        id: "o4",
+        topic: "operations",
+        tag: "Matrices • M_{2\\times 2}",
+        stem: "What is the additive inverse -A of A = \\begin{bmatrix} -5 & 2 \\\\ 0 & -7 \\end{bmatrix} in M_{2\\times 2}?",
+        options: [
+          "\\begin{bmatrix} 5 & -2 \\\\ 0 & 7 \\end{bmatrix}",
+          "\\begin{bmatrix} -5 & -2 \\\\ 0 & -7 \\end{bmatrix}",
+          "\\begin{bmatrix} 5 & 2 \\\\ 0 & -7 \\end{bmatrix}",
+          "\\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}"
+        ],
+        answer: 0,
+        guide: "نغيّر إشارة كل مدخلة في المصفوفة بحيث يكون A + (-A) = O."
+      },
+
+      // Polynomials P2
+      {
+        id: "p1",
+        topic: "polynomials",
+        tag: "Polynomials • P_2",
+        stem: "Let p(x) = 3 - 2x + x^2 and q(x) = 1 + 4x - x^2 in P_2. Which statement about (p + q)(x) is accurate?",
+        options: [
+          "(p+q)(x) = 4 + 2x, \\text{ which is NOT in } P_2 \\text{ because its degree is } 1",
+          "(p+q)(x) = 4 + 2x, \\text{ which IS in } P_2 \\text{ (degree } \\le 2, \\text{ closed under A1)}",
+          "(p+q)(x) = 4 + 6x + 2x^2 \\in P_2",
+          "(p+q)(x) = 2 - 6x, \\text{ which violates A1}"
+        ],
+        answer: 1,
+        guide: "الفضاء P_2 يشمل كثيرات الحدود ذات الدرجة \\le 2، لذا 4 + 2x ينتمي إلى P_2."
+      },
+      {
+        id: "p2",
+        topic: "polynomials",
+        tag: "Polynomials • P_2",
+        stem: "Compute (2p - 3q)(x) for p(x) = 1 + x^2 and q(x) = 2 - x + x^2 in P_2.",
+        options: [
+          "-4 + 3x - x^2",
+          "8 - 3x - x^2",
+          "-4 - 3x + 5x^2",
+          "4 + 3x + x^2"
+        ],
+        answer: 0,
+        guide: "2p(x) - 3q(x) = (2 + 2x^2) - (6 - 3x + 3x^2) = -4 + 3x - x^2."
+      },
+      {
+        id: "p3",
+        topic: "polynomials",
+        tag: "Polynomials • P_2",
+        stem: "What is the zero vector \\mathbf{0} in the vector space P_2?",
+        options: [
+          "p(x) = 1",
+          "p(x) = 0 + 0x + 0x^2",
+          "p(x) = x^2",
+          "\\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\end{bmatrix}"
+        ],
+        answer: 1,
+        guide: "المتجه الصفري في P_2 هو كثير الحدود الصفري الذي جميع معاملاته تساوي 0."
+      },
+
+      // Subspaces & Linear Combinations
+      {
+        id: "s1",
+        topic: "subspaces",
+        tag: "Subspaces • \\mathbb{R}^3",
+        stem: "Which subset W \\subseteq \\mathbb{R}^3 is a subspace of \\mathbb{R}^3 under standard operations?",
+        options: [
+          "W = \\left\\{ \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} : x + 2y - z = 0 \\right\\}",
+          "W = \\left\\{ \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} : x + 2y - z = 3 \\right\\}",
+          "W = \\left\\{ \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} : x \\ge 0 \\right\\}",
+          "W = \\left\\{ \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} : xy = 0 \\right\\}"
+        ],
+        answer: 0,
+        guide: "المستوى المار بنقطة الأصل (المعادلة المتجانسة) هو فضاء جزئي، بينما الإزاحة 3 تمنع وجود الصفر."
+      },
+      {
+        id: "s2",
+        topic: "subspaces",
+        tag: "Linear Combo • \\mathbb{R}^2",
+        stem: "Express \\mathbf{w} = \\begin{bmatrix} 7 \\\\ 4 \\end{bmatrix} as a linear combination c_1\\mathbf{e}_1 + c_2\\mathbf{e}_2.",
+        options: [
+          "7\\mathbf{e}_1 + 4\\mathbf{e}_2",
+          "4\\mathbf{e}_1 + 7\\mathbf{e}_2",
+          "3\\mathbf{e}_1 + 11\\mathbf{e}_2",
+          "\\frac{7}{2}\\mathbf{e}_1 + 2\\mathbf{e}_2"
+        ],
+        answer: 0,
+        guide: "\\begin{bmatrix} 7 \\\\ 4 \\end{bmatrix} = 7\\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} + 4\\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} = 7\\mathbf{e}_1 + 4\\mathbf{e}_2."
+      },
+      {
+        id: "s3",
+        topic: "subspaces",
+        tag: "Subspaces • M_{2\\times 2}",
+        stem: "Which subset of M_{2\\times 2} is closed under addition and scalar multiplication?",
+        options: [
+          "\\text{Symmetric matrices } (A^T = A)",
+          "\\text{Invertible matrices } (\\det(A) \\neq 0)",
+          "\\text{Matrices with } \\det(A) = 1",
+          "\\text{Matrices with } a_{11} = 1"
+        ],
+        answer: 0,
+        guide: "المصفوفات المتماثلة تشكل فضاءً جزئياً، بينما المصفوفات القابلة للعكس لا تضم المصفوفة الصفرية."
+      }
+    ];
+
+    function renderFigure(kind) {
+      if (kind === "a5") {
+        return `<svg width="300" height="155" viewBox="-150 -77 300 154" aria-label="A5 diagram">
+          <line x1="-140" y1="0" x2="140" y2="0" stroke="#cbd5e1" stroke-width="1.5"/>
+          <line x1="0" y1="-68" x2="0" y2="68" stroke="#cbd5e1" stroke-width="1.5"/>
+          <line x1="0" y1="0" x2="98" y2="-46" stroke="#2563eb" stroke-width="3.5"/>
+          <polygon points="98,-46 84,-45 91,-34" fill="#2563eb"/>
+          <line x1="0" y1="0" x2="-98" y2="46" stroke="#dc2626" stroke-width="3.5"/>
+          <polygon points="-98,46 -84,45 -91,34" fill="#dc2626"/>
+          <circle cx="0" cy="0" r="6" fill="#16a34a"/>
+          <text x="82" y="-54" fill="#1d4ed8" font-size="13" font-weight="bold">u</text>
+          <text x="-118" y="62" fill="#b91c1c" font-size="13" font-weight="bold">-u</text>
+          <text x="10" y="18" fill="#15803d" font-size="13" font-weight="bold">0</text>
+        </svg>`;
+      }
+      if (kind === "a2") {
+        return `<svg width="300" height="155" viewBox="0 0 300 155" aria-label="A2 diagram">
+          <line x1="40" y1="125" x2="155" y2="88" stroke="#2563eb" stroke-width="3"/>
+          <line x1="155" y1="88" x2="238" y2="34" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4"/>
+          <line x1="40" y1="125" x2="123" y2="71" stroke="#dc2626" stroke-width="3"/>
+          <line x1="123" y1="71" x2="238" y2="34" stroke="#2563eb" stroke-width="3" stroke-dasharray="6,4"/>
+          <line x1="40" y1="125" x2="238" y2="34" stroke="#16a34a" stroke-width="3.5"/>
+          <text x="88" y="118" fill="#1d4ed8" font-size="13" font-weight="bold">u</text>
+          <text x="68" y="88" fill="#b91c1c" font-size="13" font-weight="bold">v</text>
+          <text x="152" y="44" fill="#15803d" font-size="13" font-weight="bold">u + v</text>
+        </svg>`;
+      }
+      if (kind === "m1") {
+        return `<svg width="300" height="155" viewBox="0 0 300 155" aria-label="M1 scaling diagram">
+          <line x1="25" y1="125" x2="275" y2="125" stroke="#cbd5e1" stroke-width="1.5"/>
+          <line x1="45" y1="20" x2="45" y2="140" stroke="#cbd5e1" stroke-width="1.5"/>
+          <line x1="45" y1="125" x2="140" y2="82" stroke="#2563eb" stroke-width="3.5"/>
+          <polygon points="140,82 126,82 132,93" fill="#2563eb"/>
+          <line x1="45" y1="125" x2="235" y2="39" stroke="#16a34a" stroke-width="3" stroke-dasharray="7,4"/>
+          <polygon points="235,39 221,39 227,50" fill="#16a34a"/>
+          <text x="108" y="112" fill="#1d4ed8" font-size="13" font-weight="bold">u</text>
+          <text x="195" y="34" fill="#15803d" font-size="13" font-weight="bold">2u</text>
+        </svg>`;
+      }
+      return `<svg width="300" height="155" viewBox="0 0 300 155" aria-label="A4 diagram">
+        <line x1="30" y1="120" x2="270" y2="120" stroke="#cbd5e1" stroke-width="1.5"/>
+        <line x1="70" y1="20" x2="70" y2="140" stroke="#cbd5e1" stroke-width="1.5"/>
+        <line x1="70" y1="120" x2="215" y2="50" stroke="#2563eb" stroke-width="3.5"/>
+        <line x1="70" y1="120" x2="215" y2="50" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="7,5" transform="translate(0,-6)"/>
+        <circle cx="70" cy="120" r="6" fill="#dc2626"/>
+        <text x="48" y="137" fill="#b91c1c" font-size="13" font-weight="bold">0</text>
+        <text x="155" y="42" fill="#15803d" font-size="13" font-weight="bold">u + 0 = u</text>
+      </svg>`;
+    }
+
+    function renderMixedMath(container, text) {
+      // Split by $...$ or render inline LaTeX segments cleanly
+      container.innerHTML = "";
+      if (!window.katex) {
+        container.textContent = text;
+        return;
+      }
+      // Support both explicit $ delimiters and automatic math detection for stems/options
+      const parts = text.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g);
+      if (parts.length > 1) {
+        parts.forEach(part => {
+          if (!part) return;
+          if (part.startsWith("$$") && part.endsWith("$$")) {
+            const span = document.createElement("div");
+            span.className = "katex-display";
+            window.katex.render(part.slice(2, -2), span, { throwOnError: false });
+            container.appendChild(span);
+          } else if (part.startsWith("$") && part.endsWith("$")) {
+            const span = document.createElement("span");
+            window.katex.render(part.slice(1, -1), span, { throwOnError: false });
+            container.appendChild(span);
+          } else {
+            container.appendChild(document.createTextNode(part));
+          }
+        });
+        return;
+      }
+      // If text contains LaTeX commands without $, render via KaTeX for options or split prose
+      if (/\\(begin|text|mathbf|mathbb|overrightarrow|frac|cdot|neq|ge|le|in|subseteq)/.test(text)) {
+        const span = document.createElement("span");
+        window.katex.render(text, span, { throwOnError: false });
+        container.appendChild(span);
+      } else {
+        container.textContent = text;
+      }
+    }
+
+    function renderStemWithMath(container, stem) {
+      container.innerHTML = "";
+      if (!window.katex) {
+        container.textContent = stem;
+        return;
+      }
+
+      // Tokenize explicit LaTeX blocks including \left\{ ... \right\} and \begin{bmatrix}...\end{bmatrix}
+      const tokenRegex = /(\left\\\{[\s\S]*?\\right\\\}|\\begin\{bmatrix\}[\s\S]*?\\end\{bmatrix\}|\\overrightarrow\{[^}]+\}|\\mathbf\{[^}]+\}|\\mathbb\{[^}]+\}(?:\^\{?[^}\s]+\}?)?|M_\{[^}]+\}|P_\{?[^}\s]+\}?|c_1\\mathbf\{e\}_1 \+ c_2\\mathbf\{e\}_2)/g;
+
+      let lastIndex = 0;
+      let match;
+      while ((match = tokenRegex.exec(stem)) !== null) {
+        if (match.index > lastIndex) {
+          appendPlainOrCommands(container, stem.slice(lastIndex, match.index));
+        }
+        const texSpan = document.createElement("span");
+        window.katex.render(match[0], texSpan, { throwOnError: false });
+        container.appendChild(texSpan);
+        lastIndex = tokenRegex.lastIndex;
+      }
+      if (lastIndex < stem.length) {
+        appendPlainOrCommands(container, stem.slice(lastIndex));
+      }
+    }
+
+    function appendPlainOrCommands(container, text) {
+      // Render inline math phrases containing LaTeX commands like \in, \ge, \le, \neq, \cdot, \mathbb
+      const cmdRegex = /([A-Za-z0-9_()\\s,=-]*\\(?:in|notin|ge|le|neq|cdot|mathbb|mathbf|text|frac|subseteq)[^.!?;]*)/g;
+      let last = 0;
+      let m;
+      while ((m = cmdRegex.exec(text)) !== null) {
+        const candidate = m[0];
+        if (!candidate.trim()) continue;
+        if (m.index > last) {
+          container.appendChild(document.createTextNode(text.slice(last, m.index)));
+        }
+        const span = document.createElement("span");
+        window.katex.render(candidate.trim(), span, { throwOnError: false });
+        container.appendChild(span);
+        last = cmdRegex.lastIndex;
+      }
+      if (last < text.length) {
+        container.appendChild(document.createTextNode(text.slice(last)));
+      }
+    }
+
+    let currentQuestions = [];
+    let answered = {};
+    let showAllGuides = false;
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateQuiz() {
+      const topic = document.getElementById("topicFilter").value;
+      const count = parseInt(document.getElementById("countSelect").value, 10);
+      const pool = topic === "all"
+        ? QUESTION_BANK.slice()
+        : QUESTION_BANK.filter(q => q.topic === topic);
+
+      let chosen = [];
+      if (topic === "all") {
+        // Balanced mix across topics when available
+        const topics = ["visual", "axioms", "counterexamples", "operations", "polynomials", "subspaces"];
+        const buckets = topics.map(t => shuffle(pool.filter(q => q.topic === t)));
+        let idx = 0;
+        while (chosen.length < Math.min(count, pool.length)) {
+          const bucket = buckets[idx % buckets.length];
+          const nextQ = bucket.shift();
+          if (nextQ && !chosen.some(x => x.id === nextQ.id)) {
+            chosen.push(nextQ);
+          }
+          idx++;
+          if (idx > pool.length * 3) break;
+        }
+        chosen = shuffle(chosen);
+      } else {
+        chosen = shuffle(pool).slice(0, count);
+      }
+
+      currentQuestions = chosen;
+      answered = {};
+      updateScore();
+      renderQuiz();
+    }
+
+    function updateScore() {
+      const total = currentQuestions.length;
+      const correct = Object.values(answered).filter(v => v.isCorrect).length;
+      document.getElementById("scorePill").textContent = `النتيجة: ${correct} / ${total}`;
+      document.getElementById("bankPill").textContent = `البنك: ${QUESTION_BANK.length} سؤال`;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+
+      currentQuestions.forEach((q, idx) => {
+        const card = document.createElement("article");
+        card.className = "q-card";
+
+        const top = document.createElement("div");
+        top.className = "q-top";
+        const tagSpan = document.createElement("span");
+        tagSpan.className = "tag";
+        renderMixedMath(tagSpan, q.tag);
+        const titleEl = document.createElement("strong");
+        titleEl.textContent = `Question ${idx + 1}`;
+        top.appendChild(titleEl);
+        top.appendChild(tagSpan);
+        card.appendChild(top);
+
+        const stem = document.createElement("div");
+        stem.className = "q-stem";
+        renderStemWithMath(stem, q.stem);
+        card.appendChild(stem);
+
+        if (q.figure) {
+          const fig = document.createElement("div");
+          fig.className = "figure-box";
+          fig.innerHTML = renderFigure(q.figure);
+          card.appendChild(fig);
+        }
+
+        const opts = document.createElement("div");
+        opts.className = "options";
+        const letters = ["A", "B", "C", "D"];
+
+        q.options.forEach((optText, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt";
+
+          const letterSpan = document.createElement("span");
+          letterSpan.className = "opt-letter";
+          letterSpan.textContent = `${letters[oIdx]})`;
+
+          const bodySpan = document.createElement("span");
+          bodySpan.className = "opt-body";
+          renderMixedMath(bodySpan, optText);
+
+          const state = answered[q.id];
+          if (state) {
+            if (oIdx === q.answer) btn.classList.add("correct");
+            else if (oIdx === state.picked && !state.isCorrect) btn.classList.add("wrong");
+          }
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(bodySpan);
+
+          btn.addEventListener("click", () => {
+            answered[q.id] = { picked: oIdx, isCorrect: oIdx === q.answer };
+            updateScore();
+            renderQuiz();
+          });
+          opts.appendChild(btn);
+        });
+        card.appendChild(opts);
+
+        const guide = document.createElement("div");
+        guide.className = "guide" + (showAllGuides || answered[q.id] ? " show" : "");
+        const guideTitle = document.createElement("div");
+        guideTitle.className = "guide-title";
+        guideTitle.textContent = `مرشد الحل — الإجابة الصحيحة: ${letters[q.answer]}`;
+
+        const guideText = document.createElement("div");
+        guideText.className = "guide-text";
+        renderStemWithMath(guideText, q.guide);
+
+        guide.appendChild(guideTitle);
+        guide.appendChild(guideText);
+        card.appendChild(guide);
+
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", generateQuiz);
+    document.getElementById("toggleAllGuidesBtn").addEventListener("click", () => {
+      showAllGuides = !showAllGuides;
+      renderQuiz();
+    });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    window.addEventListener("DOMContentLoaded", () => {
+      // Wait briefly if KaTeX deferred script is still loading
+      const start = () => {
+        generateQuiz();
+      };
+      if (window.katex) start();
+      else setTimeout(start, 120);
+    });
+  </script>
+</body>
+</html>
