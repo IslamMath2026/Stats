@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CalcQuiz — Calculus II Worksheet Lab</title>
-  <!-- خط عربي واضح مع دعم لاتيني للأرقام والرموز -->
+  <!-- Typography: Inter for clean UI legibility -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-  <!-- تنسيق KaTeX لعرض الصيغ الرياضية -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- KaTeX for math formula rendering -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <style>
     :root {
-      /* لوحة ألوان فاتحة مريحة للعين */
+      /* Soft light color tokens */
       --bg: #f8fafc;
       --surface: #ffffff;
       --surface-2: #f1f5f9;
@@ -22,35 +22,30 @@
       --accent: #0284c7;
       --accent-soft: rgba(2, 132, 199, 0.1);
       --ok: #16a34a;
-      --ok-soft: rgba(22, 163, 74, 0.1);
+      --ok-soft: rgba(22, 163, 74, 0.11);
       --bad: #dc2626;
       --bad-soft: rgba(220, 38, 38, 0.09);
       --border: #e2e8f0;
+      --border-strong: #cbd5e1;
       --shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.06);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
-      font-family: "Cairo", "Inter", system-ui, -apple-system, sans-serif;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-    }
-
-    /* إبقاء الصيغ الرياضية من اليسار إلى اليمين حتى لا تنعكس الكسور والحدود */
-    .math-ltr,
-    .katex-display,
-    .katex {
-      direction: ltr !important;
-      unicode-bidi: isolate;
+      line-height: 1.6;
     }
 
     header {
       background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 65%, #ffffff 100%);
       border-bottom: 1px solid var(--border);
-      padding: 24px 0;
+      padding: 22px 0;
     }
 
     .wrap {
@@ -70,40 +65,39 @@
     h1 {
       margin: 0;
       font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: #0f172a;
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       margin-top: 4px;
     }
 
     .progress-pill {
       background: var(--surface);
       border: 1px solid #bae6fd;
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 600;
       box-shadow: var(--shadow);
     }
 
     main {
-      padding: 24px 0 56px;
+      padding: 22px 0 48px;
     }
 
     .toolbar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
       margin-bottom: 18px;
       box-shadow: var(--shadow);
     }
@@ -112,19 +106,21 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--muted);
+      font-weight: 600;
     }
 
     select,
     button {
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
       background: var(--surface-2);
       color: var(--text);
-      padding: 10px 13px;
-      font-size: 0.95rem;
+      padding: 10px 12px;
+      font-size: 0.94rem;
       font-family: inherit;
     }
 
@@ -143,8 +139,8 @@
 
     button {
       cursor: pointer;
-      font-weight: 700;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      font-weight: 600;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
     button:hover {
@@ -186,7 +182,7 @@
       border-radius: 16px;
       padding: 16px 20px;
       margin-bottom: 18px;
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--text);
       box-shadow: var(--shadow);
     }
@@ -206,43 +202,45 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .q-num {
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
     .q-tag {
-      font-size: 0.8rem;
-      padding: 4px 12px;
+      font-size: 0.78rem;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .q-prompt {
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .options {
       display: grid;
-      gap: 10px;
+      gap: 9px;
     }
 
     .opt {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 15px;
+      gap: 11px;
+      padding: 11px 14px;
       border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -277,12 +275,12 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .hint-btn {
-      padding: 6px 14px;
-      font-size: 0.86rem;
+      padding: 6px 12px;
+      font-size: 0.84rem;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
@@ -291,12 +289,12 @@
 
     .idea-box {
       display: none;
-      margin-top: 12px;
-      padding: 12px 16px;
+      margin-top: 10px;
+      padding: 12px 15px;
       border-radius: 12px;
       background: #f0f9ff;
-      border-right: 4px solid var(--accent);
-      font-size: 0.94rem;
+      border-left: 3px solid var(--accent);
+      font-size: 0.92rem;
       color: #1e293b;
     }
 
@@ -309,43 +307,43 @@
   <header>
     <div class="wrap top-bar">
       <div>
-        <h1 dir="ltr" style="text-align: right;">CalcQuiz — Calculus II Worksheet Lab</h1>
-        <div class="subtitle" dir="ltr" style="text-align: right;">Exact Examples from Section 9.1 &amp; Improper Integrals Worksheets</div>
+        <h1>CalcQuiz — Calculus II Worksheet Lab</h1>
+        <div class="subtitle">Exact Examples from Section 9.1 &amp; Improper Integrals Worksheets</div>
       </div>
-      <div class="progress-pill" id="answeredPill">تمت الإجابة: 0 / 0</div>
+      <div class="progress-pill" id="answeredPill">Answered: 0 / 0</div>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="toolbar" aria-label="إعدادات ورقة العمل">
+    <section class="toolbar" aria-label="Worksheet settings">
       <label class="control-label">
-        قسم ورقة العمل
+        Worksheet Section
         <select id="topicSelect">
-          <option value="all">جميع أمثلة ورقة العمل</option>
-          <option value="seq">القسم 9.1 — المتتاليات</option>
-          <option value="imp">تمارين التكاملات المعتلة</option>
+          <option value="all">All Worksheet Examples</option>
+          <option value="seq">Section 9.1 — Sequences</option>
+          <option value="imp">Improper Integrals Exercises</option>
         </select>
       </label>
       <label class="control-label">
-        ترتيب الأسئلة
+        Order
         <select id="orderSelect">
-          <option value="worksheet">ترتيب ورقة العمل</option>
-          <option value="shuffle">خلط الأسئلة عشوائياً</option>
+          <option value="worksheet">Worksheet Order</option>
+          <option value="shuffle">Shuffle Questions</option>
         </select>
       </label>
       <label class="control-label">
-        نمط الدراسة
+        Study Mode
         <select id="modeSelect">
-          <option value="guided">إرشادي (فكرة الحل + تصحيح فوري)</option>
-          <option value="exam">اختبار (تصحيح عند التسليم)</option>
+          <option value="guided">Guided (Idea + Check)</option>
+          <option value="exam">Exam (Grade on Submit)</option>
         </select>
       </label>
     </section>
 
     <div class="actions">
-      <button type="button" class="btn-primary" id="reloadBtn">إعادة تحميل ورقة العمل</button>
-      <button type="button" class="btn-success" id="gradeBtn">تسليم وتصحيح</button>
-      <button type="button" class="btn-subtle" id="toggleIdeasBtn">إظهار / إخفاء كل الأفكار</button>
+      <button type="button" class="btn-primary" id="reloadBtn">Reload Worksheet</button>
+      <button type="button" class="btn-success" id="gradeBtn">Submit &amp; Check</button>
+      <button type="button" class="btn-subtle" id="toggleIdeasBtn">Toggle All Ideas</button>
     </div>
 
     <div id="scoreBanner" class="score-banner" role="status" aria-live="polite"></div>
@@ -353,12 +351,12 @@
   </main>
 
   <script>
-    // بنك الأسئلة الكامل (17 سؤالاً) مترجماً إلى العربية الأكاديمية مع الحفاظ على صيغ KaTeX
+    // Complete 17-question worksheet bank (Section 9.1 Sequences & Improper Integrals)
     const WORKSHEET_BANK = [
       {
         section: 'seq',
-        tag: 'القسم 9.1 • الحدود الخمسة الأولى',
-        prompt: 'اكتب الحدود الخمسة الأولى للمتتالية',
+        tag: 'Section 9.1 • First 5 Terms',
+        prompt: 'Write the first five terms of {n / (n + 1)} for n = 1, 2, 3, ...',
         promptTex: '\\left\\{\\frac{n}{n+1}\\right\\}_{n=1}^{\\infty}',
         options: [
           '1/2, 2/3, 3/4, 4/5, 5/6',
@@ -373,12 +371,12 @@
           '\\frac{1}{2}, -\\frac{1}{4}, \\frac{1}{8}, -\\frac{1}{16}, \\frac{1}{32}'
         ],
         answer: '1/2, 2/3, 3/4, 4/5, 5/6',
-        idea: 'عوّض مباشرةً بقيم n = 1, 2, 3, 4, 5 في الصيغة n/(n+1).'
+        idea: 'Substitute n = 1, 2, 3, 4, 5 directly into n/(n+1).'
       },
       {
         section: 'seq',
-        tag: 'القسم 9.1 • حدود متناوبة',
-        prompt: 'اكتب الحدود الخمسة الأولى للمتتالية',
+        tag: 'Section 9.1 • Alternating Terms',
+        prompt: 'Write the first five terms of {(-1)^(n+1) / 2^n} for n = 1, 2, 3, ...',
         promptTex: '\\left\\{\\frac{(-1)^{n+1}}{2^n}\\right\\}_{n=1}^{\\infty}',
         options: [
           '1/2, -1/4, 1/8, -1/16, 1/32',
@@ -393,12 +391,12 @@
           '\\frac{1}{3}, -\\frac{1}{9}, \\frac{1}{27}, -\\frac{1}{81}, \\frac{1}{243}'
         ],
         answer: '1/2, -1/4, 1/8, -1/16, 1/32',
-        idea: 'عند n الفردية يكون الحد موجباً (يبدأ بـ +1/2)، وعند n الزوجية سالباً، والمقام قوى العدد 2.'
+        idea: 'Odd n starts positive (+1/2), even n is negative, and denominators are powers of 2.'
       },
       {
         section: 'seq',
-        tag: 'القسم 9.1 • الحد العام',
-        prompt: 'أوجد الحد العام a_n للمتتالية',
+        tag: 'Section 9.1 • General Term',
+        prompt: 'Find the general term a_n for -1/2, 2/3, -3/4, 4/5, ...',
         promptTex: '-\\frac{1}{2}, \\frac{2}{3}, -\\frac{3}{4}, \\frac{4}{5}, \\dots',
         options: [
           '(-1)^n * n/(n+1)',
@@ -413,12 +411,12 @@
           '(-1)^n \\frac{1}{n+1}'
         ],
         answer: '(-1)^n * n/(n+1)',
-        idea: 'الإشارات تتناوب بادئةً بالسالب لذا نستخدم (-1)^n، والبسط n والمقام n+1.'
+        idea: 'Signs alternate starting negative -> (-1)^n; numerator is n and denominator is n+1.'
       },
       {
         section: 'seq',
-        tag: 'القسم 9.1 • الحد العام',
-        prompt: 'أوجد الحد العام a_n للمتتالية',
+        tag: 'Section 9.1 • General Term',
+        prompt: 'Find the general term a_n for 1/3, -1/9, 1/27, -1/81, ...',
         promptTex: '\\frac{1}{3}, -\\frac{1}{9}, \\frac{1}{27}, -\\frac{1}{81}, \\dots',
         options: [
           '(-1)^(n+1) / 3^n',
@@ -433,12 +431,12 @@
           '\\frac{1}{3^n}'
         ],
         answer: '(-1)^(n+1) / 3^n',
-        idea: 'الإشارات تتناوب بادئةً بالموجب لذا نستخدم (-1)^(n+1)، والمقام قوى العدد 3.'
+        idea: 'Signs alternate starting positive -> (-1)^(n+1); denominators are powers of 3.'
       },
       {
         section: 'seq',
-        tag: 'القسم 9.1 • النهاية',
-        prompt: 'حدد سلوك نهاية المتتالية',
+        tag: 'Section 9.1 • Limit',
+        prompt: 'Determine the limit behavior of {cos(1/n)}.',
         promptTex: '\\left\\{\\cos\\left(\\frac{1}{n}\\right)\\right\\}_{n=1}^{\\infty}',
         options: [
           'Converges to 1',
@@ -447,18 +445,18 @@
           'Converges to -1'
         ],
         optionsTex: [
-          '\\text{تتقارب إلى } 1',
-          '\\text{تتقارب إلى } 0',
-          '\\text{تتباعد (النهاية غير موجودة)}',
-          '\\text{تتقارب إلى } -1'
+          '\\text{Converges to } 1',
+          '\\text{Converges to } 0',
+          '\\text{Diverges (D.N.E)}',
+          '\\text{Converges to } -1'
         ],
         answer: 'Converges to 1',
-        idea: 'عندما n → ∞ فإن 1/n → 0، وبما أن cos متصلة عند 0 فالنهاية cos(0) = 1.'
+        idea: 'As n -> inf, 1/n -> 0, and cos is continuous at 0, so cos(0) = 1.'
       },
       {
         section: 'seq',
-        tag: 'القسم 9.1 • المحدودية والتقارب',
-        prompt: 'حدد سلوك نهاية المتتالية',
+        tag: 'Section 9.1 • Bounded vs. Convergent',
+        prompt: 'Determine the limit behavior of {sin(n)}.',
         promptTex: '\\{\\sin(n)\\}_{n=1}^{\\infty}',
         options: [
           'Diverges (bounded != convergent)',
@@ -467,18 +465,18 @@
           'Converges to pi/2'
         ],
         optionsTex: [
-          '\\text{تتباعد (المحدودية لا تعني التقارب)}',
-          '\\text{تتقارب إلى } 0',
-          '\\text{تتقارب إلى } 1',
-          '\\text{تتقارب إلى } \\frac{\\pi}{2}'
+          '\\text{Diverges (bounded } \\neq \\text{ convergent)}',
+          '\\text{Converges to } 0',
+          '\\text{Converges to } 1',
+          '\\text{Converges to } \\frac{\\pi}{2}'
         ],
         answer: 'Diverges (bounded != convergent)',
-        idea: 'المحدودية لا تضمن التقارب؛ فالدالة sin(n) تتذبذب في [-1, 1] دون نهاية وحيدة.'
+        idea: 'Boundedness does not guarantee convergence; sin(n) oscillates in [-1, 1] with no single limit.'
       },
       {
         section: 'seq',
-        tag: 'القسم 9.1 • التذبذب',
-        prompt: 'حدد سلوك نهاية المتتالية',
+        tag: 'Section 9.1 • Oscillation',
+        prompt: 'Determine the limit behavior of {1 + (-1)^n}.',
         promptTex: '\\{1 + (-1)^n\\}_{n=1}^{\\infty}',
         options: [
           'Diverges (alternates between 0 and 2)',
@@ -487,18 +485,18 @@
           'Converges to 2'
         ],
         optionsTex: [
-          '\\text{تتباعد (تتأرجح بين } 0 \\text{ و } 2\\text{)}',
-          '\\text{تتقارب إلى } 1',
-          '\\text{تتقارب إلى } 0',
-          '\\text{تتقارب إلى } 2'
+          '\\text{Diverges (0 and 2)}',
+          '\\text{Converges to } 1',
+          '\\text{Converges to } 0',
+          '\\text{Converges to } 2'
         ],
         answer: 'Diverges (alternates between 0 and 2)',
-        idea: 'القيم الفردية تعطي 0 والزوجية تعطي 2؛ عدم وحدانية النهاية يعني التباعد.'
+        idea: 'Odd n gives 0 and even n gives 2; non-unique limit means divergence.'
       },
       {
         section: 'seq',
-        tag: 'القسم 9.1 • قاعدة لوبيتال',
-        prompt: 'احسب نهاية المتتالية',
+        tag: "Section 9.1 • L'Hopital",
+        prompt: 'Evaluate the limit of {n / e^n}.',
         promptTex: '\\left\\{\\frac{n}{e^n}\\right\\}_{n=1}^{\\infty}',
         options: [
           'Converges to 0',
@@ -507,18 +505,18 @@
           'Converges to e'
         ],
         optionsTex: [
-          '\\text{تتقارب إلى } 0',
-          '\\text{تتباعد إلى } \\infty',
-          '\\text{تتقارب إلى } 1',
+          '\\text{Converges to } 0',
+          '\\text{Diverges to } \\infty',
+          '\\text{Converges to } 1',
           'e'
         ],
         answer: 'Converges to 0',
-        idea: 'بتطبيق قاعدة لوبيتال على x/e^x نحصل على 1/e^x التي تؤول إلى 0 عندما n → ∞.'
+        idea: "Apply L'Hopital's rule to x/e^x -> 1/e^x -> 0 as n -> inf."
       },
       {
         section: 'seq',
-        tag: 'القسم 9.1 • الظل العكسي',
-        prompt: 'احسب نهاية المتتالية',
+        tag: 'Section 9.1 • Inverse Tan',
+        prompt: 'Evaluate the limit of {arctan(n)}.',
         promptTex: '\\{\\tan^{-1}(n)\\}_{n=1}^{\\infty}',
         options: [
           'Converges to pi/2',
@@ -527,18 +525,18 @@
           'Diverges (D.N.E)'
         ],
         optionsTex: [
-          '\\text{تتقارب إلى } \\frac{\\pi}{2}',
-          '\\text{تتقارب إلى } 0',
+          '\\text{Converges to } \\frac{\\pi}{2}',
+          '\\text{Converges to } 0',
           '\\pi',
-          '\\text{تتباعد (النهاية غير موجودة)}'
+          '\\text{Diverges (D.N.E)}'
         ],
         answer: 'Converges to pi/2',
-        idea: 'عندما n → ∞ يقترب arctan(n) من خط التقارب الأفقي π/2.'
+        idea: 'As n -> inf, arctan(n) approaches its horizontal asymptote pi/2.'
       },
       {
         section: 'imp',
-        tag: 'تمرين 1 • [1, ∞)',
-        prompt: 'حدد تقارب التكامل المعتل',
+        tag: 'Exercise 1 • [1, ∞)',
+        prompt: 'Determine convergence of integral from 1 to inf of (1 / x^3) dx.',
         promptTex: '\\int_{1}^{\\infty} \\frac{1}{x^3}\\,dx',
         options: [
           'Converges to 1/2',
@@ -547,18 +545,18 @@
           'Converges to 1'
         ],
         optionsTex: [
-          '\\text{يتقارب إلى } \\frac{1}{2}',
-          '\\text{يتباعد}',
-          '\\text{يتقارب إلى } \\frac{1}{3}',
-          '\\text{يتقارب إلى } 1'
+          '\\text{Converges to } \\frac{1}{2}',
+          '\\text{Diverges}',
+          '\\text{Converges to } \\frac{1}{3}',
+          '\\text{Converges to } 1'
         ],
         answer: 'Converges to 1/2',
-        idea: 'الدالة الأصلية هي -1/(2x^2)؛ وبالتعويض من 1 إلى ∞ نحصل على 0 - (-1/2) = 1/2.'
+        idea: 'Antiderivative is -1/(2x^2); evaluating from 1 to inf gives 0 - (-1/2) = 1/2.'
       },
       {
         section: 'imp',
-        tag: 'تمرين 2 • [1, ∞)',
-        prompt: 'حدد تقارب التكامل المعتل',
+        tag: 'Exercise 2 • [1, ∞)',
+        prompt: 'Determine convergence of integral from 1 to inf of (1 / sqrt(x)) dx.',
         promptTex: '\\int_{1}^{\\infty} \\frac{1}{\\sqrt{x}}\\,dx',
         options: [
           'Diverges',
@@ -567,18 +565,18 @@
           'Converges to 1'
         ],
         optionsTex: [
-          '\\text{يتباعد}',
-          '\\text{يتقارب إلى } 2',
-          '\\text{يتقارب إلى } \\frac{1}{2}',
-          '\\text{يتقارب إلى } 1'
+          '\\text{Diverges}',
+          '\\text{Converges to } 2',
+          '\\text{Converges to } \\frac{1}{2}',
+          '\\text{Converges to } 1'
         ],
         answer: 'Diverges',
-        idea: 'هنا p = 1/2 ≤ 1، لذلك يتباعد تكامل-p.'
+        idea: 'Here p = 1/2 <= 1, so the p-integral diverges.'
       },
       {
         section: 'imp',
-        tag: 'تمرين 3 • [2, ∞)',
-        prompt: 'حدد تقارب التكامل المعتل',
+        tag: 'Exercise 3 • [2, ∞)',
+        prompt: 'Determine convergence of integral from 2 to inf of (1 / x^4) dx.',
         promptTex: '\\int_{2}^{\\infty} \\frac{1}{x^4}\\,dx',
         options: [
           'Converges to 1/24',
@@ -587,18 +585,18 @@
           'Converges to 1/3'
         ],
         optionsTex: [
-          '\\text{يتقارب إلى } \\frac{1}{24}',
-          '\\text{يتباعد}',
-          '\\text{يتقارب إلى } \\frac{1}{8}',
-          '\\text{يتقارب إلى } \\frac{1}{3}'
+          '\\text{Converges to } \\frac{1}{24}',
+          '\\text{Diverges}',
+          '\\frac{1}{8}',
+          '\\frac{1}{3}'
         ],
         answer: 'Converges to 1/24',
-        idea: 'الدالة الأصلية هي -1/(3x^3)؛ وعند x = 2 نحصل على 1/(3 × 8) = 1/24.'
+        idea: 'Antiderivative is -1/(3x^3); at x = 2, 1/(3 * 8) = 1/24.'
       },
       {
         section: 'imp',
-        tag: 'تمرين 4 • [0, ∞)',
-        prompt: 'حدد تقارب التكامل المعتل',
+        tag: 'Exercise 4 • [0, ∞)',
+        prompt: 'Determine convergence of integral from 0 to inf of 4 e^(-2x) dx.',
         promptTex: '\\int_{0}^{\\infty} 4e^{-2x}\\,dx',
         options: [
           'Converges to 2',
@@ -607,18 +605,18 @@
           'Converges to 1/2'
         ],
         optionsTex: [
-          '\\text{يتقارب إلى } 2',
-          '\\text{يتباعد}',
-          '\\text{يتقارب إلى } 4',
-          '\\text{يتقارب إلى } \\frac{1}{2}'
+          '\\text{Converges to } 2',
+          '\\text{Diverges}',
+          '4',
+          '\\frac{1}{2}'
         ],
         answer: 'Converges to 2',
-        idea: 'الدالة الأصلية هي -2e^(-2x)؛ عندما t → ∞ يؤول الحد إلى 0 ويتبقى 2.'
+        idea: 'Antiderivative is -2e^(-2x); as t -> inf, -2e^(-2t) -> 0, leaving 2.'
       },
       {
         section: 'imp',
-        tag: 'تمرين 5 • [0, ∞)',
-        prompt: 'حدد تقارب التكامل المعتل',
+        tag: 'Exercise 5 • [0, ∞)',
+        prompt: 'Determine convergence of integral from 0 to inf of dx / (x^2 + 1).',
         promptTex: '\\int_{0}^{\\infty} \\frac{dx}{x^2 + 1}',
         options: [
           'Converges to pi/2',
@@ -627,18 +625,18 @@
           'Converges to 0'
         ],
         optionsTex: [
-          '\\text{يتقارب إلى } \\frac{\\pi}{2}',
-          '\\text{يتباعد}',
+          '\\text{Converges to } \\frac{\\pi}{2}',
+          '\\text{Diverges}',
           '\\pi',
           '0'
         ],
         answer: 'Converges to pi/2',
-        idea: 'الدالة الأصلية هي arctan(x)؛ والناتج arctan(∞) - arctan(0) = π/2.'
+        idea: 'Antiderivative is arctan(x); arctan(inf) - arctan(0) = pi/2.'
       },
       {
         section: 'imp',
-        tag: 'تمرين 6 • (-∞, 0]',
-        prompt: 'حدد تقارب التكامل المعتل',
+        tag: 'Exercise 6 • (-∞, 0]',
+        prompt: 'Determine convergence of integral from -inf to 0 of e^(5x) dx.',
         promptTex: '\\int_{-\\infty}^{0} e^{5x}\\,dx',
         options: [
           'Converges to 1/5',
@@ -647,18 +645,18 @@
           'Converges to -1/5'
         ],
         optionsTex: [
-          '\\text{يتقارب إلى } \\frac{1}{5}',
-          '\\text{يتباعد}',
+          '\\text{Converges to } \\frac{1}{5}',
+          '\\text{Diverges}',
           '5',
           '-\\frac{1}{5}'
         ],
         answer: 'Converges to 1/5',
-        idea: 'الدالة الأصلية هي (1/5)e^(5x)؛ والناتج (1/5)(1 - 0) = 1/5.'
+        idea: 'Antiderivative is (1/5)e^(5x); (1/5)(1 - 0) = 1/5.'
       },
       {
         section: 'imp',
-        tag: 'تمرين 7 • (-∞, 2]',
-        prompt: 'حدد تقارب التكامل المعتل',
+        tag: 'Exercise 7 • (-∞, 2]',
+        prompt: 'Determine convergence of integral from -inf to 2 of dx / (x^2 + 4).',
         promptTex: '\\int_{-\\infty}^{2} \\frac{dx}{x^2 + 4}',
         options: [
           'Converges to 3*pi/8',
@@ -667,18 +665,18 @@
           'Converges to pi/8'
         ],
         optionsTex: [
-          '\\text{يتقارب إلى } \\frac{3\\pi}{8}',
-          '\\text{يتباعد}',
+          '\\text{Converges to } \\frac{3\\pi}{8}',
+          '\\text{Diverges}',
           '\\frac{\\pi}{4}',
           '\\frac{\\pi}{8}'
         ],
         answer: 'Converges to 3*pi/8',
-        idea: 'الدالة الأصلية هي (1/2)arctan(x/2)؛ والناتج (1/2)(π/4 - (-π/2)) = 3π/8.'
+        idea: 'Antiderivative is (1/2)arctan(x/2); (1/2)(pi/4 - (-pi/2)) = 3*pi/8.'
       },
       {
         section: 'imp',
-        tag: 'تمرين 8 • (-∞, 0]',
-        prompt: 'حدد تقارب التكامل المعتل',
+        tag: 'Exercise 8 • (-∞, 0]',
+        prompt: 'Determine convergence of integral from -inf to 0 of x^2 dx.',
         promptTex: '\\int_{-\\infty}^{0} x^2\\,dx',
         options: [
           'Diverges',
@@ -687,13 +685,13 @@
           'Converges to -1/3'
         ],
         optionsTex: [
-          '\\text{يتباعد}',
+          '\\text{Diverges}',
           '0',
           '\\frac{1}{3}',
           '-\\frac{1}{3}'
         ],
         answer: 'Diverges',
-        idea: 'الدالة الأصلية هي x^3/3؛ عندما k → -∞ تصبح النهاية غير منتهية لذا يتباعد التكامل.'
+        idea: 'Antiderivative is x^3/3; as k -> -inf, 0 - k^3/3 = infinity, so it diverges.'
       }
     ];
 
@@ -712,12 +710,12 @@
     function texOrFallback(tex, plain) {
       if (typeof katex !== 'undefined' && typeof katex.renderToString === 'function') {
         try {
-          return `<span class="math-ltr">${katex.renderToString(tex, { throwOnError: false })}</span>`;
+          return katex.renderToString(tex, { throwOnError: false });
         } catch (e) {
-          return `<span class="math-ltr">${plain}</span>`;
+          return plain;
         }
       }
-      return `<span class="math-ltr">${plain}</span>`;
+      return plain;
     }
 
     function loadWorksheet() {
@@ -736,7 +734,7 @@
 
     function updateProgress() {
       const answered = questions.filter((_, i) => document.querySelector(`input[name="q${i}"]:checked`)).length;
-      document.getElementById('answeredPill').textContent = `تمت الإجابة: ${answered} / ${questions.length}`;
+      document.getElementById('answeredPill').textContent = `Answered: ${answered} / ${questions.length}`;
     }
 
     function renderQuiz() {
@@ -745,12 +743,12 @@
       container.innerHTML = questions.map((q, i) => `
         <article class="q-card">
           <div class="q-head">
-            <span class="q-num">السؤال ${i + 1}</span>
+            <span class="q-num">Question ${i + 1}</span>
             <span class="q-tag">${q.tag}</span>
           </div>
           <div class="q-prompt">
             <span>${q.prompt}</span>
-            ${texOrFallback(q.promptTex, '')}
+            <span>${texOrFallback(q.promptTex, '')}</span>
           </div>
           <div class="options">
             ${q.shuffledOpts.map((opt, oIdx) => `
@@ -761,10 +759,10 @@
             `).join('')}
           </div>
           <div class="q-footer">
-            <button type="button" class="hint-btn" data-idea-btn="${i}">فكرة الحل</button>
+            <button type="button" class="hint-btn" data-idea-btn="${i}">Key Idea</button>
           </div>
           <div class="idea-box" id="idea-${i}" style="display:${mode === 'guided' ? 'block' : 'none'}">
-            <strong>الفكرة:</strong> ${q.idea}
+            <strong>Idea:</strong> ${q.idea}
           </div>
         </article>
       `).join('');
@@ -823,7 +821,7 @@
       const pct = questions.length ? Math.round((score / questions.length) * 100) : 0;
       const banner = document.getElementById('scoreBanner');
       banner.style.display = 'block';
-      banner.innerHTML = `<strong>النتيجة:</strong> ${score} / ${questions.length} (${pct}%)`;
+      banner.innerHTML = `<strong>Score:</strong> ${score} / ${questions.length} (${pct}%)`;
     }
 
     document.getElementById('reloadBtn').addEventListener('click', loadWorksheet);
